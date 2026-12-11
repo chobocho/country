@@ -216,6 +216,13 @@
   "w": 600,
   "h": 300
  },
+ "kn": {
+  "file": "Flag of Saint Kitts and Nevis.svg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Flag_of_Saint_Kitts_and_Nevis.svg",
+  "license": "Public domain",
+  "w": 900,
+  "h": 600
+ },
  "kz": {
   "file": "Flag of Kazakhstan.svg",
   "url": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Flag_of_Kazakhstan.svg",
@@ -396,6 +403,13 @@
   "url": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Flag_of_Turkmenistan.svg",
   "license": "Public domain",
   "w": 900,
+  "h": 600
+ },
+ "tv": {
+  "file": "Flag of Tuvalu.svg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/3/38/Flag_of_Tuvalu.svg",
+  "license": "Public domain",
+  "w": 1200,
   "h": 600
  },
  "ug": {
