@@ -9,14 +9,14 @@ It is used only to compile the sources; no part of it is included in `release/in
 Everything else in this repository — flags (except those below), texts, data tables, icons and sounds — was created for this project
 (sounds by the code synthesizer of https://github.com/chobocho/gamemaker).
 
-## Wikimedia Commons flag files (62 flags with detailed emblems, included in the build)
+## Wikimedia Commons flag files (63 flags with detailed emblems, included in the build)
 
 `asset/flag_svg/<id>.svg` are unmodified files from Wikimedia Commons; `asset/flag_svg/sources.json` lists each file name and URL.
 `tools/make_flag_images.py` renders them to 256-colour PNG (headless Chrome, Pillow; gamemaker's PNG reader) into `src/flags/images.ts`.
-- 61 files are in the public domain (flags and coats of arms of states are not subject to copyright, or are marked public domain on Commons).
+- 62 files are in the public domain (flags and coats of arms of states are not subject to copyright, or are marked public domain on Commons).
 - `Flag of Oman.svg` is licensed under the Omani Government Open License (OGL-om 1.0), as stated on its Commons page
   (https://commons.wikimedia.org/wiki/File:Flag_of_Oman.svg).
-The ids are: ad af al ao ar bb bn bo br bt by bz cy dm do ec eg er es fj gd gq gt hr ht iq ir ke kg kh ki kz lb li lk md me mn mt mx mz ni np om pg pt py rs sa si sk sm sv sz tj tm ug uy va vu zm zw.
+The ids are: ad af al ao ar bb bn bo br bt by bz cy dm do ec eg er es fj gd gq gt hr ht iq ir ke kg kh ki kz lb li lk ls md me mn mt mx mz ni np om pg pt py rs sa si sk sm sv sz tj tm ug uy va vu zm zw.
 
 ## Natural Earth (map data, included in the build)
 

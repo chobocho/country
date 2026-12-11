@@ -244,6 +244,13 @@
   "w": 1200,
   "h": 600
  },
+ "ls": {
+  "file": "Flag of Lesotho.svg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Flag_of_Lesotho.svg",
+  "license": "Public domain",
+  "w": 900,
+  "h": 600
+ },
  "md": {
   "file": "Flag of Moldova.svg",
   "url": "https://upload.wikimedia.org/wikipedia/commons/2/27/Flag_of_Moldova.svg",
