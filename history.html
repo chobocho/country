@@ -11,6 +11,15 @@ h2 { font-size: 1.1em; margin-top: 28px; }
 <body>
 <h1>country 작업 기록</h1>
 
+<h2>[2026-12-12 09:00] 문장이 복잡한 국기 62개를 이미지로 교체</h2>
+<ul>
+<li>직접 그린 SVG가 실제와 달라 보이는 국기(문장·동물·건물·글씨) 62개를 골라 교체: A 52개 + 경계선 B 10개(ke uy gd bb kg tj lb np si mt). 나머지 131개는 SVG 유지.</li>
+<li>원본: Wikimedia Commons 국기 SVG를 <code>asset/flag_svg/</code>에 저장(출처 <code>sources.json</code>). 61개 퍼블릭 도메인, 오만은 OGL-om 1.0. 볼리비아는 문장 있는 국가기, 아프가니스탄은 2013–2021 삼색기, 바티칸은 2023년 판.</li>
+<li><code>tools/make_flag_images.py</code>: headless Chrome으로 480×320 상자에 렌더링 → 256색 팔레트 PNG(기본값, <code>--format gm</code>이면 gamemaker <code>png.encode</code>의 RGBA PNG) → <code>src/flags/images.ts</code>(data URI). <code>FlagDef.img</code> 추가, <code>flagSvg</code>는 img가 있으면 &lt;img&gt;로 그림. 옛 SVG 62개는 삭제.</li>
+<li>크기: gamemaker RGBA PNG로 먼저 넣어 보니 release 1,136KB → 2,205KB(+1,069KB). 팔레트 PNG로 바꿔 최종 1,446KB(+310KB, 옛 SVG 62개 삭제분 포함). WebP는 약 +535KB라 제외.</li>
+<li>pack.cjs 외부 참조 검사에서 템플릿 <code>src="${...}"</code>는 허용(테스트가 모든 이미지가 PNG data URI인지 검사). 테스트 19개 통과, 갤러리로 눈 확인.</li>
+</ul>
+
 <h2>[2026-12-12 08:00] 대한민국 지도 롤백</h2>
 <ul><li>사용자 요청으로 대한민국 1:10m 정밀 지도를 되돌림 → 다른 나라와 같은 1:110m 모양 + 제주도·울릉도·독도는 MAP_ISLETS 타원으로 표시. make_map.cjs의 FINE 기능은 남기되 목록은 비움. 작은 세계지도 모서리 자동 선택은 유지(대한민국은 오른쪽 아래)</li></ul>
 <h2>[2026-12-12 07:40] 대한민국 지도 정밀화, 작은 세계지도 위치 자동 선택, 잘림 전체 점검</h2>

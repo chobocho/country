@@ -1,3 +1,4 @@
 *.sh text eol=lf
 *.wav binary
 *.tgz binary
+asset/flag_svg/*.svg -text

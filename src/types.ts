@@ -41,8 +41,10 @@ interface FlagDef {
   /** SVG viewBox width and height (the flag's official proportion, e.g. 900 x 600 for 3:2). */
   w: number;
   h: number;
-  /** Inner SVG markup (no outer <svg> element). Any id must be prefixed with "f-<id>-". */
+  /** Inner SVG markup (no outer <svg> element). Any id must be prefixed with "f-<id>-". Empty when img is set. */
   body: string;
+  /** Raster flag as a data:image/png URI (flags with detailed emblems, src/flags/images.ts). */
+  img?: string;
 }
 
 const COUNTRIES: Country[] = [];

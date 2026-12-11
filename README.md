@@ -42,7 +42,8 @@ TypeScript로 작성했고, 빌드하면 `release/index.html` 파일 하나가 �
 |---|---|
 | `src/types.ts` | `Country`, `FlagDef`, 정치 체제 타입과 전역 목록 |
 | `src/data/*.ts` | 대륙별 국가 데이터(한/영), `ja_*.ts`·`zh_*.ts`는 일본어·중국어 이름과 소개 |
-| `src/flags/*.ts` | 대륙별 SVG 국기(직접 그림) |
+| `src/flags/*.ts` | 대륙별 SVG 국기(직접 그림), `images.ts`는 문장이 복잡한 62개 국기의 PNG(생성 파일) |
+| `asset/flag_svg/` | `images.ts`의 원본: Wikimedia Commons 국기 SVG와 출처 목록(`sources.json`) |
 | `src/i18n.ts` | 화면 문구(한/영/일/중) |
 | `src/gov.ts` | 정치 체제·직함 이름(4개 언어) |
 | `src/speech.ts` | 읽어주기(Web Speech API) |
@@ -63,7 +64,7 @@ TypeScript로 작성했고, 빌드하면 `release/index.html` 파일 하나가 �
 - **정치 체제**: 헌법상 체제와 국가 원수·정부 수반의 직함을 중립적인 용어로 적었습니다(2025–2026년 기준). 정부에 대한 평가는 하지 않습니다.
 
 ## 라이선스와 출처
-- **국기 SVG**: 외부 SVG 파일(Wikimedia, flag-icons 등)을 가져오지 않고 이 프로젝트에서 직접 좌표를 써서 그렸습니다. 복잡한 문장(紋章)은 단순화했습니다.
+- **국기**: 줄무늬·십자·별 같은 단순한 국기 131개는 이 프로젝트에서 직접 좌표를 써서 SVG로 그렸습니다. 문장(紋章)·동물·글씨가 있는 62개는 Wikimedia Commons의 국기 SVG(퍼블릭 도메인, 오만은 OGL-om 1.0)를 `python tools/make_flag_images.py`로 256색 팔레트 PNG(480×320 상자)로 바꿔 넣습니다(약 470KB). 이 도구는 Chrome, Pillow, gamemaker 저장소(`../gamemaker`)가 필요하고, `--format gm`이면 gamemaker PNG 인코더의 RGBA PNG(약 3배 크기)를 만듭니다.
 - **국가 소개 문장**: 직접 작성했습니다.
 - **효과음**: [gamemaker](https://github.com/chobocho/gamemaker)의 퀴즈 카드 효과음 묶음(`gamemaker/core/packs/quiz.py`)입니다. 코드로 합성했으며 제3자 소리는 없습니다.
   다시 만들 때는 gamemaker 폴더에서 `python tools/make_quiz_sounds.py --export <country>/asset`를 실행합니다.

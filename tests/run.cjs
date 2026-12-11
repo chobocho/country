@@ -75,6 +75,11 @@ test('every country has a flag with sane markup', () => {
     const f = T.FLAGS[c.id];
     ok(f, 'no flag for ' + c.id);
     ok(f.w > 0 && f.h > 0, c.id + ' size');
+    if (f.img !== undefined) {
+      ok(/^data:image\/png;base64,[A-Za-z0-9+/]+={0,2}$/.test(f.img), c.id + ' img is not a PNG data URI');
+      eq(f.body, '', c.id + ' img flag with SVG body');
+      continue;
+    }
     ok(!/<(text|image|script|style|foreignObject)\b/i.test(f.body), c.id + ' forbidden element');
     ok(!/(href|src)\s*=\s*"(?!#)/i.test(f.body), c.id + ' external reference');
     ok(!/NaN|undefined/.test(f.body), c.id + ' NaN in markup');

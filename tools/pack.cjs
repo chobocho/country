@@ -42,7 +42,8 @@ const put = (marker, text) => {
 put('/*STYLE*/', esc(css));
 put('/*SOUNDS*/', 'window.QUIZ_SOUNDS = ' + JSON.stringify(sounds) + ';');
 put('/*SCRIPT*/', esc(script));
-if (/\s(src|href)="(?!data:|#)/.test(html)) fail('external reference left in output');
+// src="${...}" is the flag image template (flagSvg); tests/run.cjs checks every flag image is a PNG data URI.
+if (/\s(src|href)="(?!data:|#|\$\{)/.test(html)) fail('external reference left in output');
 
 fs.mkdirSync(path.dirname(out), { recursive: true });
 fs.writeFileSync(out, html);

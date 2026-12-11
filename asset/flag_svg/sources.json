@@ -1,0 +1,436 @@
+{
+ "ad": {
+  "file": "Flag of Andorra.svg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/1/19/Flag_of_Andorra.svg",
+  "license": "Public domain",
+  "w": 1000,
+  "h": 700
+ },
+ "af": {
+  "file": "Flag of Afghanistan (2013–2021).svg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/c/cd/Flag_of_Afghanistan_%282013%E2%80%932021%29.svg",
+  "license": "Public domain",
+  "w": 900,
+  "h": 600
+ },
+ "al": {
+  "file": "Flag of Albania.svg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/3/36/Flag_of_Albania.svg",
+  "license": "Public domain",
+  "w": 700,
+  "h": 500
+ },
+ "ao": {
+  "file": "Flag of Angola.svg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Flag_of_Angola.svg",
+  "license": "Public domain",
+  "w": 900,
+  "h": 600
+ },
+ "ar": {
+  "file": "Flag of Argentina.svg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Flag_of_Argentina.svg",
+  "license": "Public domain",
+  "w": 800,
+  "h": 500
+ },
+ "bb": {
+  "file": "Flag of Barbados.svg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Flag_of_Barbados.svg",
+  "license": "Public domain",
+  "w": 1500,
+  "h": 1000
+ },
+ "bn": {
+  "file": "Flag of Brunei.svg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Flag_of_Brunei.svg",
+  "license": "Public domain",
+  "w": 1440,
+  "h": 720
+ },
+ "bo": {
+  "file": "Flag of Bolivia (state).svg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/d/de/Flag_of_Bolivia_%28state%29.svg",
+  "license": "Public domain",
+  "w": 1100,
+  "h": 750
+ },
+ "br": {
+  "file": "Flag of Brazil.svg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/0/05/Flag_of_Brazil.svg",
+  "license": "Public domain",
+  "w": 1000,
+  "h": 700
+ },
+ "bt": {
+  "file": "Flag of Bhutan.svg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/9/91/Flag_of_Bhutan.svg",
+  "license": "Public domain",
+  "w": 900,
+  "h": 600
+ },
+ "by": {
+  "file": "Flag of Belarus.svg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/8/85/Flag_of_Belarus.svg",
+  "license": "Public domain",
+  "w": 1200,
+  "h": 600
+ },
+ "bz": {
+  "file": "Flag of Belize.svg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Flag_of_Belize.svg",
+  "license": "Public domain",
+  "w": 1000,
+  "h": 600
+ },
+ "cy": {
+  "file": "Flag of Cyprus.svg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Flag_of_Cyprus.svg",
+  "license": "Public domain",
+  "w": 1200,
+  "h": 800
+ },
+ "dm": {
+  "file": "Flag of Dominica.svg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Flag_of_Dominica.svg",
+  "license": "Public domain",
+  "w": 1200,
+  "h": 600
+ },
+ "do": {
+  "file": "Flag of the Dominican Republic.svg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Flag_of_the_Dominican_Republic.svg",
+  "license": "Public domain",
+  "w": 900,
+  "h": 600
+ },
+ "ec": {
+  "file": "Flag of Ecuador.svg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Flag_of_Ecuador.svg",
+  "license": "Public domain",
+  "w": 1440,
+  "h": 960
+ },
+ "eg": {
+  "file": "Flag of Egypt.svg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Flag_of_Egypt.svg",
+  "license": "Public domain",
+  "w": 900,
+  "h": 600
+ },
+ "er": {
+  "file": "Flag of Eritrea.svg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/2/29/Flag_of_Eritrea.svg",
+  "license": "Public domain",
+  "w": 1200,
+  "h": 600
+ },
+ "es": {
+  "file": "Flag of Spain.svg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Flag_of_Spain.svg",
+  "license": "Public domain",
+  "w": 750,
+  "h": 500
+ },
+ "fj": {
+  "file": "Flag of Fiji.svg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Flag_of_Fiji.svg",
+  "license": "Public domain",
+  "w": 1200,
+  "h": 600
+ },
+ "gd": {
+  "file": "Flag of Grenada.svg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Flag_of_Grenada.svg",
+  "license": "Public domain",
+  "w": 1000,
+  "h": 600
+ },
+ "gq": {
+  "file": "Flag of Equatorial Guinea.svg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/3/31/Flag_of_Equatorial_Guinea.svg",
+  "license": "Public domain",
+  "w": 1200,
+  "h": 800
+ },
+ "gt": {
+  "file": "Flag of Guatemala.svg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Flag_of_Guatemala.svg",
+  "license": "Public domain",
+  "w": 960,
+  "h": 600
+ },
+ "hr": {
+  "file": "Flag of Croatia.svg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Flag_of_Croatia.svg",
+  "license": "Public domain",
+  "w": 1200,
+  "h": 600
+ },
+ "ht": {
+  "file": "Flag of Haiti.svg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/5/56/Flag_of_Haiti.svg",
+  "license": "Public domain",
+  "w": 1000,
+  "h": 600
+ },
+ "iq": {
+  "file": "Flag of Iraq.svg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Flag_of_Iraq.svg",
+  "license": "Public domain",
+  "w": 900,
+  "h": 600
+ },
+ "ir": {
+  "file": "Flag of Iran.svg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Flag_of_Iran.svg",
+  "license": "Public domain",
+  "w": 630,
+  "h": 360
+ },
+ "ke": {
+  "file": "Flag of Kenya.svg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/4/49/Flag_of_Kenya.svg",
+  "license": "Public domain",
+  "w": 900,
+  "h": 600
+ },
+ "kg": {
+  "file": "Flag of Kyrgyzstan.svg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Flag_of_Kyrgyzstan.svg",
+  "license": "Public domain",
+  "w": 1000,
+  "h": 600
+ },
+ "kh": {
+  "file": "Flag of Cambodia.svg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/8/83/Flag_of_Cambodia.svg",
+  "license": "Public domain",
+  "w": 1000,
+  "h": 640
+ },
+ "ki": {
+  "file": "Flag of Kiribati.svg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Flag_of_Kiribati.svg",
+  "license": "Public domain",
+  "w": 600,
+  "h": 300
+ },
+ "kz": {
+  "file": "Flag of Kazakhstan.svg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Flag_of_Kazakhstan.svg",
+  "license": "Public domain",
+  "w": 1000,
+  "h": 500
+ },
+ "lb": {
+  "file": "Flag of Lebanon.svg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/5/59/Flag_of_Lebanon.svg",
+  "license": "Public domain",
+  "w": 2880,
+  "h": 1920
+ },
+ "li": {
+  "file": "Flag of Liechtenstein.svg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/4/47/Flag_of_Liechtenstein.svg",
+  "license": "Public domain",
+  "w": 1000,
+  "h": 600
+ },
+ "lk": {
+  "file": "Flag of Sri Lanka.svg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/1/11/Flag_of_Sri_Lanka.svg",
+  "license": "Public domain",
+  "w": 1200,
+  "h": 600
+ },
+ "md": {
+  "file": "Flag of Moldova.svg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/2/27/Flag_of_Moldova.svg",
+  "license": "Public domain",
+  "w": 1800,
+  "h": 900
+ },
+ "me": {
+  "file": "Flag of Montenegro.svg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/6/64/Flag_of_Montenegro.svg",
+  "license": "Public domain",
+  "w": 1200,
+  "h": 600
+ },
+ "mn": {
+  "file": "Flag of Mongolia.svg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Flag_of_Mongolia.svg",
+  "license": "Public domain",
+  "w": 1200,
+  "h": 600
+ },
+ "mt": {
+  "file": "Flag of Malta.svg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/7/73/Flag_of_Malta.svg",
+  "license": "Public domain",
+  "w": 900,
+  "h": 600
+ },
+ "mx": {
+  "file": "Flag of Mexico.svg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Flag_of_Mexico.svg",
+  "license": "Public domain",
+  "w": 980,
+  "h": 560
+ },
+ "mz": {
+  "file": "Flag of Mozambique.svg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Flag_of_Mozambique.svg",
+  "license": "Public domain",
+  "w": 900,
+  "h": 600
+ },
+ "ni": {
+  "file": "Flag of Nicaragua.svg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/1/19/Flag_of_Nicaragua.svg",
+  "license": "Public domain",
+  "w": 1000,
+  "h": 600
+ },
+ "np": {
+  "file": "Flag of Nepal.svg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Flag_of_Nepal.svg",
+  "license": "Public domain",
+  "w": 726,
+  "h": 885
+ },
+ "om": {
+  "file": "Flag of Oman.svg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Flag_of_Oman.svg",
+  "license": "OGL-om 1.0",
+  "w": 1050,
+  "h": 600
+ },
+ "pg": {
+  "file": "Flag of Papua New Guinea.svg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Flag_of_Papua_New_Guinea.svg",
+  "license": "Public domain",
+  "w": 800,
+  "h": 600
+ },
+ "pt": {
+  "file": "Flag of Portugal.svg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Flag_of_Portugal.svg",
+  "license": "Public domain",
+  "w": 600,
+  "h": 400
+ },
+ "py": {
+  "file": "Flag of Paraguay.svg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/2/27/Flag_of_Paraguay.svg",
+  "license": "Public domain",
+  "w": 1200,
+  "h": 660
+ },
+ "rs": {
+  "file": "Flag of Serbia.svg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Flag_of_Serbia.svg",
+  "license": "Public domain",
+  "w": 1350,
+  "h": 900
+ },
+ "sa": {
+  "file": "Flag of Saudi Arabia.svg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Flag_of_Saudi_Arabia.svg",
+  "license": "Public domain",
+  "w": 900,
+  "h": 600
+ },
+ "si": {
+  "file": "Flag of Slovenia.svg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Flag_of_Slovenia.svg",
+  "license": "Public domain",
+  "w": 1200,
+  "h": 600
+ },
+ "sk": {
+  "file": "Flag of Slovakia.svg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Flag_of_Slovakia.svg",
+  "license": "Public domain",
+  "w": 900,
+  "h": 600
+ },
+ "sm": {
+  "file": "Flag of San Marino.svg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Flag_of_San_Marino.svg",
+  "license": "Public domain",
+  "w": 800,
+  "h": 600
+ },
+ "sv": {
+  "file": "Flag of El Salvador.svg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/3/34/Flag_of_El_Salvador.svg",
+  "license": "Public domain",
+  "w": 1005,
+  "h": 567
+ },
+ "sz": {
+  "file": "Flag of Eswatini.svg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Flag_of_Eswatini.svg",
+  "license": "Public domain",
+  "w": 900,
+  "h": 600
+ },
+ "tj": {
+  "file": "Flag of Tajikistan.svg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Flag_of_Tajikistan.svg",
+  "license": "Public domain",
+  "w": 512,
+  "h": 256
+ },
+ "tm": {
+  "file": "Flag of Turkmenistan.svg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Flag_of_Turkmenistan.svg",
+  "license": "Public domain",
+  "w": 900,
+  "h": 600
+ },
+ "ug": {
+  "file": "Flag of Uganda.svg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Flag_of_Uganda.svg",
+  "license": "Public domain",
+  "w": 900,
+  "h": 600
+ },
+ "uy": {
+  "file": "Flag of Uruguay.svg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Flag_of_Uruguay.svg",
+  "license": "Public domain",
+  "w": 512,
+  "h": 341
+ },
+ "va": {
+  "file": "Flag of Vatican City (2023–present).svg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Flag_of_Vatican_City_%282023%E2%80%93present%29.svg",
+  "license": "Public domain",
+  "w": 1000,
+  "h": 1000
+ },
+ "vu": {
+  "file": "Flag of Vanuatu.svg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Flag_of_Vanuatu.svg",
+  "license": "Public domain",
+  "w": 600,
+  "h": 360
+ },
+ "zm": {
+  "file": "Flag of Zambia.svg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/0/06/Flag_of_Zambia.svg",
+  "license": "Public domain",
+  "w": 900,
+  "h": 600
+ },
+ "zw": {
+  "file": "Flag of Zimbabwe.svg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Flag_of_Zimbabwe.svg",
+  "license": "Public domain",
+  "w": 1200,
+  "h": 600
+ }
+}

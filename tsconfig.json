@@ -34,6 +34,7 @@
     "src/flags/africa.ts",
     "src/flags/americas.ts",
     "src/flags/oceania.ts",
+    "src/flags/images.ts",
     "src/data/geo.ts",
     "src/data/map.ts",
     "src/i18n.ts",

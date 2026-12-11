@@ -51,6 +51,7 @@ function $(sel: string): HTMLElement | null { return document.querySelector(sel)
 function flagSvg(id: string, cls = 'flag'): string {
   const f = FLAGS[id];
   if (!f) return `<div class="${cls} flag-missing">${esc(id.toUpperCase())}</div>`;
+  if (f.img) return `<img class="${cls}" src="${f.img}" alt="" draggable="false">`;
   return `<svg class="${cls}" viewBox="0 0 ${f.w} ${f.h}" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${f.body}</svg>`;
 }
 
