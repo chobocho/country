@@ -1,0 +1,34 @@
+{
+  "compilerOptions": {
+    "target": "ES2019",
+    "lib": ["ES2019", "DOM", "DOM.Iterable"],
+    "strict": true,
+    "newLine": "lf",
+    "removeComments": true,
+    "noEmitOnError": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "types": [],
+    "rootDir": "src",
+    "outDir": "build"
+  },
+  "files": [
+    "src/types.ts",
+    "src/data/asia.ts",
+    "src/data/europe.ts",
+    "src/data/africa.ts",
+    "src/data/americas.ts",
+    "src/data/oceania.ts",
+    "src/flags/asia.ts",
+    "src/flags/europe.ts",
+    "src/flags/africa.ts",
+    "src/flags/americas.ts",
+    "src/flags/oceania.ts",
+    "src/i18n.ts",
+    "src/logic.ts",
+    "src/store.ts",
+    "src/audio.ts",
+    "src/ui.ts",
+    "src/main.ts"
+  ]
+}

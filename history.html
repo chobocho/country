@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>country 작업 기록</title>
+<style>
+body { font-family: sans-serif; max-width: 900px; margin: 24px auto; padding: 0 16px; line-height: 1.6; }
+h2 { font-size: 1.1em; margin-top: 28px; }
+</style>
+</head>
+<body>
+<h1>country 작업 기록</h1>
+
+<h2>[2026-12-11 23:45] 세계 국기 카드 앱 첫 버전</h2>
+<ul>
+<li><b>요청:</b> TypeScript 로 국기·국가·수도·제2도시 학습 앱. <code>build.sh</code> → <code>release/index.html</code> 한 파일. 학습 모드(정렬·검색), 4지선다 게임(조합 선택, 어려움은 시간 제한, 모든 레벨 콤보), 통계, IndexedDB 이력, 효과음·진동, 한/영, 폐쇄망 동작, 라이선스 문제 없을 것.
+  범위는 UN 회원국 + 바티칸(북한·대만 제외), 제2도시는 '널리 인정되는 제2도시' 우선, 없으면 수도 제외 최대 도시.</li>
+<li><b>데이터:</b> <code>src/data/*.ts</code> 193개국(한/영 이름, 수도, 제2도시, 2026 추정 인구·1인당 GDP, 한/영 소개 3줄). 소개 문장은 모두 새로 썼다. 수치는 기억 기반 추정치라 실제와 다를 수 있다.
+  제2도시 조정: 필리핀 세부, 핀란드 탐페레, 몰타 비르키르카라. 싱가포르·바티칸은 제2도시 없음(제2도시 문제에서 빠짐).</li>
+<li><b>국기:</b> <code>src/flags/*.ts</code> 193개를 SVG 좌표로 직접 그렸다(외부 SVG 미사용). 문장(紋章)·글씨는 단순화. 시리아는 2025년 재채택된 녹·백·흑 삼색기, 아프가니스탄은 UN 인정 삼색기. <code>node tools/gallery.cjs</code> → <code>build/gallery.html</code> 로 전체를 눈으로 확인했다.</li>
+<li><b>소리:</b> gamemaker 에 퀴즈 카드 효과음 18종(<code>core/packs/quiz.py</code>)을 만들어 머지하고 <code>asset/snd/</code> 로 꺼냈다. 빌드 때 base64 로 HTML 에 넣는다.</li>
+<li><b>빌드:</b> 번들러 없이 tsc 가 파일별로 컴파일하고 <code>tools/pack.cjs</code> 가 tsconfig 순서로 이어 붙여 CSS·소리와 함께 한 파일로 만든다(약 885KB). tsc 는 node_modules → 저장소의 <code>tools/vendor/typescript-6.0.3.tgz</code>(SHA-256 검증) → 전역 순으로 찾아 폐쇄망에서도 빌드된다.</li>
+<li><b>확인:</b> <code>./build.sh --test</code> 테스트 14개 통과(데이터 완전성, 국기 마크업, 검색·정렬, 출제 4만여 조합, 콤보·시간 점수, 기록). 브라우저에서 홈·학습·검색·카드 상세·게임(어려움 시간 초과 포함)·결과·통계·도움말·영어 전환, 새로고침 후 IndexedDB 유지, 효과음 18종 디코딩, 콘솔 오류 없음 확인. 소리 자체와 실제 휴대폰 진동은 확인하지 못했다.</li>
+<li><b>남은 점:</b> main 에 커밋해 원격(origin)에 올렸다. 인구·소득 수치와 일부 제2도시는 사용자 검토가 필요하다.</li>
+</ul>
+</body>
+</html>
