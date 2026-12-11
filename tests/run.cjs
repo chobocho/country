@@ -236,11 +236,7 @@ test('map: every capital lies in (or next to) its country', () => {
   }
   eq(bad.join(', '), '');
   eq(Object.keys(T.CAPITAL_LL).length, 193);
-  eq((T.MAP_ISLETS.kr || []).length, 1, 'Korea: Dokdo as an islet');
-  const kr = rings(T.MAP_SHAPE.kr);
-  for (const [name, lat, lon] of [['Jeju-do', 33.38, 126.55], ['Ulleung-do', 37.50, 130.86]]) {
-    ok(kr.some((r) => inside(r, (lon + 180) * T.MAP_K, (T.MAP_TOP - lat) * T.MAP_K)), name + ' missing from the Korea shape');
-  }
+  eq((T.MAP_ISLETS.kr || []).length, 3, 'Korea: Jeju, Ulleung, Dokdo');
   for (const id of Object.keys(T.MAP_ISLETS)) ok(T.CAPITAL_LL[id], id + ' islets of an unknown country');
   for (const id of Object.keys(T.MAP_SHAPE)) ok(T.MAP_MAIN[id] && T.CAPITAL_LL[id], id + ' shape without box or capital');
 });
