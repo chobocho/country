@@ -12,7 +12,8 @@ const code = tsconfig.files.filter((f) => !/main\.ts$/.test(f))
   .map((f) => fs.readFileSync(path.join(root, 'build', f.replace(/^src\//, '').replace(/\.ts$/, '.js')), 'utf8'))
   .join('\n') + `
 globalThis.__T = { COUNTRIES, FLAGS, filterCountries, sortCountries, buildQuiz, scoreFor, makeRng, shuffled, normalize,
-  fieldText, formatPopulation, emptyRecords, recordAnswer, recordSession, migrateRecords, isMastered, weakness, LEVELS, setLang, t, HELP };`;
+  fieldText, formatPopulation, formatCityPop, emptyRecords, recordAnswer, recordSession, migrateRecords, isMastered, weakness, LEVELS, setLang, t, HELP,
+  COUNTRY_TEXT, STRINGS, LANGS, countryName, capitalName, secondName, introLines };`;
 const ctx = { console, Date, Math, JSON, setTimeout, clearTimeout };
 vm.createContext(ctx);
 vm.runInContext(code, ctx);
@@ -47,6 +48,8 @@ test('every country has complete fields', () => {
     eq(!c.secondKo, !c.secondEn, c.id + ' second ko/en both or neither');
     ok(c.secondEn !== c.capitalEn, c.id + ' second city equals capital');
     ok(c.population > 0 && Number.isInteger(c.population), c.id + ' population');
+    ok(Number.isInteger(c.capitalPop) && c.capitalPop > 0 && c.capitalPop <= c.population, c.id + ' capitalPop');
+    ok(Number.isInteger(c.secondPop) && (c.secondEn ? c.secondPop > 0 && c.secondPop <= c.population : c.secondPop === 0), c.id + ' secondPop');
     ok(c.gdpPerCapita > 0, c.id + ' gdp');
     ok(['asia', 'europe', 'africa', 'americas', 'oceania'].includes(c.continent), c.id + ' continent');
     eq(c.introKo.length, 3, c.id + ' introKo'); eq(c.introEn.length, 3, c.id + ' introEn');
@@ -187,10 +190,39 @@ test('records: answers, sessions, best, mastery, migration', () => {
   eq(T.migrateRecords(null).version, 1);
 });
 
+test('Japanese and Chinese texts', () => {
+  for (const l of ['ja', 'zh']) {
+    const max = l === 'ja' ? 20 : 18;
+    eq(Object.keys(T.COUNTRY_TEXT[l]).length, T.COUNTRIES.length, l + ' country count');
+    for (const c of T.COUNTRIES) {
+      const x = T.COUNTRY_TEXT[l][c.id];
+      ok(x && x.name && x.capital, `${l} ${c.id} names`);
+      if (!x) continue;
+      eq(!x.second, !c.secondEn, `${l} ${c.id} second city`);
+      eq(x.intro.length, 3, `${l} ${c.id} intro lines`);
+      for (const s of x.intro) ok([...s].length <= max && s.endsWith('。'), `${l} ${c.id} intro too long: ${s}`);
+    }
+  }
+  const kr = T.COUNTRIES.find((c) => c.id === 'kr');
+  for (const l of T.LANGS) { ok(T.countryName(kr, l) && T.capitalName(kr, l) && T.secondName(kr, l), 'names in ' + l); eq(T.introLines(kr, l).length, 3); }
+  ok(T.filterCountries(T.COUNTRIES, 'ソウル', 'all').some((c) => c.id === 'kr'), 'search in Japanese');
+  ok(T.filterCountries(T.COUNTRIES, '首尔', 'all').some((c) => c.id === 'kr'), 'search in Chinese');
+  eq(T.sortCountries(T.COUNTRIES, 'ja').length, T.COUNTRIES.length);
+});
+
+test('every UI string and help page has all four languages', () => {
+  for (const k of Object.keys(T.STRINGS)) for (const l of T.LANGS) ok(T.STRINGS[k][l], `string ${k} lacks ${l}`);
+  for (const h of T.HELP) for (const l of T.LANGS) { ok(h.title[l], 'help title ' + l); eq(h.body[l].length, h.body.en.length, 'help body ' + l); }
+});
+
 test('formatting and strings', () => {
   eq(T.formatPopulation(51600000, 'ko'), '5,160만 명');
   eq(T.formatPopulation(1450000000, 'ko'), '14억 5,000만 명');
   eq(T.formatPopulation(51600000, 'en'), '51.6 million');
+  eq(T.formatCityPop(9390000, 'ko'), '939만 명'); eq(T.formatCityPop(45200, 'ko'), '4.5만 명'); eq(T.formatCityPop(8000, 'ko'), '8,000명');
+  eq(T.formatPopulation(51600000, 'ja'), '5,160万人'); eq(T.formatPopulation(1450000000, 'zh'), '14亿5,000万人');
+  eq(T.formatCityPop(9390000, 'ja'), '939万人'); eq(T.formatCityPop(45200, 'zh'), '4.5万人');
+  eq(T.formatCityPop(9390000, 'en'), '9.4M'); eq(T.formatCityPop(12400000, 'en'), '12M'); eq(T.formatCityPop(452000, 'en'), '452K'); eq(T.formatCityPop(0, 'en'), '');
   T.setLang('en'); eq(T.t('cardsCount', { n: 3 }), '3 cards');
   T.setLang('ko'); eq(T.t('cardsCount', { n: 3 }), '3장');
   eq(T.HELP.length, 6);

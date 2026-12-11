@@ -3,6 +3,7 @@ COUNTRIES.push(
   {
     id: 'au', nameKo: '호주', nameEn: 'Australia',
     capitalKo: '캔버라', capitalEn: 'Canberra', secondKo: '시드니', secondEn: 'Sydney',
+    capitalPop: 454000, secondPop: 5450000,
     continent: 'oceania', population: 27300000, gdpPerCapita: 66500,
     introKo: ['하나의 대륙 전체를 차지한 나라이다.', '캥거루와 코알라 등 고유 동물이 많다.', '광물 자원이 풍부하고 울루루가 있다.'],
     introEn: ['A country that covers a whole continent.', 'It is home to kangaroos and koalas.', 'It is rich in minerals and has Uluru.'],
@@ -10,6 +11,7 @@ COUNTRIES.push(
   {
     id: 'fj', nameKo: '피지', nameEn: 'Fiji',
     capitalKo: '수바', capitalEn: 'Suva', secondKo: '라우토카', secondEn: 'Lautoka',
+    capitalPop: 94000, secondPop: 71600,
     continent: 'oceania', population: 935000, gdpPerCapita: 6400,
     introKo: ['남태평양의 330여 개 섬나라이다.', '원주민과 인도계 문화가 어우러져 있다.', '산호초 관광과 럭비로 잘 알려져 있다.'],
     introEn: ['A South Pacific nation of 330+ islands.', 'Fijian and Indo-Fijian cultures mix here.', 'Known for coral reefs, resorts and rugby.'],
@@ -17,6 +19,7 @@ COUNTRIES.push(
   {
     id: 'ki', nameKo: '키리바시', nameEn: 'Kiribati',
     capitalKo: '타라와', capitalEn: 'Tarawa', secondKo: '키리티마티', secondEn: 'Kiritimati',
+    capitalPop: 63400, secondPop: 7370,
     continent: 'oceania', population: 136000, gdpPerCapita: 2700,
     introKo: ['태평양 중부에 산호섬이 흩어진 나라이다.', '적도와 날짜 변경선에 걸쳐 있다.', '새해를 가장 먼저 맞는 곳 중 하나이다.'],
     introEn: ['A nation of atolls in the central Pacific.', 'It spans the equator and the date line.', 'One of the first places to see New Year.'],
@@ -24,6 +27,7 @@ COUNTRIES.push(
   {
     id: 'mh', nameKo: '마셜 제도', nameEn: 'Marshall Islands',
     capitalKo: '마주로', capitalEn: 'Majuro', secondKo: '에베예', secondEn: 'Ebeye',
+    capitalPop: 23200, secondPop: 9600,
     continent: 'oceania', population: 38800, gdpPerCapita: 7500,
     introKo: ['태평양 중서부의 환초 섬나라이다.', '땅이 낮아 해수면 상승에 민감하다.', '막대기로 만든 전통 해도가 유명하다.'],
     introEn: ['A western Pacific nation of coral atolls.', 'Its low land is at risk from rising seas.', 'Its people made sea charts from sticks.'],
@@ -31,6 +35,7 @@ COUNTRIES.push(
   {
     id: 'fm', nameKo: '미크로네시아 연방', nameEn: 'Micronesia',
     capitalKo: '팔리키르', capitalEn: 'Palikir', secondKo: '웨노', secondEn: 'Weno',
+    capitalPop: 4600, secondPop: 13900,
     continent: 'oceania', population: 114000, gdpPerCapita: 4300,
     introKo: ['서태평양의 4개 주로 된 연방 국가이다.', '폰페이섬에 석조 유적 난마돌이 있다.', '추크 석호의 난파선 다이빙이 유명하다.'],
     introEn: ['A federation of four island states.', 'Pohnpei has Nan Madol, an old stone city.', 'Chuuk Lagoon wrecks draw scuba divers.'],
@@ -38,6 +43,7 @@ COUNTRIES.push(
   {
     id: 'nr', nameKo: '나우루', nameEn: 'Nauru',
     capitalKo: '야렌', capitalEn: 'Yaren', secondKo: '데니고모두', secondEn: 'Denigomodu',
+    capitalPop: 1100, secondPop: 2830,
     continent: 'oceania', population: 12000, gdpPerCapita: 13000,
     introKo: ['공식 수도가 없는 남태평양 섬나라이다.', '세계에서 세 번째로 작은 나라이다.', '인광석 채굴로 한때 큰 부를 누렸다.'],
     introEn: ['An island nation with no official capital.', 'The third-smallest country in the world.', 'Phosphate mining once made it rich.'],
@@ -45,6 +51,7 @@ COUNTRIES.push(
   {
     id: 'nz', nameKo: '뉴질랜드', nameEn: 'New Zealand',
     capitalKo: '웰링턴', capitalEn: 'Wellington', secondKo: '오클랜드', secondEn: 'Auckland',
+    capitalPop: 203000, secondPop: 1660000,
     continent: 'oceania', population: 5330000, gdpPerCapita: 51000,
     introKo: ['남서태평양의 두 큰 섬으로 된 나라이다.', '빙하와 피오르, 화산이 어우러져 있다.', '마오리 문화와 낙농업, 럭비로 유명하다.'],
     introEn: ['A Pacific nation of two main islands.', 'It has glaciers, fjords and volcanoes.', 'Known for Maori culture, rugby and dairy.'],
@@ -52,6 +59,7 @@ COUNTRIES.push(
   {
     id: 'pw', nameKo: '팔라우', nameEn: 'Palau',
     capitalKo: '응게룰무드', capitalEn: 'Ngerulmud', secondKo: '코로르', secondEn: 'Koror',
+    capitalPop: 277, secondPop: 11200,
     continent: 'oceania', population: 18000, gdpPerCapita: 15500,
     introKo: ['서태평양의 340여 개 섬나라이다.', '버섯 모양의 록 아일랜드가 유명하다.', '세계 최초로 상어 보호 구역을 만들었다.'],
     introEn: ['A western Pacific nation of 340 islands.', 'Famous for the mushroom-like Rock Islands.', 'It made the world\'s first shark sanctuary.'],
@@ -59,6 +67,7 @@ COUNTRIES.push(
   {
     id: 'pg', nameKo: '파푸아뉴기니', nameEn: 'Papua New Guinea',
     capitalKo: '포트모르즈비', capitalEn: 'Port Moresby', secondKo: '레이', secondEn: 'Lae',
+    capitalPop: 364000, secondPop: 101000,
     continent: 'oceania', population: 10800000, gdpPerCapita: 3200,
     introKo: ['뉴기니섬 동쪽과 주변 섬들의 나라이다.', '800개가 넘는 언어가 쓰이는 나라이다.', '금과 구리, 천연가스가 많이 난다.'],
     introEn: ['It covers eastern New Guinea and isles.', 'Over 800 languages are spoken here.', 'It produces gold, copper and natural gas.'],
@@ -66,6 +75,7 @@ COUNTRIES.push(
   {
     id: 'ws', nameKo: '사모아', nameEn: 'Samoa',
     capitalKo: '아피아', capitalEn: 'Apia', secondKo: '살렐롤로가', secondEn: 'Salelologa',
+    capitalPop: 36000, secondPop: 6000,
     continent: 'oceania', population: 222000, gdpPerCapita: 5000,
     introKo: ['남태평양 사모아 제도의 섬나라이다.', '파사모아라는 전통 생활 방식이 지켜진다.', '전통 문신과 럭비 사랑으로 알려져 있다.'],
     introEn: ['An island nation in the South Pacific.', 'Fa\'a Samoa, the old way of life, endures.', 'Known for traditional tattoos and rugby.'],
@@ -73,6 +83,7 @@ COUNTRIES.push(
   {
     id: 'sb', nameKo: '솔로몬 제도', nameEn: 'Solomon Islands',
     capitalKo: '호니아라', capitalEn: 'Honiara', secondKo: '기조', secondEn: 'Gizo',
+    capitalPop: 92300, secondPop: 7200,
     continent: 'oceania', population: 846000, gdpPerCapita: 2400,
     introKo: ['남서태평양의 900여 개 섬나라이다.', '과달카날섬은 2차 대전의 격전지였다.', '목재와 어업이 주요 산업이다.'],
     introEn: ['A Pacific nation of more than 900 islands.', 'Guadalcanal saw major WWII battles.', 'Timber and fishing are key industries.'],
@@ -80,6 +91,7 @@ COUNTRIES.push(
   {
     id: 'to', nameKo: '통가', nameEn: 'Tonga',
     capitalKo: '누쿠알로파', capitalEn: 'Nuku\'alofa', secondKo: '네이아푸', secondEn: 'Neiafu',
+    capitalPop: 23200, secondPop: 4000,
     continent: 'oceania', population: 104000, gdpPerCapita: 5900,
     introKo: ['남태평양의 170여 개 섬 왕국이다.', '식민지가 된 적 없는 나라로 꼽힌다.', '혹등고래 관광과 럭비 열기로 유명하다.'],
     introEn: ['A Pacific kingdom of about 170 islands.', 'It was never formally colonized.', 'Known for humpback whales and rugby.'],
@@ -87,6 +99,7 @@ COUNTRIES.push(
   {
     id: 'tv', nameKo: '투발루', nameEn: 'Tuvalu',
     capitalKo: '푸나푸티', capitalEn: 'Funafuti', secondKo: '바이투푸', secondEn: 'Vaitupu',
+    capitalPop: 6320, secondPop: 1060,
     continent: 'oceania', population: 9900, gdpPerCapita: 6600,
     introKo: ['남태평양의 아홉 개 산호섬 나라이다.', '땅이 낮아 해수면 상승의 위협을 받는다.', '국가 도메인 .tv가 주요 수입원이다.'],
     introEn: ['A tiny Pacific nation of nine coral isles.', 'Its low land is threatened by rising seas.', 'Its .tv web domain earns vital income.'],
@@ -94,6 +107,7 @@ COUNTRIES.push(
   {
     id: 'vu', nameKo: '바누아투', nameEn: 'Vanuatu',
     capitalKo: '포트빌라', capitalEn: 'Port Vila', secondKo: '루갠빌', secondEn: 'Luganville',
+    capitalPop: 49000, secondPop: 18500,
     continent: 'oceania', population: 342000, gdpPerCapita: 3600,
     introKo: ['남서태평양에 Y자로 늘어선 섬나라이다.', '타나섬에는 활화산 야수르가 있다.', '번지 점프의 원조격 랜드 다이빙이 있다.'],
     introEn: ['A nation of about 80 islands in a Y shape.', 'Tanna has Mount Yasur, an active volcano.', 'Its land diving ritual inspired bungee.'],

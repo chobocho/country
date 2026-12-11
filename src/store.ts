@@ -27,7 +27,7 @@ interface Records {
   bestCombo: number;
 }
 
-interface Settings { lang: Lang; sound: boolean; vibrate: boolean; }
+interface Settings { lang: Lang; sound: boolean; vibrate: boolean; speak: boolean; }
 
 const MAX_SESSIONS = 200;
 
@@ -160,12 +160,16 @@ async function loadRecords(): Promise<Records> { return migrateRecords(await dbG
 
 function defaultSettings(): Settings {
   const nav = typeof navigator !== 'undefined' ? navigator.language || '' : '';
-  return { lang: nav.toLowerCase().indexOf('ko') === 0 ? 'ko' : 'en', sound: true, vibrate: true };
+  const n = nav.toLowerCase();
+  const l: Lang = n.indexOf('ko') === 0 ? 'ko' : n.indexOf('ja') === 0 ? 'ja' : n.indexOf('zh') === 0 ? 'zh' : 'en';
+  return { lang: l, sound: true, vibrate: true, speak: false };
 }
 
 async function loadSettings(): Promise<Settings> {
   const s = await dbGet<Partial<Settings>>('settings');
-  return { ...defaultSettings(), ...(s || {}) };
+  const r = { ...defaultSettings(), ...(s || {}) };
+  if (LANGS.indexOf(r.lang) < 0) r.lang = 'en';
+  return r;
 }
 
 function saveSettings(s: Settings): void { void dbPut('settings', s); }

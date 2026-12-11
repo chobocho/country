@@ -68,6 +68,7 @@ const ICONS: Record<string, string> = {
   left: '<path d="M15 5l-7 7 7 7"/>',
   right: '<path d="M9 5l7 7-7 7"/>',
   close: '<path d="M6 6l12 12M18 6L6 18"/>',
+  speaker: '<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18.2 6.5a7.5 7.5 0 0 1 0 11"/>',
   book: '<path d="M4 5.5C6.5 4 9.5 4 12 6c2.5-2 5.5-2 8-.5V19c-2.5-1.5-5.5-1.5-8 .5-2.5-2-5.5-2-8-.5z"/><path d="M12 6v13.5"/>',
   play: '<path d="M7 4.5v15l12-7.5z"/>',
   chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
@@ -183,8 +184,7 @@ function homeHtml(): string {
         <button class="menu-btn" data-act="go" data-to="stats">${icon('chart')}<span><b>${esc(t('stats'))}</b><small>${esc(t('statsDesc'))}</small></span></button>
       </div>
       <div class="lang-switch">
-        <button class="chip ${lang === 'ko' ? 'on' : ''}" data-act="lang" data-v="ko">한국어</button>
-        <button class="chip ${lang === 'en' ? 'on' : ''}" data-act="lang" data-v="en">English</button>
+        ${LANGS.map((l) => `<button class="chip ${lang === l ? 'on' : ''}" data-act="lang" data-v="${l}">${LANG_LABEL[l]}</button>`).join('')}
       </div>
     </div>`;
 }
@@ -196,8 +196,9 @@ function chips(act: string, values: string[], current: string, label: (v: string
 
 function studyHtml(): string {
   const s = app.study;
-  const sorts: SortKey[] = ['ko', 'en', 'pop', 'gdp'];
-  const sortLabel = (k: string) => t(k === 'ko' ? 'sortKo' : k === 'en' ? 'sortEn' : k === 'pop' ? 'sortPop' : 'sortGdp');
+  const sorts: SortKey[] = lang === 'en' ? ['en', 'ko', 'pop', 'gdp'] : [lang, 'en', 'pop', 'gdp'];
+  if (sorts.indexOf(s.sort) < 0) s.sort = sorts[0];
+  const sortLabel = (k: string) => t(k === lang ? 'sortName' : k === 'ko' ? 'sortKo' : k === 'en' ? 'sortEn' : k === 'pop' ? 'sortPop' : 'sortGdp');
   const opt = (v: string, cur: string, label: string) => `<option value="${v}" ${v === cur ? 'selected' : ''}>${esc(label)}</option>`;
   return `
     <div class="toolbar panel">
@@ -267,25 +268,31 @@ function turnStudyPage(d: number): void {
   kick($('#grid'), d > 0 ? 'slide-l' : 'slide-r');
 }
 
+/** Small city-population note after a city name on the card. */
+function cityPop(n: number): string {
+  return n ? ` <span class="cpop">· ${esc(formatCityPop(n, lang))}</span>` : '';
+}
+
 function detailHtml(c: Country): string {
-  const other: Lang = lang === 'ko' ? 'en' : 'ko';
+  const other: Lang = lang === 'en' ? 'ko' : 'en';
   const hidden = app.study.hide && !app.revealed;
   const sec = secondName(c, lang) || t('none');
   const rec = app.records.cards[c.id];
   const recLine = `<div class="rec">${rec && rec.right + rec.wrong ? `✓ ${rec.right} · ✗ ${rec.wrong} · ` : ''}${esc(t('estimate'))}</div>`;
   return `
     <div class="card big" id="bigcard">
+      ${hidden ? '' : `<button class="speak-btn" data-act="speak" aria-label="${esc(t('readAloud'))}">${icon('speaker')}</button>`}
       <div class="big-flag">${flagSvg(c.id)}</div>
       <div class="big-body ${hidden ? 'covered' : ''}" ${hidden ? 'data-act="reveal"' : ''}>
         ${hidden ? `<div class="cover">${esc(t('tapToReveal'))}</div>` : ''}
         <h2 class="line">${esc(countryName(c, lang))} <small>${esc(countryName(c, other))}</small></h2>
         <dl class="facts">
-          <dt>${esc(t('capital'))}</dt><dd class="line">${esc(capitalName(c, lang))} <small>${esc(capitalName(c, other))}</small></dd>
-          <dt>${esc(t('second'))}</dt><dd class="line">${esc(sec)} ${c.secondEn ? `<small>${esc(secondName(c, other))}</small>` : ''}</dd>
+          <dt>${esc(t('capital'))}</dt><dd class="line">${esc(capitalName(c, lang))} <small>${esc(capitalName(c, other))}</small>${cityPop(c.capitalPop)}</dd>
+          <dt>${esc(t('second'))}</dt><dd class="line">${esc(sec)} ${c.secondEn ? `<small>${esc(secondName(c, other))}</small>${cityPop(c.secondPop)}` : ''}</dd>
           <dt>${esc(t('population'))}</dt><dd class="line">${esc(formatPopulation(c.population, lang))}</dd>
           <dt>${esc(t('gdp'))}</dt><dd class="line">${esc(formatUsd(c.gdpPerCapita))}</dd>
         </dl>
-        <ul class="intro">${(lang === 'ko' ? c.introKo : c.introEn).map((s) => `<li class="line">${esc(s)}</li>`).join('')}</ul>
+        <ul class="intro">${introLines(c, lang).map((s) => `<li class="line">${esc(s)}</li>`).join('')}</ul>
         <div class="tagline"><span class="tag tag-${c.continent}">${esc(continentName(c.continent))}</span>${recLine}</div>
       </div>
     </div>
@@ -296,6 +303,19 @@ function detailHtml(c: Country): string {
     </div>`;
 }
 
+/** What the read-aloud button says for a card. */
+function cardSpeech(c: Country): string {
+  const sec = secondName(c, lang);
+  const stop = lang === 'ja' || lang === 'zh' ? '。' : '. ';
+  return [countryName(c, lang), `${t('capital')}: ${capitalName(c, lang)}`, sec ? `${t('second')}: ${sec}` : '']
+    .filter(Boolean).join(stop) + stop + introLines(c, lang).join(' ');
+}
+
+function sayOrWarn(text: string): void {
+  const warn = () => toast(t('noVoice'));
+  if (!speak(text, lang, warn)) warn();
+}
+
 function openDetail(i: number, dir = 0): void {
   if (!app.list.length) return;
   app.detail = (i + app.list.length) % app.list.length;
@@ -304,6 +324,7 @@ function openDetail(i: number, dir = 0): void {
   recordView(app.records, c.id, Date.now());
   saveRecordsSoon(app.records);
   showModal(detailHtml(c), 'detail');
+  if (app.settings.speak && !(app.study.hide && !app.revealed)) speak(cardSpeech(c)); else stopSpeech();
   if (dir) kick($('#bigcard'), dir > 0 ? 'slide-l' : 'slide-r');
 }
 
@@ -358,7 +379,7 @@ function promptHtml(q: Question): string {
 }
 
 function qcardInner(q: Question): string {
-  return `${promptHtml(q)}<div class="ask-chip">${esc(fieldLabel(q.answer))} ?</div>`;
+  return `${q.ask !== 'flag' ? `<button class="speak-btn" data-act="sayq" aria-label="${esc(t('readAloud'))}">${icon('speaker')}</button>` : ''}${promptHtml(q)}<div class="ask-chip">${esc(fieldLabel(q.answer))} ?</div>`;
 }
 
 /** Next question: only the question card, the choices and the counter change; the rest stays put. */
@@ -578,9 +599,9 @@ function statsHtml(): string {
     .sort((a, b) => weakness(r.cards[b.id]) - weakness(r.cards[a.id]) || r.cards[b.id].wrong - r.cards[a.id].wrong)
     .slice(0, 10);
   const recent = r.sessions.slice(-10).reverse();
-  const fmtDate = (ms: number) => new Date(ms).toLocaleString(lang === 'ko' ? 'ko-KR' : 'en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+  const fmtDate = (ms: number) => new Date(ms).toLocaleString(LANG_TAG[lang], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
   const pair = (s: SessionRecord) => `${s.ask === 'random' ? t('random') : fieldLabel(s.ask)} → ${s.answer === 'random' ? t('random') : fieldLabel(s.answer)}`;
-  const pages = [lang === 'ko' ? '요약' : 'Summary', lang === 'ko' ? '추이' : 'Trends', lang === 'ko' ? '약점 · 최근' : 'Weak · Recent'];
+  const pages = [t('statsSummary'), t('statsTrends'), t('statsWeak')];
   const pg = Math.max(0, Math.min(2, app.statsPage));
   const bodies: string[] = [];
   {
@@ -633,70 +654,10 @@ function statsHtml(): string {
     </div>`;
 }
 
-// ── Help (paged, like gostop's picture help: a table of contents, then one topic per page) ──
-interface HelpPage { title: Record<Lang, string>; body: Record<Lang, string[]>; demo?: () => string; }
-
-const HELP: HelpPage[] = [
-  {
-    title: { ko: '국가 카드', en: 'Country cards' },
-    body: {
-      ko: ['나라마다 카드가 한 장씩 있어요. 카드에는 국기, 나라 이름, 수도, 제2도시, 인구, 1인당 국민소득, 세 줄 소개가 들어 있어요.',
-        '카드를 섞어서 학습하고, 섞어서 게임을 해요.', 'UN 회원국과 바티칸 시국, 모두 193장이에요.'],
-      en: ['Every country has one card: flag, name, capital, second city, population, GDP per capita and a three-line introduction.',
-        'Shuffle the cards to study, shuffle them again to play.', 'There are 193 cards: the UN member states and Vatican City.'],
-    },
-    demo: () => { const c = byId.get('kr') || COUNTRIES[0]; return `<div class="card mini demo">${flagSvg(c.id)}<span class="nm">${esc(countryName(c, lang))}</span><span class="cap">${esc(capitalName(c, lang))}</span></div>`; },
-  },
-  {
-    title: { ko: '학습하기', en: 'Studying' },
-    body: {
-      ko: ['검색창에 나라, 수도, 제2도시 이름을 한글이나 영어로 넣으면 바로 찾아요.', '가나다순, ABC순, 인구순, 소득순으로 정렬하고 대륙별로 골라 볼 수 있어요.',
-        '섞기를 누르면 카드 순서가 뒤섞여요. 이름 가리기를 켜면 국기만 보고 떠올린 뒤 눌러서 확인해요.', '카드를 열면 좌우로 밀거나 화살표 키로 넘길 수 있어요.'],
-      en: ['Type a country, capital or second city in Korean or English to find it at once.', 'Sort by Korean name, English name, population or income, and filter by continent.',
-        'Shuffle mixes the order. With Hide names on, recall the country from its flag, then tap to check.', 'In an open card, swipe or use the arrow keys to move on.'],
-    },
-  },
-  {
-    title: { ko: '게임 방법', en: 'How to play' },
-    body: {
-      ko: ['문제로 볼 것(국기, 나라, 수도, 제2도시)과 정답으로 고를 것을 정해요. 무작위를 고르면 문제마다 조합이 바뀌어요.',
-        '네 개의 보기 중 하나를 골라요. 틀리면 화면이 흔들리고 휴대폰이 진동해요.', '제2도시가 없는 나라(싱가포르, 바티칸)는 제2도시 문제에 나오지 않아요.'],
-      en: ['Choose what to show (flag, country, capital, second city) and what to answer with. Mixed changes the pair every question.',
-        'Pick one of four choices. A wrong answer shakes the screen and vibrates your phone.', 'Countries without a second city (Singapore, Vatican) never appear in second-city questions.'],
-    },
-  },
-  {
-    title: { ko: '난이도와 점수', en: 'Levels and score' },
-    body: {
-      ko: ['쉬움: 10문제, 보기가 다른 대륙에서 나와요. 보통: 15문제, 보기가 같은 대륙에서 나와요.',
-        `어려움: 20문제, 같은 대륙 보기에 문제마다 ${LEVELS.hard.seconds}초 제한이 있어요. 남은 1초마다 10점을 더 받아요.`,
-        '정답은 100점. 연속으로 맞히면 콤보가 쌓여 한 번에 10%씩, 최대 2배까지 점수가 올라요. 틀리면 콤보가 끊겨요.'],
-      en: ['Easy: 10 questions, choices from other continents. Normal: 15 questions, choices from the same continent.',
-        `Hard: 20 questions, same-continent choices and ${LEVELS.hard.seconds} seconds each. Every second left adds 10 points.`,
-        'A right answer is worth 100. Answers in a row build a combo worth +10% each, up to double. A miss breaks it.'],
-    },
-  },
-  {
-    title: { ko: '통계', en: 'Stats' },
-    body: {
-      ko: ['푼 문제, 정답률, 최고 점수, 최대 콤보, 최근 14일 학습량, 대륙별 정답률을 보여 줘요.', '자주 틀린 나라를 모아 보여 주고, 게임에서 "자주 틀린 카드 위주"를 켜면 그 카드가 먼저 나와요.',
-        '3번 이상 맞히고 정답률이 80% 이상이면 익힌 카드가 돼요. 기록은 이 기기의 브라우저(IndexedDB)에만 저장돼요.'],
-      en: ['See answers, accuracy, best scores, best combo, the last 14 days and accuracy per continent.', 'Your most missed countries are listed; turn on "Focus on weak cards" to meet them first in a game.',
-        'A card is mastered after 3+ right answers at 80% or better. Records stay in this browser only (IndexedDB).'],
-    },
-  },
-  {
-    title: { ko: '설정과 정보', en: 'Settings and about' },
-    body: {
-      ko: ['톱니 단추에서 언어(한국어/English), 효과음, 진동을 바꿀 수 있어요. 진동은 지원하는 기기(주로 안드로이드)에서만 울려요.', STRINGS.aboutText.ko],
-      en: ['The gear button switches language, sound and vibration. Vibration works only where supported (mostly Android).', STRINGS.aboutText.en],
-    },
-  },
-];
 
 function helpHtml(): string {
   if (app.helpPage < 0) {
-    return `<div class="help panel"><h2>${esc(lang === 'ko' ? '도움말 차례' : 'Contents')}</h2>
+    return `<div class="help panel"><h2>${esc(t('helpToc'))}</h2>
       <div class="toc">${HELP.map((h, i) => `<button class="btn toc-btn" data-act="hpage" data-i="${i}"><span class="num">${i + 1}</span>${esc(h.title[lang])}</button>`).join('')}</div></div>`;
   }
   const i = app.helpPage;
@@ -707,7 +668,7 @@ function helpHtml(): string {
       ${h.body[lang].map((p) => `<p>${esc(p)}</p>`).join('')}
       <div class="row help-nav">
         <button class="btn" data-act="hpage" data-i="${i - 1}" ${i === 0 ? 'disabled' : ''}>${icon('left')} ${esc(t('prev'))}</button>
-        <button class="btn" data-act="hpage" data-i="-1">${esc(lang === 'ko' ? '차례' : 'Contents')}</button>
+        <button class="btn" data-act="hpage" data-i="-1">${esc(t('helpContents'))}</button>
         <button class="btn" data-act="hpage" data-i="${i + 1}" ${i === HELP.length - 1 ? 'disabled' : ''}>${esc(t('next'))} ${icon('right')}</button>
       </div>
       <div class="dots">${HELP.map((_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('')}</div>
@@ -744,7 +705,7 @@ function fitLines(root: HTMLElement): void {
     let fs = base;
     for (let k = 0; k < 3; k++) {                       // text widths are not exactly linear; settle in a few steps
       const over = overOf(els);
-      if (over <= 1.005) return;
+      if (over <= 1) return;
       fs = Math.max(base * 0.6, fs / over - 0.2);
       els.forEach((el) => { el.style.fontSize = `${fs}px`; });
       if (fs <= base * 0.6) return;
@@ -753,12 +714,17 @@ function fitLines(root: HTMLElement): void {
   // The three intro lines share one size so they read as one block.
   const intro = lines.filter((el) => el.tagName === 'LI');
   if (intro.length) shrink(intro);
-  // Other lines fit on their own; if one still does not fit, drop its second-language part.
+  // Other lines fit on their own; if one still does not fit, drop its second-language part, then its
+  // city population, before the ellipsis has to cut it.
   for (const el of lines.filter((x) => x.tagName !== 'LI')) {
-    const sm = el.querySelector('small') as HTMLElement | null;
-    if (sm) sm.style.display = '';
+    const extras = Array.prototype.slice.call(el.querySelectorAll('small, .cpop')) as HTMLElement[];
+    extras.forEach((x) => { x.style.display = ''; });
     shrink([el]);
-    if (sm && overOf([el]) > 1.005) { sm.style.display = 'none'; shrink([el]); }
+    for (const x of extras) {
+      if (overOf([el]) <= 1) break;
+      x.style.display = 'none';
+      shrink([el]);
+    }
   }
 }
 
@@ -767,6 +733,7 @@ function closeModal(): void {
   if (!m) return;
   m.classList.remove('open');
   m.innerHTML = '';
+  stopSpeech();
   modalKind = '';
 }
 
@@ -775,10 +742,10 @@ function settingsHtml(): string {
   const tog = (act: string, v: boolean) => `<div class="chips"><button class="chip ${v ? 'on' : ''}" data-act="${act}" data-v="1">${esc(t('on'))}</button><button class="chip ${v ? '' : 'on'}" data-act="${act}" data-v="0">${esc(t('off'))}</button></div>`;
   return `<h2>${esc(t('settings'))}</h2>
     <div class="set-row"><span>${esc(t('language'))}</span><div class="chips">
-      <button class="chip ${lang === 'ko' ? 'on' : ''}" data-act="lang" data-v="ko">한국어</button>
-      <button class="chip ${lang === 'en' ? 'on' : ''}" data-act="lang" data-v="en">English</button></div></div>
+      ${LANGS.map((l) => `<button class="chip ${lang === l ? 'on' : ''}" data-act="lang" data-v="${l}">${LANG_LABEL[l]}</button>`).join('')}</div></div>
     <div class="set-row"><span>${esc(t('sound'))}</span>${tog('snd', s.sound)}</div>
     <div class="set-row"><span>${esc(t('vibration'))}</span>${tog('vib', s.vibrate)}</div>
+    ${canSpeak() ? `<div class="set-row"><span>${esc(t('autoRead'))}</span>${tog('tts', s.speak)}</div>` : ''}
     <h3>${esc(t('about'))}</h3><p class="about">${esc(t('aboutText'))}</p>`;
 }
 
@@ -817,6 +784,9 @@ function onClick(e: Event): void {
       if (app.screen === 'play') { closeModal(); toast(t('appTitle')); } else render();
       if (modalKind === 'settings') showModal(settingsHtml(), 'settings');
       break;
+    case 'tts': app.settings.speak = v === '1'; saveSettings(app.settings); showModal(settingsHtml(), 'settings'); break;
+    case 'speak': { const c = app.list[app.detail]; if (c) sayOrWarn(cardSpeech(c)); break; }
+    case 'sayq': { const p = app.play; if (p) { const q = p.questions[p.index]; sayOrWarn(fieldText(q.country, q.ask, lang)); } break; }
     case 'snd': app.settings.sound = v === '1'; sfx.enabled = app.settings.sound; saveSettings(app.settings); showModal(settingsHtml(), 'settings'); break;
     case 'vib': app.settings.vibrate = v === '1'; sfx.vibrate = app.settings.vibrate; saveSettings(app.settings); if (sfx.vibrate) buzz(30); showModal(settingsHtml(), 'settings'); break;
     // study
@@ -913,6 +883,7 @@ async function boot(): Promise<void> {
   for (const c of COUNTRIES) byId.set(c.id, c);
   app.settings = await loadSettings();
   setLang(app.settings.lang);
+  warmVoices();
   document.title = t('appTitle');
   sfx.enabled = app.settings.sound;
   sfx.vibrate = app.settings.vibrate;

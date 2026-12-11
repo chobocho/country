@@ -3,6 +3,7 @@ COUNTRIES.push(
   {
     id: 'ag', nameKo: '앤티가 바부다', nameEn: 'Antigua and Barbuda',
     capitalKo: '세인트존스', capitalEn: 'St. John\'s', secondKo: '올세인츠', secondEn: 'All Saints',
+    capitalPop: 22200, secondPop: 3900,
     continent: 'americas', population: 94600, gdpPerCapita: 24100,
     introKo: ['카리브해 동쪽의 작은 섬나라이다.', '해변이 365개나 된다고 전해진다.', '관광업이 중심이며 요트 대회가 유명하다.'],
     introEn: ['An eastern Caribbean island nation.', 'Antigua is said to have 365 beaches.', 'Tourism is key, and regattas are famous.'],
@@ -10,6 +11,7 @@ COUNTRIES.push(
   {
     id: 'ar', nameKo: '아르헨티나', nameEn: 'Argentina',
     capitalKo: '부에노스아이레스', capitalEn: 'Buenos Aires', secondKo: '코르도바', secondEn: 'Córdoba',
+    capitalPop: 3120000, secondPop: 1510000,
     continent: 'americas', population: 45900000, gdpPerCapita: 15300,
     introKo: ['남아메리카 남부의 스페인어권 나라이다.', '안데스산맥과 팜파스, 파타고니아가 있다.', '탱고의 고향이며 축구 열기가 뜨겁다.'],
     introEn: ['A long nation in southern South America.', 'It spans the Andes, Pampas and Patagonia.', 'The home of tango, beef and football.'],
@@ -17,6 +19,7 @@ COUNTRIES.push(
   {
     id: 'bs', nameKo: '바하마', nameEn: 'Bahamas',
     capitalKo: '나소', capitalEn: 'Nassau', secondKo: '프리포트', secondEn: 'Freeport',
+    capitalPop: 297000, secondPop: 26900,
     continent: 'americas', population: 403000, gdpPerCapita: 37400,
     introKo: ['플로리다 남동쪽 대서양의 섬나라이다.', '맑고 얕은 바다와 산호초가 아름답다.', '관광업과 금융업이 경제를 이끈다.'],
     introEn: ['About 700 islands southeast of Florida.', 'Clear shallow seas glow turquoise.', 'Tourism and finance drive the economy.'],
@@ -24,6 +27,7 @@ COUNTRIES.push(
   {
     id: 'bb', nameKo: '바베이도스', nameEn: 'Barbados',
     capitalKo: '브리지타운', capitalEn: 'Bridgetown', secondKo: '스페이츠타운', secondEn: 'Speightstown',
+    capitalPop: 110000, secondPop: 3600,
     continent: 'americas', population: 282000, gdpPerCapita: 25400,
     introKo: ['카리브해 동쪽 끝의 작은 섬나라이다.', '럼주의 발상지 중 하나로 꼽힌다.', '크리켓을 사랑하며 관광업이 중심이다.'],
     introEn: ['A lone island in the eastern Caribbean.', 'It is often called a birthplace of rum.', 'Cricket is loved, and tourism leads.'],
@@ -31,6 +35,7 @@ COUNTRIES.push(
   {
     id: 'bz', nameKo: '벨리즈', nameEn: 'Belize',
     capitalKo: '벨모판', capitalEn: 'Belmopan', secondKo: '벨리즈시티', secondEn: 'Belize City',
+    capitalPop: 20600, secondPop: 61500,
     continent: 'americas', population: 425000, gdpPerCapita: 8200,
     introKo: ['중앙아메리카의 영어권 나라이다.', '앞바다에 거대한 산호초 지대가 있다.', '마야 유적과 그레이트 블루홀이 유명하다.'],
     introEn: ['An English-speaking Central American land.', 'A huge barrier reef lines its coast.', 'Famous for Maya ruins and the Blue Hole.'],
@@ -38,6 +43,7 @@ COUNTRIES.push(
   {
     id: 'bo', nameKo: '볼리비아', nameEn: 'Bolivia',
     capitalKo: '수크레', capitalEn: 'Sucre', secondKo: '산타크루스데라시에라', secondEn: 'Santa Cruz de la Sierra',
+    capitalPop: 360000, secondPop: 1610000,
     continent: 'americas', population: 12700000, gdpPerCapita: 3950,
     introKo: ['남아메리카 중부의 내륙국이다.', '세계 최대의 우유니 소금 평원이 있다.', '정부 소재지는 라파스이며 리튬이 많다.'],
     introEn: ['A landlocked country in South America.', 'Salar de Uyuni is the largest salt flat.', 'La Paz is the seat of government.'],
@@ -45,6 +51,7 @@ COUNTRIES.push(
   {
     id: 'br', nameKo: '브라질', nameEn: 'Brazil',
     capitalKo: '브라질리아', capitalEn: 'Brasília', secondKo: '상파울루', secondEn: 'São Paulo',
+    capitalPop: 2820000, secondPop: 11500000,
     continent: 'americas', population: 213000000, gdpPerCapita: 10500,
     introKo: ['남아메리카에서 가장 큰 나라이다.', '아마존 열대 우림의 상당 부분이 있다.', '포르투갈어를 쓰며 삼바 축제가 유명하다.'],
     introEn: ['The largest country in South America.', 'Much of the Amazon rainforest lies here.', 'People speak Portuguese and love samba.'],
@@ -52,6 +59,7 @@ COUNTRIES.push(
   {
     id: 'ca', nameKo: '캐나다', nameEn: 'Canada',
     capitalKo: '오타와', capitalEn: 'Ottawa', secondKo: '토론토', secondEn: 'Toronto',
+    capitalPop: 1020000, secondPop: 2790000,
     continent: 'americas', population: 40600000, gdpPerCapita: 55900,
     introKo: ['면적이 세계 2위인 북아메리카 나라이다.', '로키산맥과 나이아가라 폭포가 있다.', '영어와 프랑스어를 함께 공용어로 쓴다.'],
     introEn: ['A North American giant, second by area.', 'It has the Rockies and Niagara Falls.', 'English and French are both official.'],
@@ -59,6 +67,7 @@ COUNTRIES.push(
   {
     id: 'cl', nameKo: '칠레', nameEn: 'Chile',
     capitalKo: '산티아고', capitalEn: 'Santiago', secondKo: '발파라이소', secondEn: 'Valparaíso',
+    capitalPop: 6160000, secondPop: 951000,
     continent: 'americas', population: 19900000, gdpPerCapita: 17800,
     introKo: ['남미 서해안을 따라 길게 뻗은 나라이다.', '아타카마 사막과 남쪽 빙하가 있다.', '세계 최대의 구리 생산국이다.'],
     introEn: ['A long, narrow land on the Pacific coast.', 'It has the Atacama Desert and glaciers.', 'It is the top copper producer on Earth.'],
@@ -66,6 +75,7 @@ COUNTRIES.push(
   {
     id: 'co', nameKo: '콜롬비아', nameEn: 'Colombia',
     capitalKo: '보고타', capitalEn: 'Bogotá', secondKo: '메데인', secondEn: 'Medellín',
+    capitalPop: 7930000, secondPop: 2620000,
     continent: 'americas', population: 53400000, gdpPerCapita: 8000,
     introKo: ['남아메리카 북서쪽에 있는 나라이다.', '생물 다양성이 손꼽히게 풍부하다.', '커피와 에메랄드, 꽃 수출로 유명하다.'],
     introEn: ['A nation in northwestern South America.', 'One of the most biodiverse countries.', 'Known for coffee, emeralds and flowers.'],
@@ -73,6 +83,7 @@ COUNTRIES.push(
   {
     id: 'cr', nameKo: '코스타리카', nameEn: 'Costa Rica',
     capitalKo: '산호세', capitalEn: 'San José', secondKo: '알라후엘라', secondEn: 'Alajuela',
+    capitalPop: 352000, secondPop: 322000,
     continent: 'americas', population: 5150000, gdpPerCapita: 19500,
     introKo: ['중앙아메리카 남부에 있는 나라이다.', '1948년에 군대를 없앤 나라이다.', '보호 구역이 넓어 생태 관광이 활발하다.'],
     introEn: ['A nation in southern Central America.', 'It abolished its army in 1948.', 'Wide nature reserves draw ecotourists.'],
@@ -80,6 +91,7 @@ COUNTRIES.push(
   {
     id: 'cu', nameKo: '쿠바', nameEn: 'Cuba',
     capitalKo: '아바나', capitalEn: 'Havana', secondKo: '산티아고데쿠바', secondEn: 'Santiago de Cuba',
+    capitalPop: 2130000, secondPop: 510000,
     continent: 'americas', population: 10900000, gdpPerCapita: 9500,
     introKo: ['카리브해에서 가장 큰 섬나라이다.', '아바나 옛 시가지와 클래식카가 명물이다.', '살사 음악과 시가, 사탕수수로 유명하다.'],
     introEn: ['The largest Caribbean island nation.', 'Old Havana and vintage cars are famous.', 'Known for salsa, cigars and sugar cane.'],
@@ -87,6 +99,7 @@ COUNTRIES.push(
   {
     id: 'dm', nameKo: '도미니카 연방', nameEn: 'Dominica',
     capitalKo: '로조', capitalEn: 'Roseau', secondKo: '포츠머스', secondEn: 'Portsmouth',
+    capitalPop: 14700, secondPop: 4170,
     continent: 'americas', population: 66300, gdpPerCapita: 9900,
     introKo: ['카리브해 동쪽의 화산섬 나라이다.', '숲과 폭포가 많아 자연의 섬이라 불린다.', '끓어오르는 호수라는 화산 호수가 있다.'],
     introEn: ['A volcanic island in the east Caribbean.', 'Lush forests earn it the name Nature Isle.', 'It has a hot crater lake, Boiling Lake.'],
@@ -94,6 +107,7 @@ COUNTRIES.push(
   {
     id: 'do', nameKo: '도미니카 공화국', nameEn: 'Dominican Republic',
     capitalKo: '산토도밍고', capitalEn: 'Santo Domingo', secondKo: '산티아고데로스카바예로스', secondEn: 'Santiago de los Caballeros',
+    capitalPop: 1030000, secondPop: 770000,
     continent: 'americas', population: 11600000, gdpPerCapita: 11800,
     introKo: ['히스파니올라섬 동쪽을 차지한 나라이다.', '미주 최초의 유럽식 도시 구역이 있다.', '야구 열기와 메렝게 음악이 유명하다.'],
     introEn: ['It covers the east of Hispaniola island.', 'Its colonial zone is the Americas\' oldest.', 'Famous for baseball and merengue music.'],
@@ -101,6 +115,7 @@ COUNTRIES.push(
   {
     id: 'ec', nameKo: '에콰도르', nameEn: 'Ecuador',
     capitalKo: '키토', capitalEn: 'Quito', secondKo: '과야킬', secondEn: 'Guayaquil',
+    capitalPop: 2680000, secondPop: 2750000,
     continent: 'americas', population: 18500000, gdpPerCapita: 7100,
     introKo: ['적도가 지나며 이름도 적도에서 왔다.', '갈라파고스 제도의 생물이 유명하다.', '바나나 수출이 많고 미국 달러를 쓴다.'],
     introEn: ['Named after the equator that crosses it.', 'The Galápagos are famous for wildlife.', 'It exports bananas and uses the US dollar.'],
@@ -108,6 +123,7 @@ COUNTRIES.push(
   {
     id: 'sv', nameKo: '엘살바도르', nameEn: 'El Salvador',
     capitalKo: '산살바도르', capitalEn: 'San Salvador', secondKo: '산타아나', secondEn: 'Santa Ana',
+    capitalPop: 247000, secondPop: 245000,
     continent: 'americas', population: 6370000, gdpPerCapita: 6100,
     introKo: ['중앙아메리카에서 가장 작은 나라이다.', '화산이 많아 화산의 땅이라 불린다.', '서핑 명소가 많고 미국 달러를 쓴다.'],
     introEn: ['The smallest country in Central America.', 'Its many volcanoes shape the landscape.', 'Known for surfing; it uses the US dollar.'],
@@ -115,6 +131,7 @@ COUNTRIES.push(
   {
     id: 'gd', nameKo: '그레나다', nameEn: 'Grenada',
     capitalKo: '세인트조지스', capitalEn: 'St. George\'s', secondKo: '그렌빌', secondEn: 'Grenville',
+    capitalPop: 33700, secondPop: 2500,
     continent: 'americas', population: 118000, gdpPerCapita: 11000,
     introKo: ['카리브해 남동쪽의 작은 섬나라이다.', '육두구가 나서 향신료의 섬이라 불린다.', '국기에 육두구가 그려져 있다.'],
     introEn: ['A small island nation in the SE Caribbean.', 'Nutmeg makes it the Island of Spice.', 'A nutmeg appears on its national flag.'],
@@ -122,6 +139,7 @@ COUNTRIES.push(
   {
     id: 'gt', nameKo: '과테말라', nameEn: 'Guatemala',
     capitalKo: '과테말라시티', capitalEn: 'Guatemala City', secondKo: '케찰테낭고', secondEn: 'Quetzaltenango',
+    capitalPop: 923000, secondPop: 181000,
     continent: 'americas', population: 18700000, gdpPerCapita: 6500,
     introKo: ['중앙아메리카 최대 인구의 나라이다.', '고대 마야의 중심지로 티칼 유적이 있다.', '화산과 호수가 아름답고 커피가 유명하다.'],
     introEn: ['The most populous Central American land.', 'A Maya heartland, home to Tikal ruins.', 'It has scenic volcanoes and fine coffee.'],
@@ -129,6 +147,7 @@ COUNTRIES.push(
   {
     id: 'gy', nameKo: '가이아나', nameEn: 'Guyana',
     capitalKo: '조지타운', capitalEn: 'Georgetown', secondKo: '린든', secondEn: 'Linden',
+    capitalPop: 118000, secondPop: 27300,
     continent: 'americas', population: 836000, gdpPerCapita: 33000,
     introKo: ['남미 북부 해안의 영어권 나라이다.', '열대 우림과 카이에투르 폭포가 있다.', '해상 유전 개발로 경제가 급성장 중이다.'],
     introEn: ['An English-speaking South American land.', 'It has rainforest and Kaieteur Falls.', 'Offshore oil is driving rapid growth.'],
@@ -136,6 +155,7 @@ COUNTRIES.push(
   {
     id: 'ht', nameKo: '아이티', nameEn: 'Haiti',
     capitalKo: '포르토프랭스', capitalEn: 'Port-au-Prince', secondKo: '카프아이시앵', secondEn: 'Cap-Haïtien',
+    capitalPop: 987000, secondPop: 274000,
     continent: 'americas', population: 12000000, gdpPerCapita: 2250,
     introKo: ['히스파니올라섬 서쪽을 차지한 나라이다.', '1804년 중남미 최초로 독립을 이뤘다.', '프랑스어와 아이티 크리올어를 쓴다.'],
     introEn: ['It covers the west of Hispaniola island.', 'Latin America\'s first independent state.', 'French and Haitian Creole are spoken.'],
@@ -143,6 +163,7 @@ COUNTRIES.push(
   {
     id: 'hn', nameKo: '온두라스', nameEn: 'Honduras',
     capitalKo: '테구시갈파', capitalEn: 'Tegucigalpa', secondKo: '산페드로술라', secondEn: 'San Pedro Sula',
+    capitalPop: 1280000, secondPop: 800000,
     continent: 'americas', population: 11000000, gdpPerCapita: 3700,
     introKo: ['중앙아메리카에 있으며 두 바다에 닿는다.', '코판 마야 유적의 조각이 정교하다.', '커피와 바나나를 많이 수출한다.'],
     introEn: ['A Central American nation on two coasts.', 'The Maya site of Copán has fine carvings.', 'It exports coffee and bananas.'],
@@ -150,6 +171,7 @@ COUNTRIES.push(
   {
     id: 'jm', nameKo: '자메이카', nameEn: 'Jamaica',
     capitalKo: '킹스턴', capitalEn: 'Kingston', secondKo: '몬테고베이', secondEn: 'Montego Bay',
+    capitalPop: 662000, secondPop: 110000,
     continent: 'americas', population: 2830000, gdpPerCapita: 7300,
     introKo: ['카리브해에 있는 영어권 섬나라이다.', '레게 음악의 발상지이다.', '육상 단거리 강국으로 잘 알려져 있다.'],
     introEn: ['An English-speaking Caribbean island.', 'It is the birthplace of reggae music.', 'It produces many world-class sprinters.'],
@@ -157,6 +179,7 @@ COUNTRIES.push(
   {
     id: 'mx', nameKo: '멕시코', nameEn: 'Mexico',
     capitalKo: '멕시코시티', capitalEn: 'Mexico City', secondKo: '과달라하라', secondEn: 'Guadalajara',
+    capitalPop: 9210000, secondPop: 1390000,
     continent: 'americas', population: 133000000, gdpPerCapita: 14100,
     introKo: ['북아메리카 남부에 있는 나라이다.', '아즈텍과 마야 문명의 유적이 남아 있다.', '스페인어 인구가 세계에서 가장 많다.'],
     introEn: ['A country in southern North America.', 'Aztec and Maya ruins dot the land.', 'It has the most Spanish speakers on Earth.'],
@@ -164,6 +187,7 @@ COUNTRIES.push(
   {
     id: 'ni', nameKo: '니카라과', nameEn: 'Nicaragua',
     capitalKo: '마나과', capitalEn: 'Managua', secondKo: '레온', secondEn: 'León',
+    capitalPop: 1060000, secondPop: 213000,
     continent: 'americas', population: 7130000, gdpPerCapita: 2900,
     introKo: ['중앙아메리카에서 가장 넓은 나라이다.', '니카라과호와 여러 화산이 있다.', '그라나다 같은 식민지풍 도시가 아름답다.'],
     introEn: ['The largest country in Central America.', 'It has Lake Nicaragua and many volcanoes.', 'Colonial towns like Granada are charming.'],
@@ -171,6 +195,7 @@ COUNTRIES.push(
   {
     id: 'pa', nameKo: '파나마', nameEn: 'Panama',
     capitalKo: '파나마시티', capitalEn: 'Panama City', secondKo: '콜론', secondEn: 'Colón',
+    capitalPop: 1090000, secondPop: 282000,
     continent: 'americas', population: 4620000, gdpPerCapita: 19700,
     introKo: ['두 아메리카를 잇는 좁은 땅의 나라이다.', '파나마 운하가 두 대양을 연결한다.', '운하와 물류, 금융업이 경제를 이끈다.'],
     introEn: ['A narrow link between the two Americas.', 'The Panama Canal joins two oceans.', 'Canal trade and finance drive its economy.'],
@@ -178,6 +203,7 @@ COUNTRIES.push(
   {
     id: 'py', nameKo: '파라과이', nameEn: 'Paraguay',
     capitalKo: '아순시온', capitalEn: 'Asunción', secondKo: '시우다드델에스테', secondEn: 'Ciudad del Este',
+    capitalPop: 462000, secondPop: 304000,
     continent: 'americas', population: 7050000, gdpPerCapita: 6700,
     introKo: ['남아메리카 한가운데의 내륙국이다.', '원주민 언어인 과라니어도 공용어이다.', '이타이푸 댐 덕분에 전기를 수출한다.'],
     introEn: ['A landlocked nation in mid South America.', 'Guaraní is official along with Spanish.', 'The Itaipu Dam lets it export power.'],
@@ -185,6 +211,7 @@ COUNTRIES.push(
   {
     id: 'pe', nameKo: '페루', nameEn: 'Peru',
     capitalKo: '리마', capitalEn: 'Lima', secondKo: '아레키파', secondEn: 'Arequipa',
+    capitalPop: 8570000, secondPop: 1010000,
     continent: 'americas', population: 34600000, gdpPerCapita: 8600,
     introKo: ['남아메리카 서부 태평양 연안의 나라이다.', '잉카의 중심지로 마추픽추가 유명하다.', '구리와 은 등 광물 자원이 풍부하다.'],
     introEn: ['A Pacific coast nation in South America.', 'The Inca site Machu Picchu is famous.', 'It is rich in copper, silver and more.'],
@@ -192,6 +219,7 @@ COUNTRIES.push(
   {
     id: 'kn', nameKo: '세인트키츠 네비스', nameEn: 'Saint Kitts and Nevis',
     capitalKo: '바스테르', capitalEn: 'Basseterre', secondKo: '찰스타운', secondEn: 'Charlestown',
+    capitalPop: 13200, secondPop: 1820,
     continent: 'americas', population: 46900, gdpPerCapita: 23000,
     introKo: ['두 섬으로 된 카리브해의 작은 나라이다.', '아메리카에서 면적과 인구가 가장 작다.', '관광업이 경제의 중심이다.'],
     introEn: ['A two-island nation in the Caribbean.', 'The smallest country in the Americas.', 'Tourism is central to its economy.'],
@@ -199,6 +227,7 @@ COUNTRIES.push(
   {
     id: 'lc', nameKo: '세인트루시아', nameEn: 'Saint Lucia',
     capitalKo: '캐스트리스', capitalEn: 'Castries', secondKo: '비외포르', secondEn: 'Vieux Fort',
+    capitalPop: 20000, secondPop: 16300,
     continent: 'americas', population: 181000, gdpPerCapita: 14600,
     introKo: ['카리브해 동부의 화산섬 나라이다.', '두 봉우리 피통산이 섬의 상징이다.', '관광업이 중요하고 바나나도 재배한다.'],
     introEn: ['A volcanic island nation in the Caribbean.', 'The twin peaks of the Pitons are iconic.', 'Tourism matters, and bananas are grown.'],
@@ -206,6 +235,7 @@ COUNTRIES.push(
   {
     id: 'vc', nameKo: '세인트빈센트 그레나딘', nameEn: 'Saint Vincent and the Grenadines',
     capitalKo: '킹스타운', capitalEn: 'Kingstown', secondKo: '조지타운', secondEn: 'Georgetown',
+    capitalPop: 12900, secondPop: 1700,
     continent: 'americas', population: 99900, gdpPerCapita: 11300,
     introKo: ['본섬과 그레나딘 제도로 된 나라이다.', '본섬에 활화산 수프리에르가 있다.', '섬들 사이의 맑은 바다는 요트 명소이다.'],
     introEn: ['It joins Saint Vincent and the Grenadines.', 'La Soufrière is an active volcano.', 'Its clear waters are great for sailing.'],
@@ -213,6 +243,7 @@ COUNTRIES.push(
   {
     id: 'sr', nameKo: '수리남', nameEn: 'Suriname',
     capitalKo: '파라마리보', capitalEn: 'Paramaribo', secondKo: '렐리도르프', secondEn: 'Lelydorp',
+    capitalPop: 241000, secondPop: 18200,
     continent: 'americas', population: 646000, gdpPerCapita: 7400,
     introKo: ['남아메리카에서 가장 작은 나라이다.', '네덜란드어가 공용어인 다민족 나라이다.', '열대 우림이 넓고 금과 석유가 난다.'],
     introEn: ['The smallest nation in South America.', 'Dutch is official in this diverse land.', 'It has rainforest, gold and oil.'],
@@ -220,6 +251,7 @@ COUNTRIES.push(
   {
     id: 'tt', nameKo: '트리니다드 토바고', nameEn: 'Trinidad and Tobago',
     capitalKo: '포트오브스페인', capitalEn: 'Port of Spain', secondKo: '산페르난도', secondEn: 'San Fernando',
+    capitalPop: 37100, secondPop: 48800,
     continent: 'americas', population: 1510000, gdpPerCapita: 19500,
     introKo: ['베네수엘라 북동쪽 앞바다의 섬나라이다.', '스틸 팬과 칼립소, 카니발의 고향이다.', '석유와 천연가스 산업이 발달했다.'],
     introEn: ['Two islands just off northeast Venezuela.', 'Home of the steelpan and calypso music.', 'Oil and gas power its economy.'],
@@ -227,6 +259,7 @@ COUNTRIES.push(
   {
     id: 'us', nameKo: '미국', nameEn: 'United States',
     capitalKo: '워싱턴 D.C.', capitalEn: 'Washington, D.C.', secondKo: '뉴욕', secondEn: 'New York',
+    capitalPop: 702000, secondPop: 8480000,
     continent: 'americas', population: 349000000, gdpPerCapita: 92900,
     introKo: ['북아메리카의 50개 주 연방 국가이다.', '경제 규모가 세계에서 가장 크다.', '영화와 음악, 첨단 기술로 유명하다.'],
     introEn: ['A federal republic of 50 states.', 'It has the largest economy in the world.', 'Its films, music and tech reach the world.'],
@@ -234,6 +267,7 @@ COUNTRIES.push(
   {
     id: 'uy', nameKo: '우루과이', nameEn: 'Uruguay',
     capitalKo: '몬테비데오', capitalEn: 'Montevideo', secondKo: '살토', secondEn: 'Salto',
+    capitalPop: 1300000, secondPop: 104000,
     continent: 'americas', population: 3380000, gdpPerCapita: 24500,
     introKo: ['브라질과 아르헨티나 사이의 나라이다.', '1930년 첫 월드컵을 열고 우승했다.', '목축업이 발달해 소고기 수출이 많다.'],
     introEn: ['A nation between Brazil and Argentina.', 'It hosted and won the first World Cup.', 'Cattle ranching is a key industry.'],
@@ -241,6 +275,7 @@ COUNTRIES.push(
   {
     id: 've', nameKo: '베네수엘라', nameEn: 'Venezuela',
     capitalKo: '카라카스', capitalEn: 'Caracas', secondKo: '마라카이보', secondEn: 'Maracaibo',
+    capitalPop: 1940000, secondPop: 1460000,
     continent: 'americas', population: 28800000, gdpPerCapita: 4200,
     introKo: ['남미 북쪽 끝 카리브해에 면한 나라이다.', '세계에서 가장 높은 앙헬 폭포가 있다.', '석유 매장량이 세계 최대로 꼽힌다.'],
     introEn: ['A northern South American nation.', 'It has Angel Falls, the tallest waterfall.', 'It holds the largest proven oil reserves.'],

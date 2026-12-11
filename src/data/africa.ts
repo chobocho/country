@@ -3,6 +3,7 @@ COUNTRIES.push(
   {
     id: 'dz', nameKo: '알제리', nameEn: 'Algeria',
     capitalKo: '알제', capitalEn: 'Algiers', secondKo: '오랑', secondEn: 'Oran',
+    capitalPop: 2990000, secondPop: 853000,
     continent: 'africa', population: 47400000, gdpPerCapita: 5600,
     introKo: ['아프리카에서 면적이 가장 넓은 나라다.', '국토 대부분이 사하라 사막이다.', '석유와 천연가스 수출이 경제의 중심이다.'],
     introEn: ['The largest country in Africa by area.', 'Most of its land lies in the Sahara.', 'Oil and gas exports drive its economy.'],
@@ -10,6 +11,7 @@ COUNTRIES.push(
   {
     id: 'ao', nameKo: '앙골라', nameEn: 'Angola',
     capitalKo: '루안다', capitalEn: 'Luanda', secondKo: '우암부', secondEn: 'Huambo',
+    capitalPop: 2570000, secondPop: 666000,
     continent: 'africa', population: 39900000, gdpPerCapita: 2350,
     introKo: ['아프리카 남서부 대서양 연안의 나라다.', '포르투갈어를 쓰며 1975년에 독립했다.', '석유와 다이아몬드를 주로 수출한다.'],
     introEn: ['A country on the southwest African coast.', 'Portuguese-speaking, independent in 1975.', 'It exports mainly oil and diamonds.'],
@@ -17,6 +19,7 @@ COUNTRIES.push(
   {
     id: 'bj', nameKo: '베냉', nameEn: 'Benin',
     capitalKo: '포르토노보', capitalEn: 'Porto-Novo', secondKo: '코토누', secondEn: 'Cotonou',
+    capitalPop: 264000, secondPop: 679000,
     continent: 'africa', population: 14800000, gdpPerCapita: 1560,
     introKo: ['서아프리카 기니만에 접한 긴 나라다.', '정부 기관 대부분은 코토누에 있다.', '옛 다호메이 왕국이 있던 땅이다.'],
     introEn: ['A narrow country on the Gulf of Guinea.', 'Most government offices are in Cotonou.', 'It was home to the Kingdom of Dahomey.'],
@@ -24,6 +27,7 @@ COUNTRIES.push(
   {
     id: 'bw', nameKo: '보츠와나', nameEn: 'Botswana',
     capitalKo: '가보로네', capitalEn: 'Gaborone', secondKo: '프랜시스타운', secondEn: 'Francistown',
+    capitalPop: 246000, secondPop: 103000,
     continent: 'africa', population: 2560000, gdpPerCapita: 7300,
     introKo: ['아프리카 남부의 내륙국이다.', '칼라하리 사막이 국토를 넓게 덮고 있다.', '다이아몬드 생산으로 경제가 성장했다.'],
     introEn: ['A landlocked country in southern Africa.', 'The Kalahari Desert covers much of it.', 'Diamond mining has powered its growth.'],
@@ -31,6 +35,7 @@ COUNTRIES.push(
   {
     id: 'bf', nameKo: '부르키나파소', nameEn: 'Burkina Faso',
     capitalKo: '와가두구', capitalEn: 'Ouagadougou', secondKo: '보보디울라소', secondEn: 'Bobo-Dioulasso',
+    capitalPop: 2420000, secondPop: 904000,
     continent: 'africa', population: 24600000, gdpPerCapita: 1000,
     introKo: ['서아프리카 내륙에 있는 나라다.', '이름은 정직한 사람들의 땅이라는 뜻이다.', '아프리카 큰 영화제 페스파코가 열린다.'],
     introEn: ['A landlocked country in West Africa.', 'Its name means land of upright people.', 'It hosts FESPACO, a major film festival.'],
@@ -38,6 +43,7 @@ COUNTRIES.push(
   {
     id: 'bi', nameKo: '부룬디', nameEn: 'Burundi',
     capitalKo: '기테가', capitalEn: 'Gitega', secondKo: '부줌부라', secondEn: 'Bujumbura',
+    capitalPop: 135000, secondPop: 1010000,
     continent: 'africa', population: 14700000, gdpPerCapita: 200,
     introKo: ['동아프리카의 작은 고원 내륙국이다.', '탕가니카 호수의 북동쪽 끝에 닿아 있다.', '커피와 차를 주로 수출하는 농업국이다.'],
     introEn: ['A small, hilly country in East Africa.', 'It lies on Lake Tanganyika.', 'Coffee and tea are its main exports.'],
@@ -45,6 +51,7 @@ COUNTRIES.push(
   {
     id: 'cv', nameKo: '카보베르데', nameEn: 'Cabo Verde',
     capitalKo: '프라이아', capitalEn: 'Praia', secondKo: '민델루', secondEn: 'Mindelo',
+    capitalPop: 142000, secondPop: 69900,
     continent: 'africa', population: 530000, gdpPerCapita: 5300,
     introKo: ['대서양의 화산섬 10개로 이루어졌다.', '모르나라는 음악으로 잘 알려져 있다.', '포르투갈어를 쓰며 관광업이 발달했다.'],
     introEn: ['Ten volcanic islands in the Atlantic.', 'The islands are famous for morna music.', 'Portuguese is spoken; tourism is key.'],
@@ -52,6 +59,7 @@ COUNTRIES.push(
   {
     id: 'cm', nameKo: '카메룬', nameEn: 'Cameroon',
     capitalKo: '야운데', capitalEn: 'Yaoundé', secondKo: '두알라', secondEn: 'Douala',
+    capitalPop: 2770000, secondPop: 2770000,
     continent: 'africa', population: 30300000, gdpPerCapita: 1800,
     introKo: ['중앙아프리카 서쪽 기니만에 접해 있다.', '사막과 열대 우림을 모두 품고 있다.', '프랑스어와 영어를 함께 공용어로 쓴다.'],
     introEn: ['It lies on the Gulf of Guinea.', 'Nicknamed Africa in miniature.', 'French and English are both official.'],
@@ -59,6 +67,7 @@ COUNTRIES.push(
   {
     id: 'cf', nameKo: '중앙아프리카 공화국', nameEn: 'Central African Republic',
     capitalKo: '방기', capitalEn: 'Bangui', secondKo: '빔보', secondEn: 'Bimbo',
+    capitalPop: 889000, secondPop: 267000,
     continent: 'africa', population: 5600000, gdpPerCapita: 540,
     introKo: ['아프리카 대륙 한가운데의 내륙국이다.', '남쪽으로 우방기강이 국경을 이룬다.', '다이아몬드와 목재가 주요 자원이다.'],
     introEn: ['It lies near the very center of Africa.', 'Its southern border follows the Ubangi.', 'Diamonds and timber are key resources.'],
@@ -66,6 +75,7 @@ COUNTRIES.push(
   {
     id: 'td', nameKo: '차드', nameEn: 'Chad',
     capitalKo: '은자메나', capitalEn: 'N\'Djamena', secondKo: '문두', secondEn: 'Moundou',
+    capitalPop: 1530000, secondPop: 137000,
     continent: 'africa', population: 21600000, gdpPerCapita: 950,
     introKo: ['아프리카 중북부의 넓은 내륙국이다.', '나라 이름은 차드 호에서 따왔다.', '프랑스어와 아랍어를 공용어로 쓴다.'],
     introEn: ['Landlocked; its north lies in the Sahara.', 'It is named after Lake Chad.', 'French and Arabic are official languages.'],
@@ -73,6 +83,7 @@ COUNTRIES.push(
   {
     id: 'km', nameKo: '코모로', nameEn: 'Comoros',
     capitalKo: '모로니', capitalEn: 'Moroni', secondKo: '무차무두', secondEn: 'Mutsamudu',
+    capitalPop: 111000, secondPop: 30000,
     continent: 'africa', population: 880000, gdpPerCapita: 1800,
     introKo: ['인도양에 있는 화산섬 나라다.', '바닐라와 일랑일랑 같은 향료를 키운다.', '아랍어, 프랑스어, 코모로어를 쓴다.'],
     introEn: ['Volcanic islands in the Indian Ocean.', 'It grows vanilla and ylang-ylang.', 'Arabic, French and Comorian are spoken.'],
@@ -80,6 +91,7 @@ COUNTRIES.push(
   {
     id: 'cg', nameKo: '콩고 공화국', nameEn: 'Republic of the Congo',
     capitalKo: '브라자빌', capitalEn: 'Brazzaville', secondKo: '푸앵트누아르', secondEn: 'Pointe-Noire',
+    capitalPop: 1840000, secondPop: 1160000,
     continent: 'africa', population: 6600000, gdpPerCapita: 2400,
     introKo: ['적도가 지나는 중앙아프리카 나라다.', '콩고강 건너편에 킨샤사가 마주 보인다.', '석유가 주요 수출품이고 숲이 넓다.'],
     introEn: ['A Central African country on the equator.', 'Kinshasa lies just across the Congo River.', 'Oil is its main export; forests are vast.'],
@@ -87,6 +99,7 @@ COUNTRIES.push(
   {
     id: 'cd', nameKo: '콩고 민주 공화국', nameEn: 'DR Congo',
     capitalKo: '킨샤사', capitalEn: 'Kinshasa', secondKo: '루붐바시', secondEn: 'Lubumbashi',
+    capitalPop: 17000000, secondPop: 2580000,
     continent: 'africa', population: 116000000, gdpPerCapita: 700,
     introKo: ['사하라 이남에서 가장 넓은 나라다.', '콩고강과 거대한 열대 우림이 있다.', '코발트와 구리가 많이 묻혀 있다.'],
     introEn: ['The largest country in sub-Saharan Africa.', 'Vast rainforests line the Congo River.', 'It holds large cobalt and copper reserves.'],
@@ -94,6 +107,7 @@ COUNTRIES.push(
   {
     id: 'ci', nameKo: '코트디부아르', nameEn: 'Côte d\'Ivoire',
     capitalKo: '야무수크로', capitalEn: 'Yamoussoukro', secondKo: '아비장', secondEn: 'Abidjan',
+    capitalPop: 362000, secondPop: 5620000,
     continent: 'africa', population: 33000000, gdpPerCapita: 3000,
     introKo: ['이름이 상아 해안을 뜻하는 나라다.', '세계 최대의 카카오 생산국이다.', '정부 기관 대부분은 아비장에 있다.'],
     introEn: ['Its name means Ivory Coast in French.', 'It is the world\'s top cocoa producer.', 'Most government offices are in Abidjan.'],
@@ -101,6 +115,7 @@ COUNTRIES.push(
   {
     id: 'dj', nameKo: '지부티', nameEn: 'Djibouti',
     capitalKo: '지부티', capitalEn: 'Djibouti', secondKo: '알리사비에', secondEn: 'Ali Sabieh',
+    capitalPop: 604000, secondPop: 37900,
     continent: 'africa', population: 1190000, gdpPerCapita: 3900,
     introKo: ['홍해 입구에 있는 작은 나라다.', '국민 대부분이 수도에 모여 산다.', '항구가 에티오피아의 관문 역할을 한다.'],
     introEn: ['A small state at the mouth of the Red Sea.', 'Most people live in the capital city.', 'Its ports serve as a gateway for Ethiopia.'],
@@ -108,6 +123,7 @@ COUNTRIES.push(
   {
     id: 'eg', nameKo: '이집트', nameEn: 'Egypt',
     capitalKo: '카이로', capitalEn: 'Cairo', secondKo: '알렉산드리아', secondEn: 'Alexandria',
+    capitalPop: 10100000, secondPop: 5380000,
     continent: 'africa', population: 120000000, gdpPerCapita: 3400,
     introKo: ['나일강을 따라 대부분의 사람이 산다.', '기자의 피라미드와 스핑크스가 있다.', '수에즈 운하가 두 바다를 잇는다.'],
     introEn: ['Most people live along the Nile River.', 'It is home to the pyramids of Giza.', 'The Suez Canal crosses its territory.'],
@@ -115,6 +131,7 @@ COUNTRIES.push(
   {
     id: 'gq', nameKo: '적도 기니', nameEn: 'Equatorial Guinea',
     capitalKo: '말라보', capitalEn: 'Malabo', secondKo: '바타', secondEn: 'Bata',
+    capitalPop: 297000, secondPop: 250000,
     continent: 'africa', population: 1960000, gdpPerCapita: 7000,
     introKo: ['본토와 비오코섬 등으로 이루어졌다.', '아프리카 유일의 스페인어 공용 국가다.', '석유와 가스 수출이 경제를 이끈다.'],
     introEn: ['A mainland region plus islands like Bioko.', 'The only African country using Spanish.', 'Oil and gas exports drive its economy.'],
@@ -122,6 +139,7 @@ COUNTRIES.push(
   {
     id: 'er', nameKo: '에리트레아', nameEn: 'Eritrea',
     capitalKo: '아스마라', capitalEn: 'Asmara', secondKo: '케렌', secondEn: 'Keren',
+    capitalPop: 963000, secondPop: 146000,
     continent: 'africa', population: 3600000, gdpPerCapita: 680,
     introKo: ['홍해를 따라 긴 해안선을 가진 나라다.', '아스마라의 근대 건축은 세계 유산이다.', '농업과 광업이 주요 산업이다.'],
     introEn: ['It has a long Red Sea coastline.', 'Its modernist capital is UNESCO-listed.', 'Farming and mining are key industries.'],
@@ -129,6 +147,7 @@ COUNTRIES.push(
   {
     id: 'sz', nameKo: '에스와티니', nameEn: 'Eswatini',
     capitalKo: '음바바네', capitalEn: 'Mbabane', secondKo: '만지니', secondEn: 'Manzini',
+    capitalPop: 94900, secondPop: 110000,
     continent: 'africa', population: 1260000, gdpPerCapita: 4100,
     introKo: ['남아공과 모잠비크 사이의 작은 왕국이다.', '왕실과 의회는 로밤바에 있다.', '2018년에 국명을 에스와티니로 바꿨다.'],
     introEn: ['A small kingdom bordering Mozambique.', 'The royal and legislative seat is Lobamba.', 'It was called Swaziland until 2018.'],
@@ -136,6 +155,7 @@ COUNTRIES.push(
   {
     id: 'et', nameKo: '에티오피아', nameEn: 'Ethiopia',
     capitalKo: '아디스아바바', capitalEn: 'Addis Ababa', secondKo: '디레다와', secondEn: 'Dire Dawa',
+    capitalPop: 3950000, secondPop: 440000,
     continent: 'africa', population: 138000000, gdpPerCapita: 1100,
     introKo: ['아프리카의 뿔에 있는 내륙국이다.', '커피의 원산지로 알려져 있다.', '아프리카 연합 본부가 있는 나라다.'],
     introEn: ['A landlocked nation in the Horn of Africa.', 'It is known as the birthplace of coffee.', 'The African Union is based here.'],
@@ -143,6 +163,7 @@ COUNTRIES.push(
   {
     id: 'ga', nameKo: '가봉', nameEn: 'Gabon',
     capitalKo: '리브르빌', capitalEn: 'Libreville', secondKo: '포르장티', secondEn: 'Port-Gentil',
+    capitalPop: 704000, secondPop: 136000,
     continent: 'africa', population: 2600000, gdpPerCapita: 8300,
     introKo: ['적도가 지나는 대서양 연안 나라다.', '국토 대부분이 열대 우림이다.', '석유와 망간이 주요 자원이다.'],
     introEn: ['An Atlantic nation crossed by the equator.', 'Rainforest covers most of the country.', 'Oil and manganese are key resources.'],
@@ -150,6 +171,7 @@ COUNTRIES.push(
   {
     id: 'gm', nameKo: '감비아', nameEn: 'Gambia',
     capitalKo: '반줄', capitalEn: 'Banjul', secondKo: '세레쿤다', secondEn: 'Serekunda',
+    capitalPop: 31300, secondPop: 340000,
     continent: 'africa', population: 2840000, gdpPerCapita: 900,
     introKo: ['아프리카 본토에서 가장 작은 나라다.', '감비아강을 따라 길게 뻗어 있다.', '땅콩 재배와 관광이 주요 산업이다.'],
     introEn: ['Mainland Africa\'s smallest country.', 'It stretches along the Gambia River.', 'Groundnuts and tourism are key industries.'],
@@ -157,6 +179,7 @@ COUNTRIES.push(
   {
     id: 'gh', nameKo: '가나', nameEn: 'Ghana',
     capitalKo: '아크라', capitalEn: 'Accra', secondKo: '쿠마시', secondEn: 'Kumasi',
+    capitalPop: 2560000, secondPop: 3630000,
     continent: 'africa', population: 35600000, gdpPerCapita: 2600,
     introKo: ['서아프리카 기니만에 접한 나라다.', '1957년 사하라 이남 최초로 독립했다.', '금, 카카오, 석유가 주요 수출품이다.'],
     introEn: ['An English-speaking West African nation.', 'It won independence in 1957.', 'Gold, cocoa and oil are its main exports.'],
@@ -164,6 +187,7 @@ COUNTRIES.push(
   {
     id: 'gn', nameKo: '기니', nameEn: 'Guinea',
     capitalKo: '코나크리', capitalEn: 'Conakry', secondKo: '은제레코레', secondEn: 'Nzérékoré',
+    capitalPop: 1660000, secondPop: 195000,
     continent: 'africa', population: 15200000, gdpPerCapita: 1700,
     introKo: ['서아프리카 대서양 연안의 나라다.', '니제르강이 이곳 고원에서 시작된다.', '보크사이트 매장량이 세계 최대급이다.'],
     introEn: ['A French-speaking nation on the Atlantic.', 'The Niger River begins in its highlands.', 'It has vast reserves of bauxite.'],
@@ -171,6 +195,7 @@ COUNTRIES.push(
   {
     id: 'gw', nameKo: '기니비사우', nameEn: 'Guinea-Bissau',
     capitalKo: '비사우', capitalEn: 'Bissau', secondKo: '가부', secondEn: 'Gabú',
+    capitalPop: 492000, secondPop: 46000,
     continent: 'africa', population: 2240000, gdpPerCapita: 1000,
     introKo: ['포르투갈어를 쓰는 서아프리카 나라다.', '비자고스 제도의 자연이 잘 보존되었다.', '캐슈너트가 가장 중요한 수출품이다.'],
     introEn: ['A small Portuguese-speaking country.', 'The Bijagós Islands have rich wildlife.', 'Cashew nuts are its top export.'],
@@ -178,6 +203,7 @@ COUNTRIES.push(
   {
     id: 'ke', nameKo: '케냐', nameEn: 'Kenya',
     capitalKo: '나이로비', capitalEn: 'Nairobi', secondKo: '몸바사', secondEn: 'Mombasa',
+    capitalPop: 4400000, secondPop: 1210000,
     continent: 'africa', population: 58300000, gdpPerCapita: 2500,
     introKo: ['동아프리카 인도양 연안의 나라다.', '마사이마라에서 사파리를 즐길 수 있다.', '차와 꽃을 수출하며 마라톤 강국이다.'],
     introEn: ['An East African country on the equator.', 'Safaris in the Maasai Mara are famous.', 'Known for tea, flowers and marathoners.'],
@@ -185,6 +211,7 @@ COUNTRIES.push(
   {
     id: 'ls', nameKo: '레소토', nameEn: 'Lesotho',
     capitalKo: '마세루', capitalEn: 'Maseru', secondKo: '테야테야넹', secondEn: 'Teyateyaneng',
+    capitalPop: 331000, secondPop: 75100,
     continent: 'africa', population: 2380000, gdpPerCapita: 1000,
     introKo: ['남아공에 완전히 둘러싸인 왕국이다.', '국토 전체가 해발 1,000m 이상이다.', '고원의 물을 남아공에 판다.'],
     introEn: ['A kingdom completely inside South Africa.', 'All its land lies above 1,000 m.', 'It sells highland water to South Africa.'],
@@ -192,6 +219,7 @@ COUNTRIES.push(
   {
     id: 'lr', nameKo: '라이베리아', nameEn: 'Liberia',
     capitalKo: '먼로비아', capitalEn: 'Monrovia', secondKo: '그반가', secondEn: 'Gbarnga',
+    capitalPop: 1760000, secondPop: 56000,
     continent: 'africa', population: 5730000, gdpPerCapita: 900,
     introKo: ['영어를 쓰는 서아프리카 연안 나라다.', '미국의 해방 노예들이 세운 나라다.', '많은 선박이 이 나라에 등록되어 있다.'],
     introEn: ['An English-speaking West African country.', 'Freed slaves from the US founded it.', 'Many ships worldwide are registered here.'],
@@ -199,6 +227,7 @@ COUNTRIES.push(
   {
     id: 'ly', nameKo: '리비아', nameEn: 'Libya',
     capitalKo: '트리폴리', capitalEn: 'Tripoli', secondKo: '벵가지', secondEn: 'Benghazi',
+    capitalPop: 1170000, secondPop: 860000,
     continent: 'africa', population: 7500000, gdpPerCapita: 6100,
     introKo: ['지중해 연안의 사막이 많은 나라다.', '렙티스 마그나 등 로마 유적이 있다.', '석유 매장량이 아프리카 최대급이다.'],
     introEn: ['A mostly desert land on the Mediterranean.', 'Roman ruins like Leptis Magna remain.', 'It has huge oil reserves.'],
@@ -206,6 +235,7 @@ COUNTRIES.push(
   {
     id: 'mg', nameKo: '마다가스카르', nameEn: 'Madagascar',
     capitalKo: '안타나나리보', capitalEn: 'Antananarivo', secondKo: '투아마시나', secondEn: 'Toamasina',
+    capitalPop: 1280000, secondPop: 326000,
     continent: 'africa', population: 33000000, gdpPerCapita: 560,
     introKo: ['세계 네 번째로 큰 섬에 있는 나라다.', '여우원숭이 등 고유종이 아주 많다.', '바닐라 생산량이 세계 최고 수준이다.'],
     introEn: ['It lies on the world\'s 4th-largest island.', 'Lemurs and many species live only here.', 'It is a top producer of vanilla.'],
@@ -213,6 +243,7 @@ COUNTRIES.push(
   {
     id: 'mw', nameKo: '말라위', nameEn: 'Malawi',
     capitalKo: '릴롱궤', capitalEn: 'Lilongwe', secondKo: '블랜타이어', secondEn: 'Blantyre',
+    capitalPop: 989000, secondPop: 800000,
     continent: 'africa', population: 22700000, gdpPerCapita: 580,
     introKo: ['말라위 호를 따라 길게 뻗은 내륙국이다.', '호수에는 색이 화려한 시클리드가 산다.', '아프리카의 따뜻한 심장이라 불린다.'],
     introEn: ['A landlocked country along Lake Malawi.', 'The lake teems with colorful cichlid fish.', 'Nicknamed the Warm Heart of Africa.'],
@@ -220,6 +251,7 @@ COUNTRIES.push(
   {
     id: 'ml', nameKo: '말리', nameEn: 'Mali',
     capitalKo: '바마코', capitalEn: 'Bamako', secondKo: '시카소', secondEn: 'Sikasso',
+    capitalPop: 2820000, secondPop: 226000,
     continent: 'africa', population: 25900000, gdpPerCapita: 1100,
     introKo: ['니제르강이 흐르는 서아프리카 내륙국이다.', '팀북투는 옛 학문의 도시로 유명하다.', '금과 목화가 주요 수출품이다.'],
     introEn: ['A landlocked West African country.', 'Timbuktu was a famous center of learning.', 'Gold and cotton are its main exports.'],
@@ -227,6 +259,7 @@ COUNTRIES.push(
   {
     id: 'mr', nameKo: '모리타니', nameEn: 'Mauritania',
     capitalKo: '누악쇼트', capitalEn: 'Nouakchott', secondKo: '누아디부', secondEn: 'Nouadhibou',
+    capitalPop: 1200000, secondPop: 118000,
     continent: 'africa', population: 5450000, gdpPerCapita: 2200,
     introKo: ['국토 대부분이 사하라 사막이다.', '아랍과 아프리카 문화가 만나는 곳이다.', '철광석과 수산물이 주요 수출품이다.'],
     introEn: ['An Atlantic nation, mostly Sahara desert.', 'Arab and African cultures meet here.', 'Iron ore and fish are its main exports.'],
@@ -234,6 +267,7 @@ COUNTRIES.push(
   {
     id: 'mu', nameKo: '모리셔스', nameEn: 'Mauritius',
     capitalKo: '포트루이스', capitalEn: 'Port Louis', secondKo: '보바생로즈힐', secondEn: 'Beau Bassin-Rose Hill',
+    capitalPop: 147000, secondPop: 103000,
     continent: 'africa', population: 1270000, gdpPerCapita: 12800,
     introKo: ['마다가스카르 동쪽 인도양의 섬나라다.', '멸종된 새 도도가 살던 곳이다.', '관광과 금융이 발달해 소득이 높다.'],
     introEn: ['An island nation east of Madagascar.', 'It was once home to the extinct dodo.', 'Tourism and finance bring high incomes.'],
@@ -241,6 +275,7 @@ COUNTRIES.push(
   {
     id: 'ma', nameKo: '모로코', nameEn: 'Morocco',
     capitalKo: '라바트', capitalEn: 'Rabat', secondKo: '카사블랑카', secondEn: 'Casablanca',
+    capitalPop: 516000, secondPop: 3220000,
     continent: 'africa', population: 38700000, gdpPerCapita: 4500,
     introKo: ['대서양과 지중해에 모두 접한 나라다.', '아틀라스산맥과 마라케시가 유명하다.', '아랍어와 베르베르어를 공용어로 쓴다.'],
     introEn: ['It borders the Atlantic and Mediterranean.', 'The Atlas Mountains cross the country.', 'Arabic and Berber are official languages.'],
@@ -248,6 +283,7 @@ COUNTRIES.push(
   {
     id: 'mz', nameKo: '모잠비크', nameEn: 'Mozambique',
     capitalKo: '마푸투', capitalEn: 'Maputo', secondKo: '베이라', secondEn: 'Beira',
+    capitalPop: 1120000, secondPop: 592000,
     continent: 'africa', population: 36200000, gdpPerCapita: 680,
     introKo: ['인도양 연안을 따라 길게 뻗은 나라다.', '포르투갈어를 쓰며 1975년에 독립했다.', '천연가스와 석탄 개발이 활발하다.'],
     introEn: ['It stretches along the Indian Ocean.', 'Portuguese-speaking, independent in 1975.', 'Natural gas and coal are key resources.'],
@@ -255,6 +291,7 @@ COUNTRIES.push(
   {
     id: 'na', nameKo: '나미비아', nameEn: 'Namibia',
     capitalKo: '빈트후크', capitalEn: 'Windhoek', secondKo: '룬두', secondEn: 'Rundu',
+    capitalPop: 486000, secondPop: 118000,
     continent: 'africa', population: 3130000, gdpPerCapita: 4700,
     introKo: ['대서양 연안의 인구가 적은 나라다.', '나미브 사막의 붉은 사구가 유명하다.', '다이아몬드와 우라늄이 풍부하다.'],
     introEn: ['A sparsely populated Atlantic country.', 'The red dunes of the Namib are famous.', 'It is rich in diamonds and uranium.'],
@@ -262,6 +299,7 @@ COUNTRIES.push(
   {
     id: 'ne', nameKo: '니제르', nameEn: 'Niger',
     capitalKo: '니아메', capitalEn: 'Niamey', secondKo: '진데르', secondEn: 'Zinder',
+    capitalPop: 1330000, secondPop: 323000,
     continent: 'africa', population: 28500000, gdpPerCapita: 700,
     introKo: ['국토 대부분이 사하라 사막인 내륙국이다.', '이름은 니제르강에서 비롯되었다.', '우라늄이 많고 인구가 빠르게 는다.'],
     introEn: ['A vast landlocked land, mostly Sahara.', 'Its name comes from the Niger River.', 'It has large uranium deposits.'],
@@ -269,6 +307,7 @@ COUNTRIES.push(
   {
     id: 'ng', nameKo: '나이지리아', nameEn: 'Nigeria',
     capitalKo: '아부자', capitalEn: 'Abuja', secondKo: '라고스', secondEn: 'Lagos',
+    capitalPop: 1240000, secondPop: 8050000,
     continent: 'africa', population: 237000000, gdpPerCapita: 1100,
     introKo: ['아프리카에서 인구가 가장 많은 나라다.', '수백 개의 민족이 어울려 산다.', '석유를 생산하며 영화 산업이 크다.'],
     introEn: ['Africa\'s most populous country.', 'Hundreds of ethnic groups live here.', 'It produces oil and Nollywood films.'],
@@ -276,6 +315,7 @@ COUNTRIES.push(
   {
     id: 'rw', nameKo: '르완다', nameEn: 'Rwanda',
     capitalKo: '키갈리', capitalEn: 'Kigali', secondKo: '루바부', secondEn: 'Rubavu',
+    capitalPop: 1750000, secondPop: 149000,
     continent: 'africa', population: 14600000, gdpPerCapita: 1000,
     introKo: ['동아프리카의 작은 내륙국이다.', '화산 숲에 마운틴고릴라가 산다.', '르완다어, 영어, 프랑스어 등을 쓴다.'],
     introEn: ['A small landlocked country in East Africa.', 'Mountain gorillas live in its forests.', 'Kinyarwanda, English and French are used.'],
@@ -283,6 +323,7 @@ COUNTRIES.push(
   {
     id: 'st', nameKo: '상투메 프린시페', nameEn: 'São Tomé and Príncipe',
     capitalKo: '상투메', capitalEn: 'São Tomé', secondKo: '트린다드', secondEn: 'Trindade',
+    capitalPop: 71900, secondPop: 16100,
     continent: 'africa', population: 240000, gdpPerCapita: 3000,
     introKo: ['기니만의 두 화산섬으로 이루어졌다.', '아프리카에서 두 번째로 인구가 적다.', '카카오 재배가 오랫동안 경제의 중심이다.'],
     introEn: ['Two volcanic islands off Central Africa.', 'Africa\'s second-smallest population.', 'Cocoa has long driven its economy.'],
@@ -290,6 +331,7 @@ COUNTRIES.push(
   {
     id: 'sn', nameKo: '세네갈', nameEn: 'Senegal',
     capitalKo: '다카르', capitalEn: 'Dakar', secondKo: '투바', secondEn: 'Touba',
+    capitalPop: 1150000, secondPop: 753000,
     continent: 'africa', population: 19000000, gdpPerCapita: 1900,
     introKo: ['아프리카 대륙의 가장 서쪽 끝 나라다.', '수도는 대서양으로 뻗은 반도에 있다.', '어업과 땅콩 재배가 중요한 산업이다.'],
     introEn: ['At the westernmost tip of mainland Africa.', 'Its capital sits on an Atlantic peninsula.', 'Fishing and groundnuts are key industries.'],
@@ -297,6 +339,7 @@ COUNTRIES.push(
   {
     id: 'sc', nameKo: '세이셸', nameEn: 'Seychelles',
     capitalKo: '빅토리아', capitalEn: 'Victoria', secondKo: '앙스루아얄', secondEn: 'Anse Royale',
+    capitalPop: 26500, secondPop: 4180,
     continent: 'africa', population: 132000, gdpPerCapita: 19000,
     introKo: ['인도양의 섬 115개로 이루어졌다.', '아프리카에서 인구가 가장 적은 나라다.', '거대한 씨앗의 코코 드 메르로 유명하다.'],
     introEn: ['A nation of 115 Indian Ocean islands.', 'It has the smallest population in Africa.', 'Famed for the giant-seeded coco de mer.'],
@@ -304,6 +347,7 @@ COUNTRIES.push(
   {
     id: 'sl', nameKo: '시에라리온', nameEn: 'Sierra Leone',
     capitalKo: '프리타운', capitalEn: 'Freetown', secondKo: '보', secondEn: 'Bo',
+    capitalPop: 1060000, secondPop: 174000,
     continent: 'africa', population: 8960000, gdpPerCapita: 900,
     introKo: ['서아프리카 대서양 연안의 나라다.', '수도는 해방 노예의 정착지로 시작했다.', '다이아몬드 등 광물 자원이 풍부하다.'],
     introEn: ['A West African country on the Atlantic.', 'Its capital began as a freed-slave town.', 'It is rich in diamonds and other minerals.'],
@@ -311,6 +355,7 @@ COUNTRIES.push(
   {
     id: 'so', nameKo: '소말리아', nameEn: 'Somalia',
     capitalKo: '모가디슈', capitalEn: 'Mogadishu', secondKo: '하르게이사', secondEn: 'Hargeisa',
+    capitalPop: 2610000, secondPop: 1200000,
     continent: 'africa', population: 20000000, gdpPerCapita: 650,
     introKo: ['아프리카 본토에서 해안선이 가장 길다.', '가축을 기르는 유목 전통이 깊다.', '낙타 수가 세계에서 손꼽히게 많다.'],
     introEn: ['It has mainland Africa\'s longest coast.', 'Herding has long shaped its way of life.', 'It has one of the largest camel herds.'],
@@ -318,6 +363,7 @@ COUNTRIES.push(
   {
     id: 'za', nameKo: '남아프리카 공화국', nameEn: 'South Africa',
     capitalKo: '프리토리아', capitalEn: 'Pretoria', secondKo: '요하네스버그', secondEn: 'Johannesburg',
+    capitalPop: 741000, secondPop: 4430000,
     continent: 'africa', population: 65000000, gdpPerCapita: 6700,
     introKo: ['아프리카 최남단에 있는 나라다.', '수도 기능을 세 도시가 나누어 맡는다.', '금과 백금이 풍부하고 공용어가 12개다.'],
     introEn: ['At the southern tip of Africa.', 'Three cities share the capital roles.', 'Rich in gold and platinum; 12 languages.'],
@@ -325,6 +371,7 @@ COUNTRIES.push(
   {
     id: 'ss', nameKo: '남수단', nameEn: 'South Sudan',
     capitalKo: '주바', capitalEn: 'Juba', secondKo: '와우', secondEn: 'Wau',
+    capitalPop: 525000, secondPop: 152000,
     continent: 'africa', population: 12600000, gdpPerCapita: 400,
     introKo: ['2011년에 수단에서 독립한 나라다.', '백나일강이 수드라는 큰 습지를 만든다.', '경제가 석유 수출에 크게 의존한다.'],
     introEn: ['It became independent from Sudan in 2011.', 'The White Nile forms the Sudd wetland.', 'Its economy relies heavily on oil.'],
@@ -332,6 +379,7 @@ COUNTRIES.push(
   {
     id: 'sd', nameKo: '수단', nameEn: 'Sudan',
     capitalKo: '하르툼', capitalEn: 'Khartoum', secondKo: '옴두르만', secondEn: 'Omdurman',
+    capitalPop: 639000, secondPop: 1850000,
     continent: 'africa', population: 52400000, gdpPerCapita: 800,
     introKo: ['아랍어를 쓰는 아프리카 북동부 나라다.', '백나일과 청나일이 이곳에서 만난다.', '누비아 피라미드가 이집트보다 많다.'],
     introEn: ['An Arabic-speaking northeast African land.', 'The White and Blue Niles meet here.', 'It has more pyramids than Egypt.'],
@@ -339,6 +387,7 @@ COUNTRIES.push(
   {
     id: 'tz', nameKo: '탄자니아', nameEn: 'Tanzania',
     capitalKo: '도도마', capitalEn: 'Dodoma', secondKo: '다르에스살람', secondEn: 'Dar es Salaam',
+    capitalPop: 765000, secondPop: 5380000,
     continent: 'africa', population: 72000000, gdpPerCapita: 1300,
     introKo: ['아프리카 최고봉 킬리만자로산이 있다.', '세렝게티와 잔지바르섬이 유명하다.', '정부 기관 일부는 다르에스살람에 있다.'],
     introEn: ['Home to Kilimanjaro, Africa\'s top peak.', 'Serengeti and Zanzibar are famous.', 'Some ministries remain in Dar es Salaam.'],
@@ -346,6 +395,7 @@ COUNTRIES.push(
   {
     id: 'tg', nameKo: '토고', nameEn: 'Togo',
     capitalKo: '로메', capitalEn: 'Lomé', secondKo: '소코데', secondEn: 'Sokodé',
+    capitalPop: 837000, secondPop: 118000,
     continent: 'africa', population: 9900000, gdpPerCapita: 1100,
     introKo: ['기니만에서 북쪽으로 길게 뻗은 나라다.', '프랑스어와 에웨어 등 여러 언어를 쓴다.', '로메항은 내륙 나라들의 물류 거점이다.'],
     introEn: ['A narrow strip of land in West Africa.', 'French and Ewe are widely spoken.', 'Its port serves landlocked neighbors.'],
@@ -353,6 +403,7 @@ COUNTRIES.push(
   {
     id: 'tn', nameKo: '튀니지', nameEn: 'Tunisia',
     capitalKo: '튀니스', capitalEn: 'Tunis', secondKo: '스팍스', secondEn: 'Sfax',
+    capitalPop: 638000, secondPop: 330000,
     continent: 'africa', population: 12400000, gdpPerCapita: 4400,
     introKo: ['아프리카 대륙의 가장 북쪽 나라다.', '고대 카르타고 유적이 남아 있다.', '올리브유와 해변 관광이 중요하다.'],
     introEn: ['The northernmost country in Africa.', 'The ruins of ancient Carthage lie here.', 'Olive oil and tourism are key industries.'],
@@ -360,6 +411,7 @@ COUNTRIES.push(
   {
     id: 'ug', nameKo: '우간다', nameEn: 'Uganda',
     capitalKo: '캄팔라', capitalEn: 'Kampala', secondKo: '굴루', secondEn: 'Gulu',
+    capitalPop: 1800000, secondPop: 233000,
     continent: 'africa', population: 52100000, gdpPerCapita: 1200,
     introKo: ['빅토리아 호에 접한 내륙국이다.', '나일강의 주요 수원이 이곳에서 흐른다.', '아프리카의 진주라는 별명이 있다.'],
     introEn: ['A landlocked country on Lake Victoria.', 'A main source of the Nile starts here.', 'Nicknamed the Pearl of Africa.'],
@@ -367,6 +419,7 @@ COUNTRIES.push(
   {
     id: 'zm', nameKo: '잠비아', nameEn: 'Zambia',
     capitalKo: '루사카', capitalEn: 'Lusaka', secondKo: '키트웨', secondEn: 'Kitwe',
+    capitalPop: 3080000, secondPop: 662000,
     continent: 'africa', population: 22000000, gdpPerCapita: 1300,
     introKo: ['아프리카 남부의 내륙국이다.', '빅토리아 폭포를 짐바브웨와 공유한다.', '구리가 수출의 대부분을 차지한다.'],
     introEn: ['A landlocked country in southern Africa.', 'It shares Victoria Falls with Zimbabwe.', 'Copper makes up most of its exports.'],
@@ -374,6 +427,7 @@ COUNTRIES.push(
   {
     id: 'zw', nameKo: '짐바브웨', nameEn: 'Zimbabwe',
     capitalKo: '하라레', capitalEn: 'Harare', secondKo: '불라와요', secondEn: 'Bulawayo',
+    capitalPop: 1490000, secondPop: 666000,
     continent: 'africa', population: 17000000, gdpPerCapita: 2500,
     introKo: ['림포포강과 잠베지강 사이의 내륙국이다.', '이름은 그레이트짐바브웨 유적에서 왔다.', '금, 백금, 담배가 주요 수출품이다.'],
     introEn: ['It lies between the Zambezi and Limpopo.', 'Named after the ruins of Great Zimbabwe.', 'Gold, platinum and tobacco lead exports.'],

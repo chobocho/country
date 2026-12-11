@@ -3,7 +3,7 @@
 
 type Field = 'flag' | 'name' | 'capital' | 'second';
 type Level = 'easy' | 'normal' | 'hard';
-type SortKey = 'ko' | 'en' | 'pop' | 'gdp';
+type SortKey = Lang | 'pop' | 'gdp';
 
 const FIELDS: Field[] = ['flag', 'name', 'capital', 'second'];
 const CONTINENTS: Continent[] = ['asia', 'europe', 'africa', 'americas', 'oceania'];
@@ -39,9 +39,30 @@ function shuffled<T>(arr: readonly T[], rnd: () => number): T[] {
 }
 
 // ── Text helpers ──
-function countryName(c: Country, l: Lang): string { return l === 'ko' ? c.nameKo : c.nameEn; }
-function capitalName(c: Country, l: Lang): string { return l === 'ko' ? c.capitalKo : c.capitalEn; }
-function secondName(c: Country, l: Lang): string { return l === 'ko' ? c.secondKo : c.secondEn; }
+function otherText(c: Country, l: Lang): CountryText | null {
+  return l === 'ja' || l === 'zh' ? COUNTRY_TEXT[l][c.id] || null : null;
+}
+function countryName(c: Country, l: Lang): string {
+  if (l === 'ko') return c.nameKo;
+  const x = otherText(c, l);
+  return x ? x.name : c.nameEn;
+}
+function capitalName(c: Country, l: Lang): string {
+  if (l === 'ko') return c.capitalKo;
+  const x = otherText(c, l);
+  return x ? x.capital : c.capitalEn;
+}
+function secondName(c: Country, l: Lang): string {
+  if (!c.secondEn) return '';
+  if (l === 'ko') return c.secondKo;
+  const x = otherText(c, l);
+  return x ? x.second : c.secondEn;
+}
+function introLines(c: Country, l: Lang): readonly string[] {
+  if (l === 'ko') return c.introKo;
+  const x = otherText(c, l);
+  return x ? x.intro : c.introEn;
+}
 function fieldText(c: Country, f: Field, l: Lang): string {
   if (f === 'name') return countryName(c, l);
   if (f === 'capital') return capitalName(c, l);
@@ -58,7 +79,9 @@ const searchIndex = new Map<string, string>();
 function searchText(c: Country): string {
   let s = searchIndex.get(c.id);
   if (s === undefined) {
-    s = [c.nameKo, c.nameEn, c.capitalKo, c.capitalEn, c.secondKo, c.secondEn, c.id].map(normalize).join('|');
+    const parts = [c.nameKo, c.nameEn, c.capitalKo, c.capitalEn, c.secondKo, c.secondEn, c.id];
+    for (const l of ['ja', 'zh'] as const) { const x = COUNTRY_TEXT[l][c.id]; if (x) parts.push(x.name, x.capital, x.second); }
+    s = parts.map(normalize).join('|');
     searchIndex.set(c.id, s);
   }
   return s;
@@ -71,10 +94,9 @@ function filterCountries(list: readonly Country[], query: string, continent: Con
 
 function sortCountries(list: readonly Country[], key: SortKey): Country[] {
   const a = list.slice();
-  if (key === 'ko') a.sort((x, y) => x.nameKo.localeCompare(y.nameKo, 'ko'));
-  else if (key === 'en') a.sort((x, y) => x.nameEn.localeCompare(y.nameEn, 'en'));
-  else if (key === 'pop') a.sort((x, y) => y.population - x.population);
-  else a.sort((x, y) => y.gdpPerCapita - x.gdpPerCapita);
+  if (key === 'pop') a.sort((x, y) => y.population - x.population);
+  else if (key === 'gdp') a.sort((x, y) => y.gdpPerCapita - x.gdpPerCapita);
+  else a.sort((x, y) => countryName(x, key).localeCompare(countryName(y, key), LANG_TAG[key]));
   return a;
 }
 
@@ -88,8 +110,36 @@ function formatPopulation(n: number, l: Lang): string {
     if (n >= 1e4) return `${Math.round(n / 1e4).toLocaleString('ko-KR')}만 명`;
     return `${n.toLocaleString('ko-KR')}명`;
   }
+  if (l === 'ja' || l === 'zh') {
+    const oku = l === 'ja' ? '億' : '亿';
+    if (n >= 1e8) {
+      const eok = Math.floor(n / 1e8);
+      const man = Math.round((n % 1e8) / 1e4);
+      return man ? `${eok}${oku}${man.toLocaleString('en-US')}万人` : `${eok}${oku}人`;
+    }
+    if (n >= 1e4) return `${Math.round(n / 1e4).toLocaleString('en-US')}万人`;
+    return `${n.toLocaleString('en-US')}人`;
+  }
   if (n >= 1e9) return `${(n / 1e9).toFixed(2)} billion`;
   if (n >= 1e6) return `${(n / 1e6).toFixed(n >= 1e8 ? 0 : 1)} million`;
+  return n.toLocaleString('en-US');
+}
+
+/** Short city population for the card: KO "940만 명", "4.5만 명", "8,000명"; JA/ZH "940万人"; EN "9.4M", "450K", "8,000". */
+function formatCityPop(n: number, l: Lang): string {
+  if (!n) return '';
+  if (l === 'ko') {
+    if (n >= 1e5) return `${Math.round(n / 1e4).toLocaleString('ko-KR')}만 명`;
+    if (n >= 1e4) return `${(Math.round(n / 1e3) / 10).toString()}만 명`;
+    return `${n.toLocaleString('ko-KR')}명`;
+  }
+  if (l === 'ja' || l === 'zh') {
+    if (n >= 1e5) return `${Math.round(n / 1e4).toLocaleString('en-US')}万人`;
+    if (n >= 1e4) return `${(Math.round(n / 1e3) / 10).toString()}万人`;
+    return `${n.toLocaleString('en-US')}人`;
+  }
+  if (n >= 1e6) return `${(n / 1e6).toFixed(n >= 1e7 ? 0 : 1)}M`;
+  if (n >= 1e4) return `${Math.round(n / 1e3)}K`;
   return n.toLocaleString('en-US');
 }
 

@@ -13,6 +13,9 @@ interface Country {
   /** Second city; empty string when the country has none (city-states). */
   secondKo: string;
   secondEn: string;
+  /** City-proper population (not the metro area) of the capital / second city; secondPop is 0 when there is no second city. */
+  capitalPop: number;
+  secondPop: number;
   continent: Continent;
   /** Estimated population for 2026 (persons). */
   population: number;
@@ -32,4 +35,7 @@ interface FlagDef {
 }
 
 const COUNTRIES: Country[] = [];
+/** Texts of a country in a language other than Korean and English (filled by src/data/ja_*.ts, zh_*.ts). */
+interface CountryText { name: string; capital: string; second: string; intro: [string, string, string]; }
+const COUNTRY_TEXT: { ja: Record<string, CountryText>; zh: Record<string, CountryText> } = { ja: {}, zh: {} };
 const FLAGS: Record<string, FlagDef> = {};
