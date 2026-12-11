@@ -60,7 +60,7 @@ function fieldLabel(f: Field): string {
 /** Hand-drawn UI icons (stroke paths on a 24 grid). */
 const ICONS: Record<string, string> = {
   back: '<path d="M15 5l-7 7 7 7"/>',
-  gear: '<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>',
+  gear: '<circle cx="12" cy="12" r="6.2"/><circle cx="12" cy="12" r="1.8"/><path d="M12 1.8v4M12 18.2v4M1.8 12h4M18.2 12h4M4.8 4.8l2.8 2.8M16.4 16.4l2.8 2.8M4.8 19.2l2.8-2.8M16.4 7.6l2.8-2.8"/>',
   help: '<circle cx="12" cy="12" r="9"/><path d="M9.3 9.2a2.8 2.8 0 1 1 3.7 2.7c-.7.3-1 .9-1 1.6v.8"/><path d="M12 17.2v.3"/>',
   shuffle: '<path d="M3 7h4l10 10h4M3 17h4l3-3M14 10l3-3h4M18 4l3 3-3 3M18 14l3 3-3 3"/>',
   eye: '<path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/>',
@@ -272,21 +272,21 @@ function detailHtml(c: Country): string {
   const hidden = app.study.hide && !app.revealed;
   const sec = secondName(c, lang) || t('none');
   const rec = app.records.cards[c.id];
-  const recLine = rec && rec.right + rec.wrong ? `<div class="rec">✓ ${rec.right} · ✗ ${rec.wrong}</div>` : '';
+  const recLine = `<div class="rec">${rec && rec.right + rec.wrong ? `✓ ${rec.right} · ✗ ${rec.wrong} · ` : ''}${esc(t('estimate'))}</div>`;
   return `
     <div class="card big" id="bigcard">
       <div class="big-flag">${flagSvg(c.id)}</div>
       <div class="big-body ${hidden ? 'covered' : ''}" ${hidden ? 'data-act="reveal"' : ''}>
         ${hidden ? `<div class="cover">${esc(t('tapToReveal'))}</div>` : ''}
-        <h2>${esc(countryName(c, lang))} <small>${esc(countryName(c, other))}</small></h2>
+        <h2 class="line">${esc(countryName(c, lang))} <small>${esc(countryName(c, other))}</small></h2>
         <dl class="facts">
-          <dt>${esc(t('capital'))}</dt><dd>${esc(capitalName(c, lang))} <small>${esc(capitalName(c, other))}</small></dd>
-          <dt>${esc(t('second'))}</dt><dd>${esc(sec)} ${c.secondEn ? `<small>${esc(secondName(c, other))}</small>` : ''}</dd>
-          <dt>${esc(t('population'))}</dt><dd>${esc(formatPopulation(c.population, lang))}</dd>
-          <dt>${esc(t('gdp'))}</dt><dd>${esc(formatUsd(c.gdpPerCapita))}</dd>
+          <dt>${esc(t('capital'))}</dt><dd class="line">${esc(capitalName(c, lang))} <small>${esc(capitalName(c, other))}</small></dd>
+          <dt>${esc(t('second'))}</dt><dd class="line">${esc(sec)} ${c.secondEn ? `<small>${esc(secondName(c, other))}</small>` : ''}</dd>
+          <dt>${esc(t('population'))}</dt><dd class="line">${esc(formatPopulation(c.population, lang))}</dd>
+          <dt>${esc(t('gdp'))}</dt><dd class="line">${esc(formatUsd(c.gdpPerCapita))}</dd>
         </dl>
-        <ul class="intro">${(lang === 'ko' ? c.introKo : c.introEn).map((s) => `<li>${esc(s)}</li>`).join('')}</ul>
-        <div class="tagline"><span class="tag">${esc(continentName(c.continent))}</span>${recLine}</div>
+        <ul class="intro">${(lang === 'ko' ? c.introKo : c.introEn).map((s) => `<li class="line">${esc(s)}</li>`).join('')}</ul>
+        <div class="tagline"><span class="tag tag-${c.continent}">${esc(continentName(c.continent))}</span>${recLine}</div>
       </div>
     </div>
     <div class="detail-nav">
@@ -541,6 +541,17 @@ function resultHtml(): string {
 }
 
 // ── Stats ──
+/** All three stats pages sit stacked in one grid cell, so the box keeps the size of the largest page:
+ *  switching only changes which page is visible. Nothing is redrawn and nothing moves. */
+function showStatsPage(i: number): void {
+  app.statsPage = Math.max(0, Math.min(2, i));
+  const root = $('.stats');
+  if (!root) { render(); return; }
+  root.querySelectorAll('.stats-page').forEach((el, k) => el.classList.toggle('on', k === app.statsPage));
+  root.querySelectorAll('.tabs .chip').forEach((el, k) => el.classList.toggle('on', k === app.statsPage));
+  root.querySelectorAll('.dots i').forEach((el, k) => el.classList.toggle('on', k === app.statsPage));
+}
+
 function statsHtml(): string {
   const r = app.records;
   let right = 0, wrong = 0, views = 0;
@@ -571,9 +582,9 @@ function statsHtml(): string {
   const pair = (s: SessionRecord) => `${s.ask === 'random' ? t('random') : fieldLabel(s.ask)} → ${s.answer === 'random' ? t('random') : fieldLabel(s.answer)}`;
   const pages = [lang === 'ko' ? '요약' : 'Summary', lang === 'ko' ? '추이' : 'Trends', lang === 'ko' ? '약점 · 최근' : 'Weak · Recent'];
   const pg = Math.max(0, Math.min(2, app.statsPage));
-  let body = '';
-  if (pg === 0) {
-    body = `
+  const bodies: string[] = [];
+  {
+    bodies[0] = `
       <div class="tiles">
         <div class="tile"><small>${esc(t('plays'))}</small><b>${r.sessions.length}</b></div>
         <div class="tile"><small>${esc(t('answered'))}</small><b>${answered}</b></div>
@@ -586,8 +597,9 @@ function statsHtml(): string {
         <div class="tiles three">${(['easy', 'normal', 'hard'] as Level[]).map((l) => `<div class="tile"><small>${esc(t(l))}</small><b>${r.best[l] || '-'}</b></div>`).join('')}</div>
       </section>
       <button class="btn danger" data-act="reset">${esc(t('resetStats'))}</button>`;
-  } else if (pg === 1) {
-    body = `
+  }
+  {
+    bodies[1] = `
       <section class="panel"><h3>${esc(t('last14'))}</h3>
         <div class="days">${days.map((d) => `<div class="day"><i style="height:${Math.round((d.n / maxDay) * 100)}%" title="${d.k}: ${d.n}"></i><span>${d.label}</span></div>`).join('')}</div>
       </section>
@@ -599,8 +611,9 @@ function statsHtml(): string {
           return `<div class="bar"><span>${esc(continentName(k))}</span><div class="track"><i style="width:${pct}%"></i></div><b>${n ? pct + '%' : '-'}</b></div>`;
         }).join('')}
       </section>`;
-  } else {
-    body = `
+  }
+  {
+    bodies[2] = `
       <section class="panel"><h3>${esc(t('weakest'))}</h3>
         ${weak.length ? `<div class="weak">${weak.slice(0, 8).map((c) => {
           const k = r.cards[c.id];
@@ -615,7 +628,7 @@ function statsHtml(): string {
   return `
     <div class="stats">
       <div class="tabs">${pages.map((name, i) => `<button class="chip ${i === pg ? 'on' : ''}" data-act="stpage" data-i="${i}">${esc(name)}</button>`).join('')}</div>
-      <div class="stats-body deal">${body}</div>
+      <div class="stats-body">${bodies.map((b, i) => `<div class="stats-page ${i === pg ? 'on' : ''}">${b}</div>`).join('')}</div>
       <div class="dots">${pages.map((_, i) => `<i class="${i === pg ? 'on' : ''}"></i>`).join('')}</div>
     </div>`;
 }
@@ -714,7 +727,39 @@ function showModal(html: string, kind: string): void {
     m.classList.add('open');
   }
   modalKind = kind;
+  fitLines(m);
   fitModal();
+}
+
+/** Lines that must stay on one line (class "line"): if one is too long for its box, its font is
+ *  shrunk just enough to fit (down to 72%); past that it ends with an ellipsis. Never wraps. */
+function fitLines(root: HTMLElement): void {
+  const box = root.firstElementChild as HTMLElement | null;
+  if (box) box.style.transform = '';
+  const lines = Array.prototype.slice.call(root.querySelectorAll('.line')) as HTMLElement[];
+  const overOf = (els: HTMLElement[]) => Math.max(...els.map((el) => el.scrollWidth / Math.max(1, el.clientWidth)));
+  const shrink = (els: HTMLElement[]) => {
+    els.forEach((el) => { el.style.fontSize = ''; });
+    const base = parseFloat(getComputedStyle(els[0]).fontSize);
+    let fs = base;
+    for (let k = 0; k < 3; k++) {                       // text widths are not exactly linear; settle in a few steps
+      const over = overOf(els);
+      if (over <= 1.005) return;
+      fs = Math.max(base * 0.6, fs / over - 0.2);
+      els.forEach((el) => { el.style.fontSize = `${fs}px`; });
+      if (fs <= base * 0.6) return;
+    }
+  };
+  // The three intro lines share one size so they read as one block.
+  const intro = lines.filter((el) => el.tagName === 'LI');
+  if (intro.length) shrink(intro);
+  // Other lines fit on their own; if one still does not fit, drop its second-language part.
+  for (const el of lines.filter((x) => x.tagName !== 'LI')) {
+    const sm = el.querySelector('small') as HTMLElement | null;
+    if (sm) sm.style.display = '';
+    shrink([el]);
+    if (sm && overOf([el]) > 1.005) { sm.style.display = 'none'; shrink([el]); }
+  }
 }
 
 function closeModal(): void {
@@ -776,7 +821,7 @@ function onClick(e: Event): void {
     case 'vib': app.settings.vibrate = v === '1'; sfx.vibrate = app.settings.vibrate; saveSettings(app.settings); if (sfx.vibrate) buzz(30); showModal(settingsHtml(), 'settings'); break;
     // study
     case 'spage': turnStudyPage(Number(el.dataset.d)); break;
-    case 'stpage': app.statsPage = Number(el.dataset.i); render(); break;
+    case 'stpage': showStatsPage(Number(el.dataset.i)); break;
     case 'shuffle': app.study.order = shuffled(COUNTRIES, app.rnd); app.study.page = 0; playSound('shuffle'); render(); kick($('#grid'), 'deal'); break;
     case 'hide': app.study.hide = !app.study.hide; render(); break;
     case 'open': playSound('flip'); openDetail(Number(el.dataset.i)); break;
@@ -838,7 +883,7 @@ function swipe(dx: number): void {
   if (app.screen === 'study') turnStudyPage(d);
   else if (app.screen === 'stats') {
     const next = Math.max(0, Math.min(2, app.statsPage + d));
-    if (next !== app.statsPage) { app.statsPage = next; playSound('page'); render(); }
+    if (next !== app.statsPage) { playSound('page'); showStatsPage(next); }
   } else if (app.screen === 'help' && app.helpPage >= 0) {
     const next = Math.max(0, Math.min(HELP.length - 1, app.helpPage + d));
     if (next !== app.helpPage) { app.helpPage = next; playSound('page'); render(); }
@@ -860,7 +905,7 @@ function onResize(): void {
     resizeTimer = 0;
     if (app.screen === 'study') renderStudyList();
     fitView();
-    if (modalKind) fitModal();
+    if (modalKind) { fitLines($('#modal')!); fitModal(); }
   }, 120) as unknown as number;
 }
 

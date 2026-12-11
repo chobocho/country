@@ -1,7 +1,9 @@
-/* World Flag Cards — felt table look (after gostop): green felt, wood-edged panels with a gold line, cream cards. */
+/* World Flag Cards — Age of Discovery look: an old sea chart (deep sea, compass rose, rhumb lines),
+   wood-rimmed panels with a brass line, parchment cards. All drawn for this project. */
 :root {
-  --felt1: #1d4a2a; --felt2: #0e2414; --wood: #4a2c16; --gold: #d4af37; --gold2: #f2c14e;
-  --cream: #f7f1e3; --ink: #2a2118; --muted: #8b7d66; --ok: #2fa65a; --bad: #d64545; --blue: #2f7bd6;
+  --sea1: #1f5f8b; --sea2: #0b2742; --wood: #5a3a1e; --gold: #c9a24a; --gold2: #f2c14e;
+  --chart: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201200%201200%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cpath%20d%3D%22M0%200V1200%22%20stroke%3D%22%23cfe3f2%22%20stroke-opacity%3D%22.07%22%2F%3E%3Cpath%20d%3D%22M100%200V1200%22%20stroke%3D%22%23cfe3f2%22%20stroke-opacity%3D%22.07%22%2F%3E%3Cpath%20d%3D%22M200%200V1200%22%20stroke%3D%22%23cfe3f2%22%20stroke-opacity%3D%22.07%22%2F%3E%3Cpath%20d%3D%22M300%200V1200%22%20stroke%3D%22%23cfe3f2%22%20stroke-opacity%3D%22.07%22%2F%3E%3Cpath%20d%3D%22M400%200V1200%22%20stroke%3D%22%23cfe3f2%22%20stroke-opacity%3D%22.07%22%2F%3E%3Cpath%20d%3D%22M500%200V1200%22%20stroke%3D%22%23cfe3f2%22%20stroke-opacity%3D%22.07%22%2F%3E%3Cpath%20d%3D%22M600%200V1200%22%20stroke%3D%22%23cfe3f2%22%20stroke-opacity%3D%22.07%22%2F%3E%3Cpath%20d%3D%22M700%200V1200%22%20stroke%3D%22%23cfe3f2%22%20stroke-opacity%3D%22.07%22%2F%3E%3Cpath%20d%3D%22M800%200V1200%22%20stroke%3D%22%23cfe3f2%22%20stroke-opacity%3D%22.07%22%2F%3E%3Cpath%20d%3D%22M900%200V1200%22%20stroke%3D%22%23cfe3f2%22%20stroke-opacity%3D%22.07%22%2F%3E%3Cpath%20d%3D%22M1000%200V1200%22%20stroke%3D%22%23cfe3f2%22%20stroke-opacity%3D%22.07%22%2F%3E%3Cpath%20d%3D%22M1100%200V1200%22%20stroke%3D%22%23cfe3f2%22%20stroke-opacity%3D%22.07%22%2F%3E%3Cpath%20d%3D%22M1200%200V1200%22%20stroke%3D%22%23cfe3f2%22%20stroke-opacity%3D%22.07%22%2F%3E%3Cpath%20d%3D%22M0%200H1200%22%20stroke%3D%22%23cfe3f2%22%20stroke-opacity%3D%22.07%22%2F%3E%3Cpath%20d%3D%22M0%20100H1200%22%20stroke%3D%22%23cfe3f2%22%20stroke-opacity%3D%22.07%22%2F%3E%3Cpath%20d%3D%22M0%20200H1200%22%20stroke%3D%22%23cfe3f2%22%20stroke-opacity%3D%22.07%22%2F%3E%3Cpath%20d%3D%22M0%20300H1200%22%20stroke%3D%22%23cfe3f2%22%20stroke-opacity%3D%22.07%22%2F%3E%3Cpath%20d%3D%22M0%20400H1200%22%20stroke%3D%22%23cfe3f2%22%20stroke-opacity%3D%22.07%22%2F%3E%3Cpath%20d%3D%22M0%20500H1200%22%20stroke%3D%22%23cfe3f2%22%20stroke-opacity%3D%22.07%22%2F%3E%3Cpath%20d%3D%22M0%20600H1200%22%20stroke%3D%22%23cfe3f2%22%20stroke-opacity%3D%22.07%22%2F%3E%3Cpath%20d%3D%22M0%20700H1200%22%20stroke%3D%22%23cfe3f2%22%20stroke-opacity%3D%22.07%22%2F%3E%3Cpath%20d%3D%22M0%20800H1200%22%20stroke%3D%22%23cfe3f2%22%20stroke-opacity%3D%22.07%22%2F%3E%3Cpath%20d%3D%22M0%20900H1200%22%20stroke%3D%22%23cfe3f2%22%20stroke-opacity%3D%22.07%22%2F%3E%3Cpath%20d%3D%22M0%201000H1200%22%20stroke%3D%22%23cfe3f2%22%20stroke-opacity%3D%22.07%22%2F%3E%3Cpath%20d%3D%22M0%201100H1200%22%20stroke%3D%22%23cfe3f2%22%20stroke-opacity%3D%22.07%22%2F%3E%3Cpath%20d%3D%22M0%201200H1200%22%20stroke%3D%22%23cfe3f2%22%20stroke-opacity%3D%22.07%22%2F%3E%3Cpath%20d%3D%22M600%20520L2300%20520%22%20stroke%3D%22%23f2c14e%22%20stroke-opacity%3D%220.12%22%2F%3E%3Cpath%20d%3D%22M600%20520L2267%20852%22%20stroke%3D%22%23e8d9a8%22%20stroke-opacity%3D%220.06%22%2F%3E%3Cpath%20d%3D%22M600%20520L2171%201171%22%20stroke%3D%22%23e8d9a8%22%20stroke-opacity%3D%220.06%22%2F%3E%3Cpath%20d%3D%22M600%20520L2013%201464%22%20stroke%3D%22%23e8d9a8%22%20stroke-opacity%3D%220.06%22%2F%3E%3Cpath%20d%3D%22M600%20520L1802%201722%22%20stroke%3D%22%23f2c14e%22%20stroke-opacity%3D%220.12%22%2F%3E%3Cpath%20d%3D%22M600%20520L1544%201933%22%20stroke%3D%22%23e8d9a8%22%20stroke-opacity%3D%220.06%22%2F%3E%3Cpath%20d%3D%22M600%20520L1251%202091%22%20stroke%3D%22%23e8d9a8%22%20stroke-opacity%3D%220.06%22%2F%3E%3Cpath%20d%3D%22M600%20520L932%202187%22%20stroke%3D%22%23e8d9a8%22%20stroke-opacity%3D%220.06%22%2F%3E%3Cpath%20d%3D%22M600%20520L600%202220%22%20stroke%3D%22%23f2c14e%22%20stroke-opacity%3D%220.12%22%2F%3E%3Cpath%20d%3D%22M600%20520L268%202187%22%20stroke%3D%22%23e8d9a8%22%20stroke-opacity%3D%220.06%22%2F%3E%3Cpath%20d%3D%22M600%20520L-51%202091%22%20stroke%3D%22%23e8d9a8%22%20stroke-opacity%3D%220.06%22%2F%3E%3Cpath%20d%3D%22M600%20520L-344%201933%22%20stroke%3D%22%23e8d9a8%22%20stroke-opacity%3D%220.06%22%2F%3E%3Cpath%20d%3D%22M600%20520L-602%201722%22%20stroke%3D%22%23f2c14e%22%20stroke-opacity%3D%220.12%22%2F%3E%3Cpath%20d%3D%22M600%20520L-813%201464%22%20stroke%3D%22%23e8d9a8%22%20stroke-opacity%3D%220.06%22%2F%3E%3Cpath%20d%3D%22M600%20520L-971%201171%22%20stroke%3D%22%23e8d9a8%22%20stroke-opacity%3D%220.06%22%2F%3E%3Cpath%20d%3D%22M600%20520L-1067%20852%22%20stroke%3D%22%23e8d9a8%22%20stroke-opacity%3D%220.06%22%2F%3E%3Cpath%20d%3D%22M600%20520L-1100%20520%22%20stroke%3D%22%23f2c14e%22%20stroke-opacity%3D%220.12%22%2F%3E%3Cpath%20d%3D%22M600%20520L-1067%20188%22%20stroke%3D%22%23e8d9a8%22%20stroke-opacity%3D%220.06%22%2F%3E%3Cpath%20d%3D%22M600%20520L-971%20-131%22%20stroke%3D%22%23e8d9a8%22%20stroke-opacity%3D%220.06%22%2F%3E%3Cpath%20d%3D%22M600%20520L-813%20-424%22%20stroke%3D%22%23e8d9a8%22%20stroke-opacity%3D%220.06%22%2F%3E%3Cpath%20d%3D%22M600%20520L-602%20-682%22%20stroke%3D%22%23f2c14e%22%20stroke-opacity%3D%220.12%22%2F%3E%3Cpath%20d%3D%22M600%20520L-344%20-893%22%20stroke%3D%22%23e8d9a8%22%20stroke-opacity%3D%220.06%22%2F%3E%3Cpath%20d%3D%22M600%20520L-51%20-1051%22%20stroke%3D%22%23e8d9a8%22%20stroke-opacity%3D%220.06%22%2F%3E%3Cpath%20d%3D%22M600%20520L268%20-1147%22%20stroke%3D%22%23e8d9a8%22%20stroke-opacity%3D%220.06%22%2F%3E%3Cpath%20d%3D%22M600%20520L600%20-1180%22%20stroke%3D%22%23f2c14e%22%20stroke-opacity%3D%220.12%22%2F%3E%3Cpath%20d%3D%22M600%20520L932%20-1147%22%20stroke%3D%22%23e8d9a8%22%20stroke-opacity%3D%220.06%22%2F%3E%3Cpath%20d%3D%22M600%20520L1251%20-1051%22%20stroke%3D%22%23e8d9a8%22%20stroke-opacity%3D%220.06%22%2F%3E%3Cpath%20d%3D%22M600%20520L1544%20-893%22%20stroke%3D%22%23e8d9a8%22%20stroke-opacity%3D%220.06%22%2F%3E%3Cpath%20d%3D%22M600%20520L1802%20-682%22%20stroke%3D%22%23f2c14e%22%20stroke-opacity%3D%220.12%22%2F%3E%3Cpath%20d%3D%22M600%20520L2013%20-424%22%20stroke%3D%22%23e8d9a8%22%20stroke-opacity%3D%220.06%22%2F%3E%3Cpath%20d%3D%22M600%20520L2171%20-131%22%20stroke%3D%22%23e8d9a8%22%20stroke-opacity%3D%220.06%22%2F%3E%3Cpath%20d%3D%22M600%20520L2267%20188%22%20stroke%3D%22%23e8d9a8%22%20stroke-opacity%3D%220.06%22%2F%3E%3Ccircle%20cx%3D%22600%22%20cy%3D%22520%22%20r%3D%22150%22%20fill%3D%22none%22%20stroke%3D%22%23f2c14e%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%22600%22%20cy%3D%22520%22%20r%3D%22132%22%20fill%3D%22none%22%20stroke%3D%22%23f2c14e%22%20stroke-opacity%3D%22.1%22%2F%3E%3Cpolygon%20points%3D%22600.0%2C380.0%20613.0%2C488.6%20670.7%2C449.3%20625.9%2C509.3%20740.0%2C520.0%20631.4%2C533.0%20670.7%2C590.7%20610.7%2C545.9%20600.0%2C660.0%20587.0%2C551.4%20529.3%2C590.7%20574.1%2C530.7%20460.0%2C520.0%20568.6%2C507.0%20529.3%2C449.3%20589.3%2C494.1%22%20fill%3D%22%23f2c14e%22%20fill-opacity%3D%22.13%22%20stroke%3D%22%23f2c14e%22%20stroke-opacity%3D%22.22%22%2F%3E%3C%2Fsvg%3E");
+  --cream: #f6ecd2; --ink: #2a2118; --muted: #8b7d66; --ok: #2fa65a; --bad: #d64545; --blue: #2f7bd6;
   --r: 14px;
   font-family: system-ui, -apple-system, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
   color: #f4ecd8;
@@ -10,7 +12,9 @@
 * { box-sizing: border-box; }
 /* No page scrolling anywhere: the app is a card table exactly the size of the window. */
 html, body { margin: 0; height: 100%; overflow: hidden; overscroll-behavior: none; }
-body { background: radial-gradient(ellipse at 50% 0%, var(--felt1), var(--felt2) 75%), var(--felt2); touch-action: manipulation; }
+body { background: var(--chart) center / cover no-repeat, radial-gradient(ellipse at 50% 30%, var(--sea1), var(--sea2) 80%), var(--sea2); touch-action: manipulation; }
+/* headings and buttons: bold sans-serif, same as gostop */
+.hdr h1, .panel h3, .modal-box h2, .help h2, .big-score, .menu-btn b, .btn { font-weight: 800; letter-spacing: -.01em; }
 button { font: inherit; color: inherit; cursor: pointer; }
 button:disabled { cursor: default; opacity: .45; }
 #app { max-width: 980px; margin: 0 auto; height: 100vh; height: 100dvh; display: flex; flex-direction: column;
@@ -35,7 +39,7 @@ button:disabled { cursor: default; opacity: .45; }
 .ic { width: 22px; height: 22px; vertical-align: middle; flex: none; }
 
 /* shared */
-.panel { background: linear-gradient(180deg, rgba(20,48,28,.92), rgba(10,30,16,.92)); border: 3px solid var(--wood); border-radius: var(--r);
+.panel { background: linear-gradient(180deg, rgba(16,52,86,.9), rgba(8,30,54,.92)); border: 3px solid var(--wood); border-radius: var(--r);
   box-shadow: inset 0 0 0 1.5px var(--gold), 0 6px 18px rgba(0,0,0,.35); padding: 14px; margin: 0 0 12px; }
 .panel h3 { margin: 4px 0 10px; color: var(--gold2); font-size: 1rem; }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 8px 16px; border-radius: 12px;
@@ -73,9 +77,10 @@ button:disabled { cursor: default; opacity: .45; }
 .progress-line { color: var(--gold2); margin: 0 0 14px; }
 .menu { display: grid; gap: 12px; max-width: 460px; margin: 0 auto; }
 .menu-btn { display: flex; align-items: center; gap: 14px; text-align: left; padding: 16px 18px; border-radius: 16px; border: 3px solid var(--wood);
-  background: linear-gradient(180deg, rgba(28,64,38,.95), rgba(12,34,18,.95)); box-shadow: inset 0 0 0 1.5px var(--gold), 0 5px 0 #071409; }
+  background: linear-gradient(180deg, rgba(22,66,104,.95), rgba(10,36,64,.95)); box-shadow: inset 0 0 0 1.5px var(--gold), 0 5px 0 #06182c; }
 .menu-btn .ic { width: 34px; height: 34px; color: var(--gold2); }
-.menu-btn b { display: block; font-size: 1.2rem; }
+.menu-btn b { display: block; font-size: 1.3rem; line-height: 1.25; }
+.menu-btn small { font-weight: 600; }
 .menu-btn small { color: #cfc3a6; }
 .menu-btn.primary { background: linear-gradient(#e0b545, #b8891f); color: #2a1a05; box-shadow: inset 0 0 0 1.5px #fbe08a, 0 5px 0 #6b4c0c; }
 .menu-btn.primary .ic, .menu-btn.primary small { color: #3a2806; }
@@ -113,14 +118,17 @@ button:disabled { cursor: default; opacity: .45; }
 /* modal */
 .modal { position: fixed; inset: 0; background: rgba(0,0,0,.7); display: none; align-items: center; justify-content: center; z-index: 40; padding: 12px; }
 .modal.open { display: flex; }
-.modal-box { position: relative; flex: none; width: min(560px, 100%); background: linear-gradient(180deg, #17402a, #0b2213);
+.modal-box { position: relative; flex: none; width: min(560px, 100%); background: linear-gradient(180deg, #164673, #0a2440);
   border: 3px solid var(--wood); border-radius: 18px; box-shadow: inset 0 0 0 1.5px var(--gold), 0 10px 40px rgba(0,0,0,.6); padding: 18px; animation: deal .25s ease-out; }
 .modal-box h2 { color: var(--gold2); margin: 0 0 12px; }
 .modal-x { position: absolute; right: 10px; top: 10px; z-index: 2; }
 .modal-box.detail { padding-top: 54px; }
 .card.big { padding: 16px; }
-.big-flag { max-width: 360px; margin: 0 auto 12px; }
-.big-flag .flag { aspect-ratio: auto; max-height: min(230px, 28vh); }
+.big-flag { max-width: 360px; height: min(190px, 24vh); margin: 0 auto 12px; display: flex; justify-content: center; }
+.big-flag .flag { aspect-ratio: auto; width: 100%; height: 100%; }
+/* every text line of the card stays on one line, so every card has the same height */
+.line { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.facts dt { white-space: nowrap; }
 .big-body { position: relative; }
 .big-body h2 { margin: 0 0 8px; color: var(--ink); font-size: 1.5rem; }
 .big-body h2 small { color: var(--muted); font-size: .95rem; font-weight: 500; }
@@ -130,9 +138,16 @@ button:disabled { cursor: default; opacity: .45; }
 .facts dt { color: var(--muted); font-size: .85rem; align-self: center; }
 .facts dd { margin: 0; font-weight: 600; }
 .facts dd small { color: var(--muted); font-weight: 400; }
-.intro { margin: 0 0 10px; padding-left: 18px; line-height: 1.5; }
+.intro { margin: 0 0 10px; padding-left: 18px; line-height: 1.6; }
+.intro li { max-width: 100%; }
 .tagline { display: flex; justify-content: space-between; align-items: center; }
-.tag { background: #2f5d3a; color: #f4ecd8; padding: 3px 10px; border-radius: 999px; font-size: .8rem; }
+.tag { background: #1d4f7c; color: #fff; padding: 3px 12px; border-radius: 999px; font-size: .8rem; font-weight: 700; }
+/* one colour per continent */
+.tag-asia { background: #c0392b; }
+.tag-europe { background: #2e5fb8; }
+.tag-africa { background: #c77a12; }
+.tag-americas { background: #2c8a4b; }
+.tag-oceania { background: #7a4bb5; }
 .rec { color: var(--muted); font-size: .85rem; }
 .detail-nav { display: flex; align-items: center; justify-content: space-between; margin-top: 14px; }
 .pos { color: #cfc3a6; }
@@ -168,7 +183,7 @@ button:disabled { cursor: default; opacity: .45; }
 .q-flag .flag { height: 100%; width: 100%; max-height: 240px; aspect-ratio: auto; }
 .q-text small { display: block; color: var(--muted); }
 .q-text b { display: block; font-size: clamp(1.5rem, 6vw, 2.2rem); margin: 6px 0 4px; }
-.ask-chip { display: inline-block; margin-top: 12px; background: #2f5d3a; color: #fff; padding: 4px 14px; border-radius: 99px; font-weight: 700; }
+.ask-chip { display: inline-block; margin-top: 12px; background: #1d4f7c; color: #fff; padding: 4px 14px; border-radius: 99px; font-weight: 700; }
 .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .choice { min-height: 64px; padding: 10px; font-size: 1.05rem; font-weight: 700; display: grid; place-items: center; animation: deal .3s ease-out backwards;
   animation-delay: calc(var(--d) * 60ms + 80ms); transition: transform .1s, background .2s; }
@@ -218,6 +233,9 @@ button:disabled { cursor: default; opacity: .45; }
 .recent td { padding: 6px 4px; border-bottom: 1px solid rgba(212,175,55,.2); }
 .recent td:last-child { text-align: right; color: var(--gold2); }
 .tabs { display: flex; gap: 6px; justify-content: center; margin-bottom: 10px; }
+.stats-body { display: grid; }
+.stats-page { grid-row: 1; grid-column: 1; min-width: 0; }
+.stats-page:not(.on) { visibility: hidden; pointer-events: none; }
 .stats-body .btn.danger { display: flex; margin: 6px auto 0; }
 .stats .dots { margin-top: 8px; }
 
@@ -272,13 +290,13 @@ button:disabled { cursor: default; opacity: .45; }
   .screen-play .feedback { min-height: 52px; }
   .modal-box.detail { width: min(820px, 100%); padding-top: 46px; }
   .modal-box.detail .card.big { display: grid; grid-template-columns: 40% 1fr; gap: 14px; align-items: start; }
-  .modal-box.detail .big-flag { margin: 0; }
+  .modal-box.detail .big-flag { margin: 0; height: min(200px, 50vh); }
   .modal-box.detail .detail-nav { margin-top: 8px; }
   .result { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; align-items: start; }
   .result .row { grid-column: 1 / -1; margin: 6px 0 0; }
-  .stats-body { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; align-items: start; }
-  .stats-body > .tiles { grid-template-columns: repeat(3, 1fr); }
-  .stats-body > .btn { grid-column: 1 / -1; }
+  .stats-page { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; align-items: start; }
+  .stats-page > .tiles { grid-template-columns: repeat(3, 1fr); }
+  .stats-page > .btn { grid-column: 1 / -1; }
 }
 
 /* phones: tighter panels so screens need little or no scaling */
@@ -290,3 +308,24 @@ button:disabled { cursor: default; opacity: .45; }
 }
 .help-nav { flex-wrap: nowrap; gap: 6px; }
 .help-nav .btn { padding: 8px 10px; }
+
+/* fixed line boxes: a line whose font was shrunk to fit keeps the same height */
+.big-body h2.line { height: 2.1rem; line-height: 2.1rem; }
+.facts { grid-template-columns: max-content minmax(0, 1fr); }
+.facts dt, .facts dd { height: 1.55rem; line-height: 1.55rem; }
+.intro { list-style: none; padding-left: 0; }
+.intro li { height: 1.6rem; line-height: 1.6rem; }
+.intro li::before { content: '• '; color: var(--gold); }
+.tagline { height: 1.6rem; }
+.rec { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-left: 8px; font-size: .75rem; }
+
+@media (max-width: 420px) {
+  .modal { padding: 6px; }
+  .modal-box { padding: 12px; }
+  .modal-box.detail { padding-top: 50px; }
+  .card.big { padding: 12px; }
+}
+
+/* second-language names scale with their line */
+.big-body h2 small { font-size: .62em; }
+.facts dd small { font-size: .8em; }

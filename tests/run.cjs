@@ -50,7 +50,9 @@ test('every country has complete fields', () => {
     ok(c.gdpPerCapita > 0, c.id + ' gdp');
     ok(['asia', 'europe', 'africa', 'americas', 'oceania'].includes(c.continent), c.id + ' continent');
     eq(c.introKo.length, 3, c.id + ' introKo'); eq(c.introEn.length, 3, c.id + ' introEn');
-    for (const s of c.introKo.concat(c.introEn)) ok(s && s.length < 200, c.id + ' intro sentence');
+    // Each intro line must fit on one line of a phone card.
+    for (const s of c.introKo) ok(s && [...s].length <= 22 && s.endsWith('다.'), `${c.id} introKo too long: ${s}`);
+    for (const s of c.introEn) ok(s && s.length <= 42 && s.endsWith('.'), `${c.id} introEn too long: ${s}`);
   }
 });
 
