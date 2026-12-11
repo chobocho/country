@@ -87,7 +87,7 @@ function continentName(c: Continent | 'all'): string { return t(c === 'all' ? 'a
 function setHeader(title: string, showBack: boolean): void {
   const h = $('#hdr')!;
   h.innerHTML = `
-    <button class="ibtn ${showBack ? '' : 'invisible'}" data-act="back" aria-label="${esc(t('back'))}">${icon('back')}</button>
+    <button class="ibtn ${showBack ? '' : 'invisible'}" data-act="back" data-key="Esc" aria-label="${esc(t('back'))}">${icon('back')}</button>
     <h1>${esc(title)}</h1>
     <div class="hdr-r">
       <button class="ibtn" data-act="help" aria-label="${esc(t('help'))}">${icon('help')}</button>
@@ -225,9 +225,9 @@ function studyHtml(): string {
     </div>
     <div class="deck" id="deck"><div class="grid" id="grid"></div></div>
     <div class="pager">
-      <button class="ibtn" data-act="spage" data-d="-1" aria-label="${esc(t('prev'))}">${icon('left')}</button>
+      <button class="ibtn" data-act="spage" data-d="-1" data-key="PgUp" aria-label="${esc(t('prev'))}">${icon('left')}</button>
       <span id="count"></span>
-      <button class="ibtn" data-act="spage" data-d="1" aria-label="${esc(t('next'))}">${icon('right')}</button>
+      <button class="ibtn" data-act="spage" data-d="1" data-key="PgDn" aria-label="${esc(t('next'))}">${icon('right')}</button>
     </div>`;
 }
 
@@ -294,8 +294,8 @@ function detailHtml(c: Country): string {
   const recLine = `<div class="rec">${rec && rec.right + rec.wrong ? `✓ ${rec.right} · ✗ ${rec.wrong} · ` : ''}${esc(t('estimate'))}</div>`;
   return `
     <div class="card big" id="bigcard">
-      <button class="map-btn ${app.mapView ? 'on' : ''}" data-act="map" aria-label="${esc(t(app.mapView ? 'showFlag' : 'showMap'))}">${icon(app.mapView ? 'flag' : 'globe')}<span>${esc(t(app.mapView ? 'showFlag' : 'showMap'))}</span></button>
-      ${hidden ? '' : `<button class="speak-btn" data-act="speak" aria-label="${esc(t('readAloud'))}">${icon('speaker')}</button>`}
+      <button class="map-btn ${app.mapView ? 'on' : ''} ${hidden ? 'solo' : ''}" data-act="map" data-key="M" aria-label="${esc(t(app.mapView ? 'showFlag' : 'showMap'))}" title="${esc(t(app.mapView ? 'showFlag' : 'showMap'))}">${icon(app.mapView ? 'flag' : 'globe')}</button>
+      ${hidden ? '' : `<button class="speak-btn" data-act="speak" data-key="R" aria-label="${esc(t('readAloud'))}">${icon('speaker')}</button>`}
       <div class="big-flag">${app.mapView ? mapSvg(c.id) : flagSvg(c.id)}</div>
       <div class="big-body ${hidden ? 'covered' : ''}" ${hidden ? 'data-act="reveal"' : ''}>
         ${hidden ? `<div class="cover">${esc(t('tapToReveal'))}</div>` : ''}
@@ -312,9 +312,9 @@ function detailHtml(c: Country): string {
       </div>
     </div>
     <div class="detail-nav">
-      <button class="btn" data-act="dprev">${icon('left')} ${esc(t('prev'))}</button>
+      <button class="btn" data-act="dprev" data-key="←">${icon('left')} ${esc(t('prev'))}</button>
       <span class="pos">${app.detail + 1} / ${app.list.length}</span>
-      <button class="btn" data-act="dnext">${esc(t('next'))} ${icon('right')}</button>
+      <button class="btn" data-act="dnext" data-key="→">${esc(t('next'))} ${icon('right')}</button>
     </div>`;
 }
 
@@ -395,7 +395,7 @@ function promptHtml(q: Question): string {
 }
 
 function qcardInner(q: Question): string {
-  return `${q.ask !== 'flag' ? `<button class="speak-btn" data-act="sayq" aria-label="${esc(t('readAloud'))}">${icon('speaker')}</button>` : ''}${promptHtml(q)}<div class="ask-chip">${esc(fieldLabel(q.answer))} ?</div>`;
+  return `${q.ask !== 'flag' ? `<button class="speak-btn" data-act="sayq" data-key="R" aria-label="${esc(t('readAloud'))}">${icon('speaker')}</button>` : ''}${promptHtml(q)}<div class="ask-chip">${esc(fieldLabel(q.answer))} ?</div>`;
 }
 
 /** Next question: only the question card, the choices and the counter change; the rest stays put. */
@@ -416,7 +416,7 @@ function updatePlay(): void {
 function choiceHtml(q: Question): string {
   const flags = q.answer === 'flag';
   return `<div class="choices ${flags ? 'flags' : ''}">${q.choices.map((c, i) =>
-    `<button class="choice card" data-act="choose" data-i="${i}" style="--d:${i}">
+    `<button class="choice card" data-act="choose" data-i="${i}" data-key="${i + 1}" style="--d:${i}">
       ${flags ? flagSvg(c.id) : `<span>${esc(fieldText(c, q.answer, lang))}</span>`}
     </button>`).join('')}</div>`;
 }
@@ -684,9 +684,9 @@ function helpHtml(): string {
       ${h.demo ? h.demo() : ''}
       ${h.body[lang].map((p) => `<p>${esc(p)}</p>`).join('')}
       <div class="row help-nav">
-        <button class="btn" data-act="hpage" data-i="${i - 1}" ${i === 0 ? 'disabled' : ''}>${icon('left')} ${esc(t('prev'))}</button>
+        <button class="btn" data-act="hpage" data-i="${i - 1}" data-key="←" ${i === 0 ? 'disabled' : ''}>${icon('left')} ${esc(t('prev'))}</button>
         <button class="btn" data-act="hpage" data-i="-1">${esc(t('helpContents'))}</button>
-        <button class="btn" data-act="hpage" data-i="${i + 1}" ${i === HELP.length - 1 ? 'disabled' : ''}>${esc(t('next'))} ${icon('right')}</button>
+        <button class="btn" data-act="hpage" data-i="${i + 1}" data-key="→" ${i === HELP.length - 1 ? 'disabled' : ''}>${esc(t('next'))} ${icon('right')}</button>
       </div>
       <div class="dots">${HELP.map((_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('')}</div>
     </div>`;
@@ -696,7 +696,7 @@ function helpHtml(): string {
 let modalKind = '';
 function showModal(html: string, kind: string): void {
   const m = $('#modal')!;
-  const inner = `<button class="ibtn modal-x" data-act="mclose" aria-label="${esc(t('close'))}">${icon('close')}</button>${html}`;
+  const inner = `<button class="ibtn modal-x" data-act="mclose" data-key="Esc" aria-label="${esc(t('close'))}">${icon('close')}</button>${html}`;
   const box = m.firstElementChild as HTMLElement | null;
   if (box && m.classList.contains('open') && modalKind === kind) {
     box.innerHTML = inner;          // same box, new content: nothing disappears in between
@@ -915,6 +915,11 @@ const inputHost: InputHost = {
     const p = app.play;
     if (app.screen === 'play' && !modalKind && p) { const q = p.questions[p.index]; if (q.ask !== 'flag') sayOrWarn(fieldText(q.country, q.ask, lang)); return true; }
     return false;
+  },
+  map: () => {
+    const b = modalKind === 'detail' ? $('#modal [data-act=map]') as HTMLElement | null : null;
+    if (b) b.click();
+    return !!b;
   },
   notice: (msg) => toast(msg),
 };

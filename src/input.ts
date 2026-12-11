@@ -4,7 +4,8 @@
 // hands in, so this file knows nothing about cards, games or pages.
 //
 //   pointer  → taps and swipes stay the screens' own (ui.ts); a tap hides the focus ring
-//   keyboard → arrows / Enter·Space / Esc / PageUp·PageDown / 1–4 / R (read aloud)
+//   keyboard → arrows / Enter·Space / Esc / PageUp·PageDown / 1–4 / R (read aloud) / M (map)
+//              Ctrl held: each button shows its key (from its data-key attribute)
 //   gamepad  → d-pad·stick / A / B / Y / Start / LB·RB   (read through pad.ts)
 //   native   → window.countryPad(name), for an app WebView without the Gamepad API
 
@@ -15,7 +16,8 @@ type InputAction =
   | { kind: 'settings' }                       // open the settings, or close them if open
   | { kind: 'page'; dir: -1 | 1 }              // previous / next page or card
   | { kind: 'answer'; n: number }              // the n-th choice of a question (1-based)
-  | { kind: 'speak' };                         // read aloud what is showing
+  | { kind: 'speak' }                          // read aloud what is showing
+  | { kind: 'map' };                           // switch a card between its flag and the map
 
 /** What the input layer needs from the screens. */
 interface InputHost {
@@ -31,6 +33,7 @@ interface InputHost {
   settings(): boolean;
   answer(n: number): boolean;
   speak(): boolean;
+  map(): boolean;
   notice(msg: string): void;
 }
 
@@ -159,6 +162,7 @@ function dispatch(a: InputAction): boolean {
     case 'page': return pageTurn(a.dir);
     case 'answer': return host.answer(a.n);
     case 'speak': return host.speak();
+    case 'map': return host.map();
   }
   return false;
 }
@@ -183,10 +187,15 @@ function keyAction(key: string, repeat: boolean): InputAction | null {
   if (repeat) return null;
   if (key >= '1' && key <= '4') return { kind: 'answer', n: Number(key) };
   if (key === 'r' || key === 'R') return { kind: 'speak' };
+  if (key === 'm' || key === 'M') return { kind: 'map' };
   return null;
 }
 
+/** Ctrl held: every button with a key shows it (as gostop shows the number keys on its cards). */
+function showKeyHints(on: boolean): void { document.body.classList.toggle('keyhints', on); }
+
 function onKeyDown(e: KeyboardEvent): void {
+  if (e.key === 'Control') { showKeyHints(true); return; }
   if (e.ctrlKey || e.altKey || e.metaKey) return;   // leave browser shortcuts alone
   const t = e.target as HTMLElement;
   const typing = t instanceof HTMLInputElement || t instanceof HTMLTextAreaElement;
@@ -294,6 +303,10 @@ function bindNative(): void {
 function initInput(h: InputHost): void {
   host = h;
   document.addEventListener('keydown', onKeyDown);
+  document.addEventListener('keyup', (e) => { if (e.key === 'Control') showKeyHints(false); });
+  // Ctrl let go in another window (Ctrl+Tab and the like) never sends its keyup here.
+  window.addEventListener('blur', () => showKeyHints(false));
+  document.addEventListener('visibilitychange', () => showKeyHints(false));
   bindPointer();
   bindGamepad();
   bindRerender();

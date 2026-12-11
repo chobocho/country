@@ -348,14 +348,16 @@ html:lang(ja) body { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", 
 html:lang(zh) body { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", "Hiragino Sans GB", system-ui, sans-serif; }
 
 /* keyboard / gamepad focus ring (shown only after a key or pad button; a tap hides it) */
-body.keymode .kfocus { outline: 3px solid var(--gold2); outline-offset: 3px; box-shadow: 0 0 0 6px rgba(11,39,66,.55), 0 0 14px 4px rgba(242,193,78,.55); }
+/* drawn inside the element: the screen's edge (overflow: hidden) must not cut it off */
+body.keymode .kfocus { outline: 3px solid var(--gold2); outline-offset: -3px; box-shadow: inset 0 0 0 5px rgba(11,39,66,.45), inset 0 0 12px 4px rgba(242,193,78,.5); }
 body:not(.keymode) .kfocus { outline: none; }
 button:focus { outline: none; }
 
 /* map view on the card: sea-chart colours, the country in red, its capital pulsing */
-.map-btn { position: absolute; top: 8px; left: 8px; z-index: 2; height: 36px; border-radius: 18px; border: 2px solid var(--wood);
-  background: rgba(255,250,235,.92); color: #1d4f7c; display: flex; align-items: center; gap: 4px; padding: 0 10px 0 7px; cursor: pointer;
-  font: inherit; font-weight: 800; font-size: .85rem; box-shadow: 0 2px 0 rgba(0,0,0,.25); }
+/* under the read-aloud button, the same round shape (at the top when names are hidden and there is no speaker) */
+.map-btn { position: absolute; top: 52px; right: 8px; z-index: 2; width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--wood);
+  background: rgba(255,250,235,.92); color: #1d4f7c; display: grid; place-items: center; padding: 0; cursor: pointer; box-shadow: 0 2px 0 rgba(0,0,0,.25); }
+.map-btn.solo { top: 8px; }
 .map-btn .ic { width: 20px; height: 20px; }
 .map-btn.on { background: #1d4f7c; color: #fbefcf; }
 .map-btn:active { transform: translateY(2px); box-shadow: none; }
@@ -368,7 +370,19 @@ button:focus { outline: none; }
 .map .pin { fill: #ffd84a; stroke: #3a2208; stroke-width: 2; vector-effect: non-scaling-stroke; }
 .map .pulse { fill: none; stroke: #ffd84a; stroke-width: 2.5; vector-effect: non-scaling-stroke; transform-box: fill-box; transform-origin: center; animation: pulse 1.6s ease-out infinite; }
 @keyframes pulse { from { transform: scale(.4); opacity: 1; } to { transform: scale(1.3); opacity: 0; } }
-.map-inset { position: absolute; left: 6px; bottom: 6px; width: 34%; height: auto; border: 1.5px solid var(--wood); border-radius: 4px; background: #6f9cbd; }
+.map-inset { position: absolute; width: 34%; height: auto; border: 1.5px solid var(--wood); border-radius: 4px; background: #6f9cbd; }
+.map-inset.bl { left: 6px; bottom: 6px; }
+.map-inset.br { right: 6px; bottom: 6px; }
+.map-inset.tl { left: 6px; top: 6px; }
 .map-inset .land { stroke: none; }
 .map-inset .frame { fill: rgba(255,216,74,.15); stroke: #c8402e; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
 @media (prefers-reduced-motion: reduce) { .map .pulse { animation: none; opacity: .6; } }
+
+/* Ctrl held: the key of each button in a small badge on its top-left corner (data-key) */
+[data-key] { position: relative; }
+.speak-btn[data-key], .map-btn[data-key], .modal-x[data-key] { position: absolute; }
+/* inside the button's corner, like the ring: nothing may stick out past the screen's edge */
+body.keyhints [data-key]::after { content: attr(data-key); position: absolute; top: 1px; left: 1px; z-index: 5; min-width: 20px; height: 20px;
+  padding: 0 4px; box-sizing: border-box; border-radius: 10px; background: rgba(20,24,30,.92); border: 2px solid #ffe082; color: #ffe082;
+  font: 800 11px/16px system-ui, sans-serif; text-align: center; white-space: nowrap; box-shadow: 0 1px 6px rgba(0,0,0,.6); pointer-events: none; }
+body.keyhints .modal-x[data-key]::after, body.keyhints .speak-btn[data-key]::after, body.keyhints .map-btn[data-key]::after { left: auto; right: 1px; }

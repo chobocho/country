@@ -48,3 +48,10 @@ const CAPITAL_LL: Record<string, [number, number]> = {
   nr: [-0.55, 166.92], nz: [-41.29, 174.78], pw: [7.50, 134.62], pg: [-9.44, 147.18], ws: [-13.83, -171.76],
   sb: [-9.43, 159.95], to: [-21.14, -175.20], tv: [-8.52, 179.20], vu: [-17.73, 168.32],
 };
+
+// Islands of a country too small even for its map shape, drawn with it as ellipses
+// [latitude, longitude, half-height°, half-width°]. On screen they get a small minimum size so they
+// stay visible; everything else on the map is to scale.
+const MAP_ISLETS: Record<string, [number, number, number, number][]> = {
+  kr: [[37.241, 131.867, 0.003, 0.004]],   // Dokdo (Jeju-do and Ulleung-do are in the 1:10m shape)
+};

@@ -12,13 +12,21 @@ function capitalXY(id: string): [number, number] {
   return [(ll[1] + 180) * MAP_K, (MAP_TOP - ll[0]) * MAP_K];
 }
 
+/** A country's small islands (MAP_ISLETS) in map units: [x, y, rx, ry]. */
+function isletXY(id: string): [number, number, number, number][] {
+  return (MAP_ISLETS[id] || []).map(([lat, lon, h, w]) => [(lon + 180) * MAP_K, (MAP_TOP - lat) * MAP_K, w * MAP_K, h * MAP_K]);
+}
+
 /** The part of the map to show for a country, [x, y, w, h], at the given width:height ratio:
- *  its largest piece of land and its capital, with room around them, at least ~22° wide. */
+ *  its largest piece of land, its capital and small islands, with room around them, at least ~22°
+ *  wide (~11° for a country drawn in fine detail, so its islands show at their true size). */
 function mapView(id: string, aspect: number): [number, number, number, number] {
   const [cx, cy] = capitalXY(id);
   const b = MAP_MAIN[id] || [cx, cy, cx, cy];
-  const x0 = Math.min(b[0], cx), y0 = Math.min(b[1], cy), x1 = Math.max(b[2], cx), y1 = Math.max(b[3], cy);
-  let w = Math.max((x1 - x0) * 1.7, 22 * MAP_K), h = Math.max((y1 - y0) * 1.7, (22 * MAP_K) / aspect);
+  let x0 = Math.min(b[0], cx), y0 = Math.min(b[1], cy), x1 = Math.max(b[2], cx), y1 = Math.max(b[3], cy);
+  for (const [ix, iy] of isletXY(id)) { x0 = Math.min(x0, ix); y0 = Math.min(y0, iy); x1 = Math.max(x1, ix); y1 = Math.max(y1, iy); }
+  const least = (MAP_FINE.indexOf(id) >= 0 ? 11 : 22) * MAP_K;
+  let w = Math.max((x1 - x0) * 1.5, least), h = Math.max((y1 - y0) * 1.5, least / aspect);
   if (w / h < aspect) w = h * aspect; else h = w / aspect;
   if (w > MAP_W) { w = MAP_W; h = w / aspect; }
   const mx = (x0 + x1) / 2, my = (y0 + y1) / 2;
@@ -35,16 +43,32 @@ function wrapCopies(vx: number, vw: number, inner: string): string {
   return s;
 }
 
+/** Which corner the world inset goes in: bottom-left unless the country (or one of its islands)
+ *  is there, then bottom-right, then top-left. (Top-right holds the card's buttons.) */
+function insetCorner(id: string, vx: number, vy: number, vw: number, vh: number): string {
+  const b = MAP_MAIN[id];
+  const pts: [number, number][] = [capitalXY(id)];
+  if (b) pts.push([b[0], b[1]], [b[2], b[1]], [b[0], b[3]], [b[2], b[3]], [(b[0] + b[2]) / 2, b[3]], [b[0], (b[1] + b[3]) / 2], [b[2], (b[1] + b[3]) / 2]);
+  for (const [x, y] of isletXY(id)) pts.push([x, y]);
+  const rel = pts.map(([x, y]) => [(x - vx) / vw, (y - vy) / vh]);
+  const hit = (x0: number, x1: number, y0: number, y1: number) => rel.some(([x, y]) => x > x0 && x < x1 && y > y0 && y < y1);
+  if (!hit(0, 0.4, 0.55, 1)) return 'bl';
+  if (!hit(0.6, 1, 0.55, 1)) return 'br';
+  return 'tl';
+}
+
 function mapSvg(id: string, aspect = 1.9): string {
   const [vx, vy, vw, vh] = mapView(id, aspect);
   const [cx, cy] = capitalXY(id);
   const shape = MAP_SHAPE[id] || '';
   const r = vw / 70;   // marker size: the same on screen whatever the zoom
-  const land = `<path class="land" d="${landPath()}"/>${shape ? `<path class="here" d="${shape}"/>` : ''}`;
+  const least = vw / 260;   // the smallest island still shows as a dot of about this radius
+  const islets = isletXY(id).map(([x, y, rx, ry]) => `<ellipse class="here" cx="${x}" cy="${y}" rx="${Math.max(rx, least)}" ry="${Math.max(ry, least)}"/>`).join('');
+  const land = `<path class="land" d="${landPath()}"/>${shape ? `<path class="here" d="${shape}"/>` : ''}${islets}`;
   const mark = `<circle class="pulse" cx="${cx}" cy="${cy}" r="${r * 2.4}"/><circle class="pin" cx="${cx}" cy="${cy}" r="${r}"/>`;
   const zoomed = vw < MAP_W * 0.6;
   const inset = zoomed ? `
-    <svg class="map-inset" viewBox="0 0 ${MAP_W} ${MAP_H}" aria-hidden="true">
+    <svg class="map-inset ${insetCorner(id, vx, vy, vw, vh)}" viewBox="0 0 ${MAP_W} ${MAP_H}" aria-hidden="true">
       <rect class="sea" width="${MAP_W}" height="${MAP_H}"/>${land}
       <rect class="frame" x="${vx}" y="${vy}" width="${vw}" height="${vh}"/>
       <circle class="pin" cx="${cx}" cy="${cy}" r="14"/>
