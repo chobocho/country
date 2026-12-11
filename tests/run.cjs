@@ -13,7 +13,7 @@ const code = tsconfig.files.filter((f) => !/main\.ts$/.test(f))
   .join('\n') + `
 globalThis.__T = { COUNTRIES, FLAGS, filterCountries, sortCountries, buildQuiz, scoreFor, makeRng, shuffled, normalize,
   fieldText, formatPopulation, formatCityPop, emptyRecords, recordAnswer, recordSession, migrateRecords, isMastered, weakness, LEVELS, setLang, t, HELP,
-  COUNTRY_TEXT, STRINGS, LANGS, PadReader, stepRect, isStandardPad, GOV_LABEL, OFFICE_LABEL, govText, countryName, capitalName, secondName, introLines };`;
+  COUNTRY_TEXT, STRINGS, LANGS, CAPITAL_LL, MAP_SHAPE, MAP_MAIN, MAP_K, MAP_TOP, PadReader, stepRect, isStandardPad, GOV_LABEL, OFFICE_LABEL, govText, countryName, capitalName, secondName, introLines };`;
 const ctx = { console, Date, Math, JSON, setTimeout, clearTimeout };
 vm.createContext(ctx);
 vm.runInContext(code, ctx);
@@ -208,6 +208,35 @@ test('gamepad reader and focus steps', () => {
   eq(T.stepRect(g[0], g, 1, 0), 1); eq(T.stepRect(g[0], g, 0, 1), 2); eq(T.stepRect(g[3], g, -1, 0), 2);
   eq(T.stepRect(g[3], g, 0, 1), 4, 'wide button below'); eq(T.stepRect(g[1], g, 1, 0), -1, 'nothing to the right');
   eq(T.stepRect(g[1], g, 1, 0, true), -1); eq(T.stepRect(g[2], g, 1, 0, true), 3, 'same row');
+});
+
+test('map: every capital lies in (or next to) its country', () => {
+  const rings = (d) => d.split('z').filter(Boolean).map((sub) => {
+    const n = sub.replace(/[Ml]/g, ' ').replace(/-/g, ' -').trim().split(/\s+/).map(Number);
+    const pts = [[n[0], n[1]]];
+    for (let i = 2; i + 1 < n.length; i += 2) { const p = pts[pts.length - 1]; pts.push([p[0] + n[i], p[1] + n[i + 1]]); }
+    return pts;
+  });
+  const inside = (pts, x, y) => { let c = false; for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+    const [xi, yi] = pts[i], [xj, yj] = pts[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; };
+  const dist = (pts, x, y) => Math.min(...pts.map(([a, b]) => Math.hypot(a - x, b - y)));
+  const bad = [];
+  for (const c of T.COUNTRIES) {
+    const ll = T.CAPITAL_LL[c.id];
+    if (!ll) { bad.push(c.id + ' no coordinates'); continue; }
+    ok(ll[0] > -60 && ll[0] < 84 && ll[1] >= -180 && ll[1] <= 180, c.id + ' coordinates out of range');
+    const d = T.MAP_SHAPE[c.id];
+    if (!d) continue;   // too small for the map: shown by its capital alone
+    const x = (ll[1] + 180) * T.MAP_K, y = (T.MAP_TOP - ll[0]) * T.MAP_K;
+    const rs = rings(d);
+    if (rs.some((r) => inside(r, x, y))) continue;
+    const near = Math.min(...rs.map((r) => dist(r, x, y)));
+    if (c.id === 'gq' && near < 12) continue;   // Malabo is on Bioko, an island too small for this scale
+    if (near > 6) bad.push(`${c.id} ${near.toFixed(1)} units off`);   // coarse coastlines: allow 1.5°
+  }
+  eq(bad.join(', '), '');
+  eq(Object.keys(T.CAPITAL_LL).length, 193);
+  for (const id of Object.keys(T.MAP_SHAPE)) ok(T.MAP_MAIN[id] && T.CAPITAL_LL[id], id + ' shape without box or capital');
 });
 
 test('government data', () => {

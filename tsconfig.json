@@ -34,6 +34,8 @@
     "src/flags/africa.ts",
     "src/flags/americas.ts",
     "src/flags/oceania.ts",
+    "src/data/geo.ts",
+    "src/data/map.ts",
     "src/i18n.ts",
     "src/logic.ts",
     "src/gov.ts",
@@ -43,6 +45,7 @@
     "src/pad.ts",
     "src/focus.ts",
     "src/input.ts",
+    "src/map.ts",
     "src/help.ts",
     "src/ui.ts",
     "src/main.ts"

@@ -351,3 +351,24 @@ html:lang(zh) body { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans C
 body.keymode .kfocus { outline: 3px solid var(--gold2); outline-offset: 3px; box-shadow: 0 0 0 6px rgba(11,39,66,.55), 0 0 14px 4px rgba(242,193,78,.55); }
 body:not(.keymode) .kfocus { outline: none; }
 button:focus { outline: none; }
+
+/* map view on the card: sea-chart colours, the country in red, its capital pulsing */
+.map-btn { position: absolute; top: 8px; left: 8px; z-index: 2; height: 36px; border-radius: 18px; border: 2px solid var(--wood);
+  background: rgba(255,250,235,.92); color: #1d4f7c; display: flex; align-items: center; gap: 4px; padding: 0 10px 0 7px; cursor: pointer;
+  font: inherit; font-weight: 800; font-size: .85rem; box-shadow: 0 2px 0 rgba(0,0,0,.25); }
+.map-btn .ic { width: 20px; height: 20px; }
+.map-btn.on { background: #1d4f7c; color: #fbefcf; }
+.map-btn:active { transform: translateY(2px); box-shadow: none; }
+.map { position: relative; width: 100%; height: 100%; border-radius: 8px; overflow: hidden; background: #6f9cbd; border: 2px solid var(--wood); }
+.map svg { display: block; }
+.map-main { width: 100%; height: 100%; }
+.map .sea { fill: #6f9cbd; }
+.map .land { fill: #efe3c4; }   /* no borders between countries: only the chosen one is outlined */
+.map .here { fill: #c8402e; stroke: #7a1d12; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.map .pin { fill: #ffd84a; stroke: #3a2208; stroke-width: 2; vector-effect: non-scaling-stroke; }
+.map .pulse { fill: none; stroke: #ffd84a; stroke-width: 2.5; vector-effect: non-scaling-stroke; transform-box: fill-box; transform-origin: center; animation: pulse 1.6s ease-out infinite; }
+@keyframes pulse { from { transform: scale(.4); opacity: 1; } to { transform: scale(1.3); opacity: 0; } }
+.map-inset { position: absolute; left: 6px; bottom: 6px; width: 34%; height: auto; border: 1.5px solid var(--wood); border-radius: 4px; background: #6f9cbd; }
+.map-inset .land { stroke: none; }
+.map-inset .frame { fill: rgba(255,216,74,.15); stroke: #c8402e; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+@media (prefers-reduced-motion: reduce) { .map .pulse { animation: none; opacity: .6; } }

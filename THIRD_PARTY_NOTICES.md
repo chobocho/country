@@ -8,3 +8,7 @@ It is used only to compile the sources; no part of it is included in `release/in
 
 Everything else in this repository — flags, texts, data tables, icons and sounds — was created for this project
 (sounds by the code synthesizer of https://github.com/chobocho/gamemaker).
+
+## Natural Earth (map data, included in the build)
+
+Country shapes in `src/data/map.ts` are simplified from Natural Earth 1:110m Cultural Vectors, Admin 0 – Countries (https://www.naturalearthdata.com/). Natural Earth is in the public domain; no permission is needed to use it. Shapes are drawn without borders between countries; Somaliland and Northern Cyprus are drawn as part of Somalia and Cyprus.

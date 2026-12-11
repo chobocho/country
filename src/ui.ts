@@ -31,6 +31,7 @@ const app = {
   list: [] as Country[],
   detail: -1,
   revealed: false,
+  mapView: false,   // the card shows the map instead of the flag (kept while turning cards)
   setup: { level: 'easy', ask: 'flag', answer: 'name', continent: 'all', weakOnly: false } as QuizSetup,
   play: null as PlayState | null,
   result: null as ResultState | null,
@@ -69,6 +70,8 @@ const ICONS: Record<string, string> = {
   right: '<path d="M9 5l7 7-7 7"/>',
   close: '<path d="M6 6l12 12M18 6L6 18"/>',
   speaker: '<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18.2 6.5a7.5 7.5 0 0 1 0 11"/>',
+  globe: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.6 5.2 3.6 8.5s-1 6.1-3.6 8.5c-2.6-2.4-3.6-5.2-3.6-8.5S9.4 5.9 12 3.5z"/>',
+  flag: '<path d="M5 21V4M5 4.5c4-2 7 2 11 0v8c-4 2-7-2-11 0"/>',
   book: '<path d="M4 5.5C6.5 4 9.5 4 12 6c2.5-2 5.5-2 8-.5V19c-2.5-1.5-5.5-1.5-8 .5-2.5-2-5.5-2-8-.5z"/><path d="M12 6v13.5"/>',
   play: '<path d="M7 4.5v15l12-7.5z"/>',
   chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
@@ -291,8 +294,9 @@ function detailHtml(c: Country): string {
   const recLine = `<div class="rec">${rec && rec.right + rec.wrong ? `✓ ${rec.right} · ✗ ${rec.wrong} · ` : ''}${esc(t('estimate'))}</div>`;
   return `
     <div class="card big" id="bigcard">
+      <button class="map-btn ${app.mapView ? 'on' : ''}" data-act="map" aria-label="${esc(t(app.mapView ? 'showFlag' : 'showMap'))}">${icon(app.mapView ? 'flag' : 'globe')}<span>${esc(t(app.mapView ? 'showFlag' : 'showMap'))}</span></button>
       ${hidden ? '' : `<button class="speak-btn" data-act="speak" aria-label="${esc(t('readAloud'))}">${icon('speaker')}</button>`}
-      <div class="big-flag">${flagSvg(c.id)}</div>
+      <div class="big-flag">${app.mapView ? mapSvg(c.id) : flagSvg(c.id)}</div>
       <div class="big-body ${hidden ? 'covered' : ''}" ${hidden ? 'data-act="reveal"' : ''}>
         ${hidden ? `<div class="cover">${esc(t('tapToReveal'))}</div>` : ''}
         <h2 class="line">${esc(countryName(c, lang))} <small>${esc(countryName(c, other))}</small></h2>
@@ -798,6 +802,7 @@ function onClick(e: Event): void {
       if (modalKind === 'settings') showModal(settingsHtml(), 'settings');
       break;
     case 'tts': app.settings.speak = v === '1'; saveSettings(app.settings); showModal(settingsHtml(), 'settings'); break;
+    case 'map': { const c = app.list[app.detail]; if (c) { app.mapView = !app.mapView; playSound('flip'); showModal(detailHtml(c), 'detail'); } break; }
     case 'speak': { const c = app.list[app.detail]; if (c) sayOrWarn(cardSpeech(c)); break; }
     case 'sayq': { const p = app.play; if (p) { const q = p.questions[p.index]; sayOrWarn(fieldText(q.country, q.ask, lang)); } break; }
     case 'snd': app.settings.sound = v === '1'; sfx.enabled = app.settings.sound; saveSettings(app.settings); showModal(settingsHtml(), 'settings'); break;

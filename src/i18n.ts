@@ -31,6 +31,8 @@ const STRINGS = {
   padOn: { ko: '조이패드 연결됨', en: 'Gamepad connected', ja: 'ゲームパッドを接続しました', zh: '手柄已连接' },
   padOff: { ko: '조이패드 연결이 끊어졌어요', en: 'Gamepad disconnected', ja: 'ゲームパッドが切断されました', zh: '手柄已断开' },
   padOdd: { ko: '버튼 배치가 표준이 아닌 조이패드는 지원하지 않아요', en: 'This gamepad has a non-standard layout and is not supported', ja: '標準配置でないゲームパッドには対応していません', zh: '不支持非标准按键布局的手柄' },
+  showMap: { ko: '지도', en: 'Map', ja: '地図', zh: '地图' },
+  showFlag: { ko: '국기', en: 'Flag', ja: '国旗', zh: '国旗' },
   readAloud: { ko: '읽어주기', en: 'Read aloud', ja: '読み上げ', zh: '朗读' },
   autoRead: { ko: '카드 자동 읽기', en: 'Auto read cards', ja: 'カード自動読み上げ', zh: '自动朗读卡片' },
   noVoice: { ko: '이 기기에 해당 언어 음성이 없어요', en: 'No voice for this language on this device', ja: 'この端末にはこの言語の音声がありません', zh: '此设备没有该语言的语音' },
