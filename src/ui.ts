@@ -26,7 +26,8 @@ const app = {
   settings: defaultSettings() as Settings,
   screen: 'home' as ViewName,
   rnd: makeRng(Date.now() >>> 0),
-  study: { query: '', sort: 'ko' as SortKey, continent: 'all' as Continent | 'all', hide: false, order: null as Country[] | null },
+  study: { query: '', sort: 'ko' as SortKey, continent: 'all' as Continent | 'all', hide: false, order: null as Country[] | null,
+    page: 0, perPage: 12 },
   list: [] as Country[],
   detail: -1,
   revealed: false,
@@ -34,6 +35,7 @@ const app = {
   play: null as PlayState | null,
   result: null as ResultState | null,
   helpPage: -1,
+  statsPage: 0,
 };
 
 const byId = new Map<string, Country>();
@@ -102,15 +104,67 @@ function go(screen: ViewName): void {
 function render(): void {
   const v = $('#view')!;
   v.className = 'view view-' + app.screen;
+  let html = '';
   switch (app.screen) {
-    case 'home': setHeader(t('appTitle'), false); v.innerHTML = homeHtml(); break;
-    case 'study': setHeader(t('study'), true); v.innerHTML = studyHtml(); renderStudyList(); break;
-    case 'setup': setHeader(t('gameSetup'), true); v.innerHTML = setupHtml(); break;
-    case 'play': setHeader(t('game'), true); v.innerHTML = playHtml(); break;
-    case 'result': setHeader(t('result'), true); v.innerHTML = resultHtml(); break;
-    case 'stats': setHeader(t('stats'), true); v.innerHTML = statsHtml(); break;
-    case 'help': setHeader(t('help'), true); v.innerHTML = helpHtml(); break;
+    case 'home': setHeader(t('appTitle'), false); html = homeHtml(); break;
+    case 'study': setHeader(t('study'), true); html = studyHtml(); break;
+    case 'setup': setHeader(t('gameSetup'), true); html = setupHtml(); break;
+    case 'play': setHeader(t('game'), true); html = playHtml(); break;
+    case 'result': setHeader(t('result'), true); html = resultHtml(); break;
+    case 'stats': setHeader(t('stats'), true); html = statsHtml(); break;
+    case 'help': setHeader(t('help'), true); html = helpHtml(); break;
   }
+  v.innerHTML = `<div class="screen screen-${app.screen}">${html}</div>`;
+  if (app.screen === 'study') renderStudyList();
+  fitView();
+}
+
+// ── No scrolling anywhere: like a card table, every screen fits the window ──
+// Screens are laid out to fill the view (flex); if one still comes out taller or wider than the
+// window (a small phone in landscape, say), the whole screen is scaled down by one factor to fit.
+function fitInside(box: HTMLElement, inner: HTMLElement, origin: string): void {
+  inner.style.transform = '';
+  const cs = getComputedStyle(box);
+  const availH = box.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+  const availW = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+  const s = Math.min(1, availH / Math.max(1, inner.scrollHeight), availW / Math.max(1, inner.scrollWidth));
+  if (s < 0.995) {
+    inner.style.transformOrigin = origin;
+    inner.style.transform = `scale(${s})`;
+  }
+}
+
+/** Scales a full-size screen down until its content fits. The screen is made wider and taller by
+ *  1/s before scaling, so it still fills the window edge to edge and its content reflows into the
+ *  extra width (chips wrap onto fewer lines) instead of leaving empty margins. */
+function fitScreen(inner: HTMLElement): void {
+  const apply = (s: number): boolean => {
+    inner.style.transformOrigin = 'top left';
+    inner.style.width = s < 1 ? `${100 / s}%` : '';
+    inner.style.height = s < 1 ? `${100 / s}%` : '';
+    inner.style.transform = s < 1 ? `scale(${s})` : '';
+    return inner.scrollHeight <= inner.clientHeight + 1 && inner.scrollWidth <= inner.clientWidth + 1;
+  };
+  if (apply(1)) return;
+  // The content reflows at each width, so search for the largest scale that fits.
+  let lo = 0.3, hi = 1;
+  for (let k = 0; k < 8; k++) {
+    const mid = (lo + hi) / 2;
+    if (apply(mid)) lo = mid; else hi = mid;
+  }
+  apply(lo);
+}
+
+function fitView(): void {
+  const v = $('#view');
+  const inner = v && (v.firstElementChild as HTMLElement | null);
+  if (v && inner) fitScreen(inner);
+}
+
+function fitModal(): void {
+  const m = $('#modal');
+  const box = m && (m.firstElementChild as HTMLElement | null);
+  if (m && box) fitInside(m, box, 'center center');
 }
 
 // ── Home ──
@@ -144,18 +198,23 @@ function studyHtml(): string {
   const s = app.study;
   const sorts: SortKey[] = ['ko', 'en', 'pop', 'gdp'];
   const sortLabel = (k: string) => t(k === 'ko' ? 'sortKo' : k === 'en' ? 'sortEn' : k === 'pop' ? 'sortPop' : 'sortGdp');
+  const opt = (v: string, cur: string, label: string) => `<option value="${v}" ${v === cur ? 'selected' : ''}>${esc(label)}</option>`;
   return `
     <div class="toolbar panel">
       <label class="searchbox">${icon('search')}<input id="q" type="search" autocomplete="off" placeholder="${esc(t('search'))}" value="${esc(s.query)}"></label>
-      <div class="chips">${chips('cont', ['all'].concat(CONTINENTS), s.continent, (v) => continentName(v as Continent | 'all'))}</div>
-      <div class="chips">
-        ${chips('sort', sorts, s.order ? '' : s.sort, sortLabel)}
-        <button class="chip ${s.order ? 'on' : ''}" data-act="shuffle">${icon('shuffle')} ${esc(t('shuffle'))}</button>
-        <button class="chip ${s.hide ? 'on' : ''}" data-act="hide">${icon('eye')} ${esc(t('hideNames'))}</button>
+      <div class="tools">
+        <select id="cont" aria-label="${esc(t('region'))}">${['all'].concat(CONTINENTS).map((v) => opt(v, s.continent, continentName(v as Continent | 'all'))).join('')}</select>
+        <select id="sort" aria-label="sort">${sorts.map((v) => opt(v, s.order ? '' : s.sort, sortLabel(v))).join('')}${s.order ? opt('', '', t('shuffle')) : ''}</select>
+        <button class="chip ${s.order ? 'on' : ''}" data-act="shuffle" aria-label="${esc(t('shuffle'))}">${icon('shuffle')}<span class="lbl">${esc(t('shuffle'))}</span></button>
+        <button class="chip ${s.hide ? 'on' : ''}" data-act="hide" aria-label="${esc(t('hideNames'))}">${icon('eye')}<span class="lbl">${esc(t('hideNames'))}</span></button>
       </div>
-      <div class="count" id="count"></div>
     </div>
-    <div class="grid" id="grid"></div>`;
+    <div class="deck" id="deck"><div class="grid" id="grid"></div></div>
+    <div class="pager">
+      <button class="ibtn" data-act="spage" data-d="-1" aria-label="${esc(t('prev'))}">${icon('left')}</button>
+      <span id="count"></span>
+      <button class="ibtn" data-act="spage" data-d="1" aria-label="${esc(t('next'))}">${icon('right')}</button>
+    </div>`;
 }
 
 function currentStudyList(): Country[] {
@@ -164,22 +223,48 @@ function currentStudyList(): Country[] {
   return filterCountries(base, s.query, s.continent);
 }
 
+/** Lays out one page of cards that exactly fills the deck area (no scrolling): as many columns as fit
+ *  at ~100px, then as many rows as fit at the card's natural height. */
 function renderStudyList(): void {
   app.list = currentStudyList();
+  const deck = $('#deck');
   const grid = $('#grid');
   const count = $('#count');
-  if (!grid || !count) return;
-  count.textContent = t('cardsCount', { n: app.list.length });
+  if (!deck || !grid || !count) return;
+  const W = deck.clientWidth, H = deck.clientHeight, gap = 8;
+  const cols = Math.max(2, Math.min(8, Math.floor((W + gap) / (100 + gap))));
+  const cellW = (W - gap * (cols - 1)) / cols;
+  const cellH = cellW * 0.62 + (app.study.hide ? 26 : 44);
+  const rows = Math.max(1, Math.floor((H + gap) / (cellH + gap)));
+  const per = cols * rows;
+  app.study.perPage = per;
+  const pages = Math.max(1, Math.ceil(app.list.length / per));
+  app.study.page = Math.max(0, Math.min(pages - 1, app.study.page));
+  grid.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+  grid.style.gridTemplateRows = `repeat(${rows}, 1fr)`;
+  count.textContent = `${app.study.page + 1} / ${pages} · ${t('cardsCount', { n: app.list.length })}`;
   if (!app.list.length) { grid.innerHTML = `<p class="empty">${esc(t('noResult'))}</p>`; return; }
   const hide = app.study.hide;
-  grid.innerHTML = app.list.map((c, i) => {
+  const start = app.study.page * per;
+  grid.innerHTML = app.list.slice(start, start + per).map((c, k) => {
+    const i = start + k;
     const m = isMastered(app.records.cards[c.id]);
-    return `<button class="card mini ${m ? 'mastered' : ''}" data-act="open" data-i="${i}">
+    return `<button class="card mini ${m ? 'mastered' : ''}" data-act="open" data-i="${i}" style="--d:${k}">
       ${flagSvg(c.id)}
       <span class="nm">${hide ? '?' : esc(countryName(c, lang))}</span>
       ${hide ? '' : `<span class="cap">${esc(capitalName(c, lang))}</span>`}
     </button>`;
   }).join('');
+}
+
+function turnStudyPage(d: number): void {
+  const pages = Math.max(1, Math.ceil(app.list.length / app.study.perPage));
+  const next = Math.max(0, Math.min(pages - 1, app.study.page + d));
+  if (next === app.study.page) { kick($('#grid'), 'shake'); return; }
+  app.study.page = next;
+  playSound('page');
+  renderStudyList();
+  kick($('#grid'), d > 0 ? 'slide-l' : 'slide-r');
 }
 
 function detailHtml(c: Country): string {
@@ -189,7 +274,7 @@ function detailHtml(c: Country): string {
   const rec = app.records.cards[c.id];
   const recLine = rec && rec.right + rec.wrong ? `<div class="rec">✓ ${rec.right} · ✗ ${rec.wrong}</div>` : '';
   return `
-    <div class="card big deal" id="bigcard">
+    <div class="card big" id="bigcard">
       <div class="big-flag">${flagSvg(c.id)}</div>
       <div class="big-body ${hidden ? 'covered' : ''}" ${hidden ? 'data-act="reveal"' : ''}>
         ${hidden ? `<div class="cover">${esc(t('tapToReveal'))}</div>` : ''}
@@ -211,7 +296,7 @@ function detailHtml(c: Country): string {
     </div>`;
 }
 
-function openDetail(i: number): void {
+function openDetail(i: number, dir = 0): void {
   if (!app.list.length) return;
   app.detail = (i + app.list.length) % app.list.length;
   app.revealed = false;
@@ -219,6 +304,16 @@ function openDetail(i: number): void {
   recordView(app.records, c.id, Date.now());
   saveRecordsSoon(app.records);
   showModal(detailHtml(c), 'detail');
+  if (dir) kick($('#bigcard'), dir > 0 ? 'slide-l' : 'slide-r');
+}
+
+function closeDetail(): void {
+  // Back on the deck, show the page that holds the last card looked at.
+  if (app.screen === 'study' && app.detail >= 0) {
+    app.study.page = Math.floor(app.detail / Math.max(1, app.study.perPage));
+    closeModal();
+    renderStudyList();
+  } else closeModal();
 }
 
 // ── Game setup ──
@@ -262,6 +357,24 @@ function promptHtml(q: Question): string {
   return `<div class="q-text"><small>${esc(fieldLabel(q.ask))}</small><b>${esc(fieldText(c, q.ask, lang))}</b></div>`;
 }
 
+function qcardInner(q: Question): string {
+  return `${promptHtml(q)}<div class="ask-chip">${esc(fieldLabel(q.answer))} ?</div>`;
+}
+
+/** Next question: only the question card, the choices and the counter change; the rest stays put. */
+function updatePlay(): void {
+  const p = app.play;
+  const qc = $('#qcard'), cb = $('#choicebox'), fb = $('#fb'), qno = $('.qno');
+  if (!p || !qc || !cb) { render(); return; }
+  const q = p.questions[p.index];
+  qc.innerHTML = qcardInner(q);
+  cb.innerHTML = choiceHtml(q);
+  if (fb) fb.innerHTML = '';
+  if (qno) qno.textContent = t('question', { i: p.index + 1, n: p.questions.length });
+  kick(qc, 'slide-l');
+  fitView();
+}
+
 function choiceHtml(q: Question): string {
   const flags = q.answer === 'flag';
   return `<div class="choices ${flags ? 'flags' : ''}">${q.choices.map((c, i) =>
@@ -282,11 +395,8 @@ function playHtml(): string {
       <span class="score">${esc(t('score'))} <b id="score">${p.score}</b></span>
     </div>
     ${timed ? '<div class="timebar"><i id="time"></i></div>' : ''}
-    <div class="qcard card deal" id="qcard">
-      ${promptHtml(q)}
-      <div class="ask-chip">${esc(fieldLabel(q.answer))} ?</div>
-    </div>
-    ${choiceHtml(q)}
+    <div class="qcard card" id="qcard">${qcardInner(q)}</div>
+    <div id="choicebox">${choiceHtml(q)}</div>
     <div class="feedback" id="fb"></div>
     <button class="btn ghost quit" data-act="quit">${esc(t('quit'))}</button>`;
 }
@@ -382,7 +492,7 @@ function nextQuestion(): void {
   if (!p || app.screen !== 'play') return;
   p.index++;
   if (p.index >= p.questions.length) { finishGame(); return; }
-  render();
+  updatePlay();
   beginQuestion();
 }
 
@@ -421,7 +531,7 @@ function resultHtml(): string {
           <div class="tile"><small>${esc(t('level'))}</small><b>${esc(t(s.level))}</b></div>
         </div>
       </div>
-      ${r.missed.length ? `<section class="panel"><h3>${esc(t('review'))}</h3><div class="grid small">${r.missed.map((c) =>
+      ${r.missed.length ? `<section class="panel"><h3>${esc(t('review'))}${r.missed.length > 8 ? ` <small>(8 / ${r.missed.length})</small>` : ''}</h3><div class="grid small">${r.missed.slice(0, 8).map((c) =>
         `<div class="card mini">${flagSvg(c.id)}<span class="nm">${esc(countryName(c, lang))}</span><span class="cap">${esc(capitalName(c, lang))}</span></div>`).join('')}</div></section>` : ''}
       <div class="row">
         <button class="btn primary" data-act="again">${esc(t('again'))}</button>
@@ -459,8 +569,11 @@ function statsHtml(): string {
   const recent = r.sessions.slice(-10).reverse();
   const fmtDate = (ms: number) => new Date(ms).toLocaleString(lang === 'ko' ? 'ko-KR' : 'en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
   const pair = (s: SessionRecord) => `${s.ask === 'random' ? t('random') : fieldLabel(s.ask)} → ${s.answer === 'random' ? t('random') : fieldLabel(s.answer)}`;
-  return `
-    <div class="stats">
+  const pages = [lang === 'ko' ? '요약' : 'Summary', lang === 'ko' ? '추이' : 'Trends', lang === 'ko' ? '약점 · 최근' : 'Weak · Recent'];
+  const pg = Math.max(0, Math.min(2, app.statsPage));
+  let body = '';
+  if (pg === 0) {
+    body = `
       <div class="tiles">
         <div class="tile"><small>${esc(t('plays'))}</small><b>${r.sessions.length}</b></div>
         <div class="tile"><small>${esc(t('answered'))}</small><b>${answered}</b></div>
@@ -472,6 +585,9 @@ function statsHtml(): string {
       <section class="panel"><h3>${esc(t('bestScore'))}</h3>
         <div class="tiles three">${(['easy', 'normal', 'hard'] as Level[]).map((l) => `<div class="tile"><small>${esc(t(l))}</small><b>${r.best[l] || '-'}</b></div>`).join('')}</div>
       </section>
+      <button class="btn danger" data-act="reset">${esc(t('resetStats'))}</button>`;
+  } else if (pg === 1) {
+    body = `
       <section class="panel"><h3>${esc(t('last14'))}</h3>
         <div class="days">${days.map((d) => `<div class="day"><i style="height:${Math.round((d.n / maxDay) * 100)}%" title="${d.k}: ${d.n}"></i><span>${d.label}</span></div>`).join('')}</div>
       </section>
@@ -482,18 +598,25 @@ function statsHtml(): string {
           const pct = n ? Math.round((e.r / n) * 100) : 0;
           return `<div class="bar"><span>${esc(continentName(k))}</span><div class="track"><i style="width:${pct}%"></i></div><b>${n ? pct + '%' : '-'}</b></div>`;
         }).join('')}
-      </section>
+      </section>`;
+  } else {
+    body = `
       <section class="panel"><h3>${esc(t('weakest'))}</h3>
-        ${weak.length ? `<div class="weak">${weak.map((c) => {
+        ${weak.length ? `<div class="weak">${weak.slice(0, 8).map((c) => {
           const k = r.cards[c.id];
           return `<div class="weak-row">${flagSvg(c.id, 'flag tiny')}<span>${esc(countryName(c, lang))}</span><small>✓${k.right} ✗${k.wrong}</small></div>`;
         }).join('')}</div>` : `<p class="empty">${esc(t('noData'))}</p>`}
       </section>
       <section class="panel"><h3>${esc(t('recent'))}</h3>
-        ${recent.length ? `<table class="recent"><tbody>${recent.map((s) => `<tr><td>${esc(fmtDate(s.at))}</td><td>${esc(t(s.level))}</td><td>${esc(pair(s))}</td><td>${s.right}/${s.total}</td><td><b>${s.score}</b></td></tr>`).join('')}</tbody></table>`
+        ${recent.length ? `<table class="recent"><tbody>${recent.slice(0, 5).map((s) => `<tr><td>${esc(fmtDate(s.at))}</td><td>${esc(t(s.level))}</td><td>${esc(pair(s))}</td><td>${s.right}/${s.total}</td><td><b>${s.score}</b></td></tr>`).join('')}</tbody></table>`
           : `<p class="empty">${esc(t('noData'))}</p>`}
-      </section>
-      <button class="btn danger" data-act="reset">${esc(t('resetStats'))}</button>
+      </section>`;
+  }
+  return `
+    <div class="stats">
+      <div class="tabs">${pages.map((name, i) => `<button class="chip ${i === pg ? 'on' : ''}" data-act="stpage" data-i="${i}">${esc(name)}</button>`).join('')}</div>
+      <div class="stats-body deal">${body}</div>
+      <div class="dots">${pages.map((_, i) => `<i class="${i === pg ? 'on' : ''}"></i>`).join('')}</div>
     </div>`;
 }
 
@@ -582,9 +705,16 @@ function helpHtml(): string {
 let modalKind = '';
 function showModal(html: string, kind: string): void {
   const m = $('#modal')!;
+  const inner = `<button class="ibtn modal-x" data-act="mclose" aria-label="${esc(t('close'))}">${icon('close')}</button>${html}`;
+  const box = m.firstElementChild as HTMLElement | null;
+  if (box && m.classList.contains('open') && modalKind === kind) {
+    box.innerHTML = inner;          // same box, new content: nothing disappears in between
+  } else {
+    m.innerHTML = `<div class="modal-box ${kind}">${inner}</div>`;
+    m.classList.add('open');
+  }
   modalKind = kind;
-  m.innerHTML = `<div class="modal-box ${kind}"><button class="ibtn modal-x" data-act="mclose" aria-label="${esc(t('close'))}">${icon('close')}</button>${html}</div>`;
-  m.classList.add('open');
+  fitModal();
 }
 
 function closeModal(): void {
@@ -635,7 +765,7 @@ function onClick(e: Event): void {
       break;
     case 'help': app.helpPage = -1; go('help'); break;
     case 'settings': showModal(settingsHtml(), 'settings'); break;
-    case 'mclose': closeModal(); break;
+    case 'mclose': if (modalKind === 'detail') closeDetail(); else closeModal(); break;
     case 'lang':
       app.settings.lang = v as Lang; setLang(app.settings.lang); saveSettings(app.settings);
       document.title = t('appTitle');
@@ -645,13 +775,13 @@ function onClick(e: Event): void {
     case 'snd': app.settings.sound = v === '1'; sfx.enabled = app.settings.sound; saveSettings(app.settings); showModal(settingsHtml(), 'settings'); break;
     case 'vib': app.settings.vibrate = v === '1'; sfx.vibrate = app.settings.vibrate; saveSettings(app.settings); if (sfx.vibrate) buzz(30); showModal(settingsHtml(), 'settings'); break;
     // study
-    case 'cont': app.study.continent = v as Continent | 'all'; render(); break;
-    case 'sort': app.study.sort = v as SortKey; app.study.order = null; render(); break;
-    case 'shuffle': app.study.order = shuffled(COUNTRIES, app.rnd); playSound('shuffle'); render(); kick($('#grid'), 'deal'); break;
+    case 'spage': turnStudyPage(Number(el.dataset.d)); break;
+    case 'stpage': app.statsPage = Number(el.dataset.i); render(); break;
+    case 'shuffle': app.study.order = shuffled(COUNTRIES, app.rnd); app.study.page = 0; playSound('shuffle'); render(); kick($('#grid'), 'deal'); break;
     case 'hide': app.study.hide = !app.study.hide; render(); break;
     case 'open': playSound('flip'); openDetail(Number(el.dataset.i)); break;
-    case 'dprev': openDetail(app.detail - 1); break;
-    case 'dnext': openDetail(app.detail + 1); break;
+    case 'dprev': openDetail(app.detail - 1, -1); break;
+    case 'dnext': openDetail(app.detail + 1, 1); break;
     case 'reveal': app.revealed = true; playSound('flip'); showModal(detailHtml(app.list[app.detail]), 'detail'); break;
     // setup
     case 'ask': app.setup.ask = v as Field | 'random'; render(); break;
@@ -676,26 +806,62 @@ function onClick(e: Event): void {
 
 function onInput(e: Event): void {
   const el = e.target as HTMLInputElement;
-  if (el.id === 'q') { app.study.query = el.value; renderStudyList(); }
+  if (el.id === 'q') { app.study.query = el.value; app.study.page = 0; renderStudyList(); }
+}
+
+function onChange(e: Event): void {
+  const el = e.target as HTMLSelectElement;
+  if (el.id === 'cont') { app.study.continent = el.value as Continent | 'all'; app.study.page = 0; render(); }
+  else if (el.id === 'sort' && el.value) { app.study.sort = el.value as SortKey; app.study.order = null; app.study.page = 0; render(); }
 }
 
 function onKey(e: KeyboardEvent): void {
-  if (e.key === 'Escape' && modalKind) { closeModal(); return; }
+  if (e.key === 'Escape' && modalKind) { if (modalKind === 'detail') closeDetail(); else closeModal(); return; }
   if (modalKind === 'detail') {
-    if (e.key === 'ArrowLeft') { playSound('page'); openDetail(app.detail - 1); }
-    else if (e.key === 'ArrowRight') { playSound('page'); openDetail(app.detail + 1); }
+    if (e.key === 'ArrowLeft') { playSound('page'); openDetail(app.detail - 1, -1); }
+    else if (e.key === 'ArrowRight') { playSound('page'); openDetail(app.detail + 1, 1); }
+    return;
+  }
+  const tag = (e.target as HTMLElement).tagName;
+  if (!modalKind && tag !== 'INPUT' && tag !== 'SELECT' && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
+    swipe(e.key === 'ArrowLeft' ? 1 : -1);
     return;
   }
   if (app.screen === 'play' && !modalKind && e.key >= '1' && e.key <= '4') { unlockAudio(); answer(Number(e.key) - 1); }
 }
 
+/** A horizontal swipe (dx < 0: to the left) turns the page of whatever is showing. */
+function swipe(dx: number): void {
+  const d = dx < 0 ? 1 : -1;
+  if (modalKind === 'detail') { playSound('page'); openDetail(app.detail + d, d); return; }
+  if (modalKind) return;
+  if (app.screen === 'study') turnStudyPage(d);
+  else if (app.screen === 'stats') {
+    const next = Math.max(0, Math.min(2, app.statsPage + d));
+    if (next !== app.statsPage) { app.statsPage = next; playSound('page'); render(); }
+  } else if (app.screen === 'help' && app.helpPage >= 0) {
+    const next = Math.max(0, Math.min(HELP.length - 1, app.helpPage + d));
+    if (next !== app.helpPage) { app.helpPage = next; playSound('page'); render(); }
+  }
+}
+
 let touchX = 0, touchY = 0;
 function onTouchStart(e: TouchEvent): void { touchX = e.touches[0].clientX; touchY = e.touches[0].clientY; }
 function onTouchEnd(e: TouchEvent): void {
-  if (modalKind !== 'detail') return;
   const dx = e.changedTouches[0].clientX - touchX;
   const dy = e.changedTouches[0].clientY - touchY;
-  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) { playSound('page'); openDetail(app.detail + (dx < 0 ? 1 : -1)); }
+  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) { unlockAudio(); swipe(dx); }
+}
+
+let resizeTimer = 0;
+function onResize(): void {
+  if (resizeTimer) clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => {
+    resizeTimer = 0;
+    if (app.screen === 'study') renderStudyList();
+    fitView();
+    if (modalKind) fitModal();
+  }, 120) as unknown as number;
 }
 
 async function boot(): Promise<void> {
@@ -709,9 +875,10 @@ async function boot(): Promise<void> {
   document.addEventListener('click', onClick);
   document.addEventListener('input', onInput);
   document.addEventListener('keydown', onKey);
-  const modal = $('#modal')!;
-  modal.addEventListener('touchstart', onTouchStart, { passive: true });
-  modal.addEventListener('touchend', onTouchEnd, { passive: true });
+  document.addEventListener('change', onChange);
+  document.addEventListener('touchstart', onTouchStart, { passive: true });
+  document.addEventListener('touchend', onTouchEnd, { passive: true });
+  window.addEventListener('resize', onResize);
   document.addEventListener('visibilitychange', () => { if (document.hidden) void saveRecordsNow(app.records); });
   render();
 }
