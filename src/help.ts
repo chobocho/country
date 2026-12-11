@@ -1,18 +1,18 @@
-// Help pages (paged, like gostop's picture help: a table of contents, then one topic per page) ──
+// Help pages: a table of contents, then one topic per page.
 interface HelpPage { title: Record<Lang, string>; body: Record<Lang, string[]>; demo?: () => string; }
 
 const HELP: HelpPage[] = [
   {
     title: { ko: '국가 카드', en: 'Country cards', ja: '国カード', zh: '国家卡片' },
     body: {
-      ko: ['나라마다 카드가 한 장씩 있어요. 카드에는 국기, 나라 이름, 수도, 제2도시, 인구, 1인당 국민소득, 세 줄 소개가 들어 있어요.',
-        '카드를 섞어서 학습하고, 섞어서 게임을 해요.', 'UN 회원국과 바티칸 시국, 모두 193장이에요.'],
-      en: ['Every country has one card: flag, name, capital, second city, population, GDP per capita and a three-line introduction.',
-        'Shuffle the cards to study, shuffle them again to play.', 'There are 193 cards: the UN member states and Vatican City.'],
-      ja: ['国ごとにカードが1枚あります。カードには国旗、国名、首都、第2の都市、人口、1人当たりGDP、3行の紹介が載っています。',
-        'カードをシャッフルして学習し、シャッフルしてゲームをします。', '国連加盟国とバチカン市国、全部で193枚です。'],
-      zh: ['每个国家一张卡片，包含国旗、国名、首都、第二城市、人口、人均GDP和三行简介。',
-        '洗牌后学习，再洗牌来玩游戏。', '共193张：联合国会员国和梵蒂冈。'],
+      ko: ['카드 한 장에 나라 하나가 들어 있어요. 카드에는 국기, 나라 이름, 수도, 제2도시, 인구, 1인당 소득, 짧은 소개가 있어요.',
+        '카드를 섞어서 학습하고, 섞어서 게임을 해요.', '카드는 모두 193장이에요(UN 회원국 192개국과 바티칸 시국).'],
+      en: ['Each card covers one country: flag, name, capital, second city, population, GDP per person and a short introduction.',
+        'Shuffle the cards to study, shuffle them again to play.', 'There are 193 cards in all (192 UN member states and Vatican City).'],
+      ja: ['カード1枚に1つの国が載っています。国旗、国名、首都、第2の都市、人口、1人当たりGDP、短い紹介があります。',
+        'カードをシャッフルして学習し、シャッフルしてゲームをします。', 'カードは全部で193枚です（国連加盟国192か国とバチカン市国）。'],
+      zh: ['每张卡片介绍一个国家，包含国旗、国名、首都、第二城市、人口、人均GDP和简短介绍。',
+        '洗牌后学习，再洗牌来玩游戏。', '共193张卡片（192个联合国会员国和梵蒂冈）。'],
     },
     demo: () => { const c = byId.get('kr') || COUNTRIES[0]; return `<div class="card mini demo">${flagSvg(c.id)}<span class="nm">${esc(countryName(c, lang))}</span><span class="cap">${esc(capitalName(c, lang))}</span></div>`; },
   },
@@ -23,9 +23,9 @@ const HELP: HelpPage[] = [
         '섞기를 누르면 카드 순서가 뒤섞여요. 이름 가리기를 켜면 국기만 보고 떠올린 뒤 눌러서 확인해요.', '카드를 열면 좌우로 밀거나 화살표 키로 넘길 수 있어요. 스피커 단추를 누르면 카드를 읽어 줘요.'],
       en: ['Type a country, capital or second city in Korean, English, Japanese or Chinese to find it at once.', 'Sort by Korean name, English name, population or income, and filter by continent.',
         'Shuffle mixes the order. With Hide names on, recall the country from its flag, then tap to check.', 'In an open card, swipe or use the arrow keys to move on. Tap the speaker to hear the card read aloud.'],
-      ja: ['検索欄に国、首都、第2の都市の名前を入力すると、すぐに見つかります。', '名前順、人口順、所得順で並べ替え、大陸ごとに絞り込めます。',
+      ja: ['検索欄に国、首都、第2の都市の名前を韓国語・英語・日本語・中国語のどれで入力しても、すぐに見つかります。', '名前順、人口順、所得順で並べ替え、大陸ごとに絞り込めます。',
         'シャッフルでカードの順番が入れ替わります。「名前を隠す」をオンにすると、国旗だけを見て思い出し、タップで確認します。', 'カードを開いたら、左右にスワイプするか矢印キーでめくれます。スピーカーボタンでカードを読み上げます。'],
-      zh: ['在搜索框输入国家、首都或第二城市的名称，即可立即找到。', '可按名称、人口或收入排序，并按大洲筛选。',
+      zh: ['在搜索框用韩语、英语、日语或中文输入国家、首都或第二城市的名称，即可立即找到。', '可按名称、人口或收入排序，并按大洲筛选。',
         '点击洗牌可打乱卡片顺序。开启隐藏名称后，先看国旗回想国家，再点击确认。', '打开卡片后，左右滑动或用方向键翻页。点击喇叭按钮可朗读卡片。'],
     },
   },
@@ -33,13 +33,13 @@ const HELP: HelpPage[] = [
     title: { ko: '게임 방법', en: 'How to play', ja: '遊び方', zh: '玩法' },
     body: {
       ko: ['문제로 볼 것(국기, 나라, 수도, 제2도시)과 정답으로 고를 것을 정해요. 무작위를 고르면 문제마다 조합이 바뀌어요.',
-        '네 개의 보기 중 하나를 골라요. 틀리면 화면이 흔들리고 휴대폰이 진동해요.', '제2도시가 없는 나라(싱가포르, 바티칸)는 제2도시 문제에 나오지 않아요.'],
+        '네 개의 보기 중 하나를 골라요. 틀리면 화면이 흔들리고 기기가 진동해요.', '제2도시가 없는 나라(싱가포르, 바티칸)는 제2도시 문제에 나오지 않아요.'],
       en: ['Choose what to show (flag, country, capital, second city) and what to answer with. Mixed changes the pair every question.',
-        'Pick one of four choices. A wrong answer shakes the screen and vibrates your phone.', 'Countries without a second city (Singapore, Vatican) never appear in second-city questions.'],
+        'Pick one of four choices. A wrong answer shakes the screen and vibrates the device.', 'Countries without a second city (Singapore, Vatican) never appear in second-city questions.'],
       ja: ['出題する項目（国旗、国、首都、第2の都市）と答える項目を選びます。ランダムを選ぶと、問題ごとに組み合わせが変わります。',
-        '4つの選択肢から1つを選びます。間違えると画面が揺れ、スマホが振動します。', '第2の都市がない国（シンガポール、バチカン）は第2の都市の問題に出ません。'],
+        '4つの選択肢から1つを選びます。間違えると画面が揺れ、端末が振動します。', '第2の都市がない国（シンガポール、バチカン）は第2の都市の問題に出ません。'],
       zh: ['选择题目显示的内容（国旗、国家、首都、第二城市）和作答的内容。选随机则每题组合都会变化。',
-        '从四个选项中选一个。答错时屏幕会晃动，手机会振动。', '没有第二城市的国家（新加坡、梵蒂冈）不会出现在第二城市题目中。'],
+        '从四个选项中选一个。答错时屏幕会晃动，设备会振动。', '没有第二城市的国家（新加坡、梵蒂冈）不会出现在第二城市题目中。'],
     },
   },
   {
@@ -64,7 +64,7 @@ const HELP: HelpPage[] = [
     body: {
       ko: ['푼 문제, 정답률, 최고 점수, 최대 콤보, 최근 14일 학습량, 대륙별 정답률을 보여 줘요.', '자주 틀린 나라를 모아 보여 주고, 게임에서 "자주 틀린 카드 위주"를 켜면 그 카드가 먼저 나와요.',
         '3번 이상 맞히고 정답률이 80% 이상이면 익힌 카드가 돼요. 기록은 이 기기의 브라우저(IndexedDB)에만 저장돼요.'],
-      en: ['See answers, accuracy, best scores, best combo, the last 14 days and accuracy per continent.', 'Your most missed countries are listed; turn on "Focus on weak cards" to meet them first in a game.',
+      en: ['See questions answered, accuracy, best scores, best combo, the last 14 days and accuracy by continent.', 'Your most missed countries are listed; turn on "Focus on weak cards" to meet them first in a game.',
         'A card is mastered after 3+ right answers at 80% or better. Records stay in this browser only (IndexedDB).'],
       ja: ['解いた問題、正解率、最高得点、最大コンボ、直近14日の学習量、大陸別の正解率を表示します。', 'よく間違える国をまとめて表示します。ゲームで「苦手なカード中心」をオンにすると、それらのカードが先に出ます。',
         '3回以上正解し、正解率が80%以上になると「覚えたカード」になります。記録はこの端末のブラウザ（IndexedDB）にのみ保存されます。'],
@@ -75,10 +75,10 @@ const HELP: HelpPage[] = [
   {
     title: { ko: '설정과 정보', en: 'Settings and about', ja: '設定と情報', zh: '设置与关于' },
     body: {
-      ko: ['톱니 단추에서 언어(한국어/English), 효과음, 진동을 바꿀 수 있어요. 진동은 지원하는 기기(주로 안드로이드)에서만 울려요.', STRINGS.aboutText.ko],
-      en: ['The gear button switches language, sound and vibration. Vibration works only where supported (mostly Android).', STRINGS.aboutText.en],
-      ja: ['歯車ボタンで言語、効果音、バイブを切り替えられます。バイブは対応端末（主にAndroid）でのみ動作します。', STRINGS.aboutText.ja],
-      zh: ['点击齿轮按钮可切换语言、音效和振动。振动仅在支持的设备（主要是安卓）上有效。', STRINGS.aboutText.zh],
+      ko: ['톱니 단추에서 언어, 효과음, 진동을 바꿀 수 있어요. 진동은 지원하는 기기에서만 울려요.', STRINGS.aboutText.ko],
+      en: ['The gear button switches language, sound and vibration. Vibration works only on supported devices.', STRINGS.aboutText.en],
+      ja: ['歯車ボタンで言語、効果音、バイブを切り替えられます。バイブは対応端末でのみ動作します。', STRINGS.aboutText.ja],
+      zh: ['点击齿轮按钮可切换语言、音效和振动。振动仅在支持的设备上有效。', STRINGS.aboutText.zh],
     },
   },
 ];

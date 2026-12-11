@@ -289,6 +289,7 @@ function detailHtml(c: Country): string {
         <dl class="facts">
           <dt>${esc(t('capital'))}</dt><dd class="line">${esc(capitalName(c, lang))} <small>${esc(capitalName(c, other))}</small>${cityPop(c.capitalPop)}</dd>
           <dt>${esc(t('second'))}</dt><dd class="line">${esc(sec)} ${c.secondEn ? `<small>${esc(secondName(c, other))}</small>${cityPop(c.secondPop)}` : ''}</dd>
+          <dt>${esc(GOV_ROW[lang])}</dt><dd class="line">${esc(govText(c, lang))}</dd>
           <dt>${esc(t('population'))}</dt><dd class="line">${esc(formatPopulation(c.population, lang))}</dd>
           <dt>${esc(t('gdp'))}</dt><dd class="line">${esc(formatUsd(c.gdpPerCapita))}</dd>
         </dl>

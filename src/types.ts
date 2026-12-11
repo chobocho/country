@@ -3,6 +3,13 @@
 
 type Continent = 'asia' | 'europe' | 'africa' | 'americas' | 'oceania';
 
+type GovSystem = 'presidential' | 'semi-presidential' | 'parliamentary' | 'directorial' | 'constitutional-monarchy'
+  | 'absolute-monarchy' | 'federal-monarchy' | 'elective-theocracy' | 'islamic-republic' | 'theocracy' | 'one-party'
+  | 'military' | 'transitional';
+type Office = 'president' | 'state-president' | 'presidency' | 'king' | 'queen' | 'emperor' | 'british-monarch'
+  | 'emir' | 'sultan' | 'grand-duke' | 'prince' | 'co-princes' | 'captains-regent' | 'pope' | 'federal-council'
+  | 'supreme-leader' | 'chairman' | 'prime-minister' | 'chancellor' | 'premier';
+
 interface Country {
   /** ISO 3166-1 alpha-2, lowercase (e.g. "kr"). */
   id: string;
@@ -16,6 +23,10 @@ interface Country {
   /** City-proper population (not the metro area) of the capital / second city; secondPop is 0 when there is no second city. */
   capitalPop: number;
   secondPop: number;
+  /** System of government, head of state, and head of government when it is a different office ('' if not). */
+  gov: GovSystem;
+  head: Office;
+  leader: Office | '';
   continent: Continent;
   /** Estimated population for 2026 (persons). */
   population: number;

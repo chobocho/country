@@ -3,6 +3,7 @@ COUNTRIES.push(
   {
     id: 'af', nameKo: '아프가니스탄', nameEn: 'Afghanistan',
     capitalKo: '카불', capitalEn: 'Kabul', secondKo: '칸다하르', secondEn: 'Kandahar', capitalPop: 4950000, secondPop: 651000,
+    gov: 'theocracy', head: 'supreme-leader', leader: 'prime-minister',
     continent: 'asia', population: 44500000, gdpPerCapita: 410,
     introKo: ['중앙·남아시아 사이의 내륙국이다.', '힌두쿠시산맥이 국토를 가로지른다.', '석류와 건포도, 카펫이 유명하다.'],
     introEn: ['A landlocked, mountainous Asian country.', 'The Hindu Kush range crosses its centre.', 'Known for pomegranates, raisins and rugs.'],
@@ -10,6 +11,7 @@ COUNTRIES.push(
   {
     id: 'am', nameKo: '아르메니아', nameEn: 'Armenia',
     capitalKo: '예레반', capitalEn: 'Yerevan', secondKo: '귬리', secondEn: 'Gyumri', capitalPop: 1090000, secondPop: 112000,
+    gov: 'parliamentary', head: 'president', leader: 'prime-minister',
     continent: 'asia', population: 2950000, gdpPerCapita: 9500,
     introKo: ['남캅카스 고원에 있는 내륙국이다.', '일찍이 기독교를 국교로 삼은 나라이다.', '고유 문자를 쓰며 살구가 유명하다.'],
     introEn: ['A landlocked highland in the Caucasus.', 'It adopted Christianity in the early 300s.', 'Has its own alphabet; famed for apricots.'],
@@ -17,6 +19,7 @@ COUNTRIES.push(
   {
     id: 'az', nameKo: '아제르바이잔', nameEn: 'Azerbaijan',
     capitalKo: '바쿠', capitalEn: 'Baku', secondKo: '간자', secondEn: 'Ganja', capitalPop: 2340000, secondPop: 335000,
+    gov: 'presidential', head: 'president', leader: 'prime-minister',
     continent: 'asia', population: 10400000, gdpPerCapita: 7500,
     introKo: ['카스피해 서쪽 해안에 있는 나라이다.', '가스 불이 타올라 불의 나라라 불린다.', '석유와 천연가스 수출이 경제를 이끈다.'],
     introEn: ['A nation on the west coast of the Caspian.', 'Burning gas vents call it Land of Fire.', 'Oil and gas exports drive its economy.'],
@@ -24,6 +27,7 @@ COUNTRIES.push(
   {
     id: 'bh', nameKo: '바레인', nameEn: 'Bahrain',
     capitalKo: '마나마', capitalEn: 'Manama', secondKo: '리파', secondEn: 'Riffa', capitalPop: 157000, secondPop: 112000,
+    gov: 'constitutional-monarchy', head: 'king', leader: 'prime-minister',
     continent: 'asia', population: 1600000, gdpPerCapita: 30000,
     introKo: ['페르시아만의 작은 섬나라 왕국이다.', '긴 다리로 사우디아라비아와 이어진다.', '진주로 유명했고 지금은 금융이 강하다.'],
     introEn: ['A small island kingdom in the Gulf.', 'A long causeway links it to Saudi Arabia.', 'Once known for pearls, now for banking.'],
@@ -31,6 +35,7 @@ COUNTRIES.push(
   {
     id: 'bd', nameKo: '방글라데시', nameEn: 'Bangladesh',
     capitalKo: '다카', capitalEn: 'Dhaka', secondKo: '치타공', secondEn: 'Chittagong', capitalPop: 10200000, secondPop: 3230000,
+    gov: 'parliamentary', head: 'president', leader: 'prime-minister',
     continent: 'asia', population: 177000000, gdpPerCapita: 2860,
     introKo: ['갠지스강 하류 삼각주에 있는 나라이다.', '인구 밀도가 세계에서 매우 높다.', '의류 수출이 많고 벵골어를 쓴다.'],
     introEn: ['A nation on the Ganges river delta.', 'One of the most crowded lands on Earth.', 'A big clothing exporter; speaks Bengali.'],
@@ -38,6 +43,7 @@ COUNTRIES.push(
   {
     id: 'bt', nameKo: '부탄', nameEn: 'Bhutan',
     capitalKo: '팀푸', capitalEn: 'Thimphu', secondKo: '푼촐링', secondEn: 'Phuntsholing', capitalPop: 115000, secondPop: 27700,
+    gov: 'constitutional-monarchy', head: 'king', leader: 'prime-minister',
     continent: 'asia', population: 800000, gdpPerCapita: 3900,
     introKo: ['히말라야 동쪽의 작은 산악 왕국이다.', '국민총행복을 중시하는 나라로 알려졌다.', '절벽 위 탁상곰파 사원이 유명하다.'],
     introEn: ['A small kingdom in the eastern Himalayas.', 'It values Gross National Happiness.', 'Famed for the cliffside Tiger Nest temple.'],
@@ -45,6 +51,7 @@ COUNTRIES.push(
   {
     id: 'bn', nameKo: '브루나이', nameEn: 'Brunei',
     capitalKo: '반다르스리브가완', capitalEn: 'Bandar Seri Begawan', secondKo: '쿠알라블라이트', secondEn: 'Kuala Belait', capitalPop: 100000, secondPop: 30000,
+    gov: 'absolute-monarchy', head: 'sultan', leader: '',
     continent: 'asia', population: 466000, gdpPerCapita: 33000,
     introKo: ['보르네오섬 북쪽의 작은 술탄국이다.', '국토가 두 부분으로 나뉘어 있다.', '석유와 가스 덕분에 소득이 높다.'],
     introEn: ['A small sultanate on northern Borneo.', 'Its land is split into two separate parts.', 'Oil and gas give it a high income.'],
@@ -52,6 +59,7 @@ COUNTRIES.push(
   {
     id: 'kh', nameKo: '캄보디아', nameEn: 'Cambodia',
     capitalKo: '프놈펜', capitalEn: 'Phnom Penh', secondKo: '시엠레아프', secondEn: 'Siem Reap', capitalPop: 2280000, secondPop: 245000,
+    gov: 'constitutional-monarchy', head: 'king', leader: 'prime-minister',
     continent: 'asia', population: 17900000, gdpPerCapita: 2900,
     introKo: ['인도차이나반도 남부에 있는 나라이다.', '국기에 앙코르와트가 그려져 있다.', '톤레삽 호수가 있고 쌀농사가 활발하다.'],
     introEn: ['A nation in the south of Indochina.', 'Angkor Wat appears on its national flag.', 'Home to Tonle Sap lake and rice farming.'],
@@ -59,6 +67,7 @@ COUNTRIES.push(
   {
     id: 'cn', nameKo: '중국', nameEn: 'China',
     capitalKo: '베이징', capitalEn: 'Beijing', secondKo: '상하이', secondEn: 'Shanghai', capitalPop: 21900000, secondPop: 24900000,
+    gov: 'one-party', head: 'state-president', leader: 'premier',
     continent: 'asia', population: 1410000000, gdpPerCapita: 14300,
     introKo: ['동아시아의 아주 넓은 나라이다.', '만리장성과 한자, 차 문화로 유명하다.', '인구가 14억이 넘는 제조업 대국이다.'],
     introEn: ['A vast country in East Asia.', 'Known for the Great Wall and tea culture.', 'A manufacturing giant of 1.4 billion.'],
@@ -66,6 +75,7 @@ COUNTRIES.push(
   {
     id: 'cy', nameKo: '키프로스', nameEn: 'Cyprus',
     capitalKo: '니코시아', capitalEn: 'Nicosia', secondKo: '리마솔', secondEn: 'Limassol', capitalPop: 55000, secondPop: 108000,
+    gov: 'presidential', head: 'president', leader: '',
     continent: 'asia', population: 1370000, gdpPerCapita: 39000,
     introKo: ['지중해 동쪽에 있는 섬나라이다.', '유럽연합 회원국으로 유로를 쓴다.', '따뜻한 해변으로 관광객이 많이 찾는다.'],
     introEn: ['An island in the eastern Mediterranean.', 'An EU member that uses the euro.', 'Its sunny beaches draw many tourists.'],
@@ -73,6 +83,7 @@ COUNTRIES.push(
   {
     id: 'ge', nameKo: '조지아', nameEn: 'Georgia',
     capitalKo: '트빌리시', capitalEn: 'Tbilisi', secondKo: '바투미', secondEn: 'Batumi', capitalPop: 1280000, secondPop: 175000,
+    gov: 'parliamentary', head: 'president', leader: 'prime-minister',
     continent: 'asia', population: 3800000, gdpPerCapita: 10000,
     introKo: ['흑해 동쪽 해안에 있는 나라이다.', '와인의 발상지 중 하나로 꼽힌다.', '고유 문자와 다성 합창이 유명하다.'],
     introEn: ['A country on the Black Sea east coast.', 'Often called a birthplace of wine.', 'Known for its own script and choral songs.'],
@@ -80,6 +91,7 @@ COUNTRIES.push(
   {
     id: 'in', nameKo: '인도', nameEn: 'India',
     capitalKo: '뉴델리', capitalEn: 'New Delhi', secondKo: '뭄바이', secondEn: 'Mumbai', capitalPop: 250000, secondPop: 12400000,
+    gov: 'parliamentary', head: 'president', leader: 'prime-minister',
     continent: 'asia', population: 1480000000, gdpPerCapita: 3050,
     introKo: ['남아시아 인도아대륙의 큰 나라이다.', '타지마할과 향신료 요리가 유명하다.', '인구가 가장 많고 IT 산업이 강하다.'],
     introEn: ['A large nation on the Indian subcontinent.', 'Famous for the Taj Mahal and spicy food.', 'Most populous nation; strong in IT.'],
@@ -87,6 +99,7 @@ COUNTRIES.push(
   {
     id: 'id', nameKo: '인도네시아', nameEn: 'Indonesia',
     capitalKo: '자카르타', capitalEn: 'Jakarta', secondKo: '수라바야', secondEn: 'Surabaya', capitalPop: 10700000, secondPop: 3010000,
+    gov: 'presidential', head: 'president', leader: '',
     continent: 'asia', population: 287000000, gdpPerCapita: 5100,
     introKo: ['1만 7천여 개 섬으로 된 섬나라이다.', '발리섬은 세계적인 휴양지로 유명하다.', '이슬람 신자가 가장 많은 나라이다.'],
     introEn: ['An equator nation of 17,000+ islands.', 'Bali is a world-famous resort island.', 'It has the largest Muslim population.'],
@@ -94,6 +107,7 @@ COUNTRIES.push(
   {
     id: 'ir', nameKo: '이란', nameEn: 'Iran',
     capitalKo: '테헤란', capitalEn: 'Tehran', secondKo: '마슈하드', secondEn: 'Mashhad', capitalPop: 8690000, secondPop: 3000000,
+    gov: 'islamic-republic', head: 'supreme-leader', leader: 'president',
     continent: 'asia', population: 92400000, gdpPerCapita: 4400,
     introKo: ['서아시아 고원에 있는 나라이다.', '고대 페르시아 유적 페르세폴리스가 있다.', '양탄자와 사프란이 유명하고 석유가 많다.'],
     introEn: ['A country on a broad West Asian plateau.', 'The ruins of ancient Persepolis remain.', 'Known for carpets, saffron and oil.'],
@@ -101,13 +115,15 @@ COUNTRIES.push(
   {
     id: 'iq', nameKo: '이라크', nameEn: 'Iraq',
     capitalKo: '바그다드', capitalEn: 'Baghdad', secondKo: '바스라', secondEn: 'Basra', capitalPop: 7710000, secondPop: 1400000,
+    gov: 'parliamentary', head: 'president', leader: 'prime-minister',
     continent: 'asia', population: 47500000, gdpPerCapita: 5700,
-    introKo: ['티그리스강과 유프라테스강이 흐른다.', '메소포타미아 문명의 요람이었다.', '석유 수출이 경제의 대부분을 차지한다.'],
-    introEn: ['The Tigris and Euphrates flow through it.', 'It was the heart of ancient Mesopotamia.', 'Oil exports make up most of its economy.'],
+    introKo: ['티그리스강과 유프라테스강이 흐른다.', '메소포타미아 문명의 요람이었다.', '석유가 정부 수입의 대부분을 차지한다.'],
+    introEn: ['The Tigris and Euphrates flow through it.', 'It was the heart of ancient Mesopotamia.', 'Oil provides most of government revenue.'],
   },
   {
     id: 'il', nameKo: '이스라엘', nameEn: 'Israel',
     capitalKo: '예루살렘', capitalEn: 'Jerusalem', secondKo: '텔아비브', secondEn: 'Tel Aviv', capitalPop: 1000000, secondPop: 475000,
+    gov: 'parliamentary', head: 'president', leader: 'prime-minister',
     continent: 'asia', population: 9600000, gdpPerCapita: 56000,
     introKo: ['지중해 동쪽 해안에 있는 나라이다.', '바닷물이 매우 짠 사해와 맞닿아 있다.', '첨단 기술 창업이 활발하다.'],
     introEn: ['A country on the eastern Mediterranean.', 'It borders the very salty Dead Sea.', 'It has a lively tech start-up scene.'],
@@ -115,6 +131,7 @@ COUNTRIES.push(
   {
     id: 'jp', nameKo: '일본', nameEn: 'Japan',
     capitalKo: '도쿄', capitalEn: 'Tokyo', secondKo: '오사카', secondEn: 'Osaka', capitalPop: 14200000, secondPop: 2750000,
+    gov: 'constitutional-monarchy', head: 'emperor', leader: 'prime-minister',
     continent: 'asia', population: 123000000, gdpPerCapita: 34000,
     introKo: ['동아시아의 태평양에 있는 섬나라이다.', '후지산과 벚꽃, 초밥이 잘 알려져 있다.', '자동차와 전자, 애니메이션이 강하다.'],
     introEn: ['An island nation in the Pacific.', 'Known for Mount Fuji, sakura and sushi.', 'Strong in cars, electronics and anime.'],
@@ -122,6 +139,7 @@ COUNTRIES.push(
   {
     id: 'jo', nameKo: '요르단', nameEn: 'Jordan',
     capitalKo: '암만', capitalEn: 'Amman', secondKo: '자르카', secondEn: 'Zarqa', capitalPop: 4000000, secondPop: 635000,
+    gov: 'constitutional-monarchy', head: 'king', leader: 'prime-minister',
     continent: 'asia', population: 11600000, gdpPerCapita: 4700,
     introKo: ['국토 대부분이 사막인 서아시아 왕국이다.', '붉은 바위 도시 페트라가 유명하다.', '사해와 맞닿고 홍해에 항구가 있다.'],
     introEn: ['A mostly desert kingdom in West Asia.', 'The rock-cut city of Petra is famous.', 'It borders the Dead Sea and the Red Sea.'],
@@ -129,6 +147,7 @@ COUNTRIES.push(
   {
     id: 'kz', nameKo: '카자흐스탄', nameEn: 'Kazakhstan',
     capitalKo: '아스타나', capitalEn: 'Astana', secondKo: '알마티', secondEn: 'Almaty', capitalPop: 1500000, secondPop: 2300000,
+    gov: 'presidential', head: 'president', leader: 'prime-minister',
     continent: 'asia', population: 20800000, gdpPerCapita: 14500,
     introKo: ['세계에서 가장 넓은 내륙국이다.', '끝없는 초원 스텝이 펼쳐져 있다.', '석유와 우라늄 등 자원이 풍부하다.'],
     introEn: ['The largest landlocked country on Earth.', 'Endless grassy steppes cover the land.', 'Rich in resources such as oil and uranium.'],
@@ -136,6 +155,7 @@ COUNTRIES.push(
   {
     id: 'kw', nameKo: '쿠웨이트', nameEn: 'Kuwait',
     capitalKo: '쿠웨이트시티', capitalEn: 'Kuwait City', secondKo: '자흐라', secondEn: 'Al Jahra', capitalPop: 640000, secondPop: 600000,
+    gov: 'constitutional-monarchy', head: 'emir', leader: 'prime-minister',
     continent: 'asia', population: 5100000, gdpPerCapita: 31000,
     introKo: ['페르시아만 북서쪽의 작은 나라이다.', '쿠웨이트 타워가 나라의 상징물이다.', '국가 수입 대부분을 석유에서 얻는다.'],
     introEn: ['A small Arab state at the top of the Gulf.', 'The Kuwait Towers are its landmark.', 'Oil provides most state income.'],
@@ -143,6 +163,7 @@ COUNTRIES.push(
   {
     id: 'kg', nameKo: '키르기스스탄', nameEn: 'Kyrgyzstan',
     capitalKo: '비슈케크', capitalEn: 'Bishkek', secondKo: '오시', secondEn: 'Osh', capitalPop: 1170000, secondPop: 362000,
+    gov: 'presidential', head: 'president', leader: 'chairman',
     continent: 'asia', population: 7300000, gdpPerCapita: 2600,
     introKo: ['톈산산맥에 자리한 산악 국가이다.', '맑은 산정 호수 이식쿨이 유명하다.', '유르트와 서사시 마나스가 유산이다.'],
     introEn: ['A mountain nation in the Tian Shan range.', 'Famous for the clear lake Issyk-Kul.', 'Yurts and the epic Manas are its heritage.'],
@@ -150,6 +171,7 @@ COUNTRIES.push(
   {
     id: 'la', nameKo: '라오스', nameEn: 'Laos',
     capitalKo: '비엔티안', capitalEn: 'Vientiane', secondKo: '사반나켓', secondEn: 'Savannakhet', capitalPop: 948000, secondPop: 125000,
+    gov: 'one-party', head: 'state-president', leader: 'prime-minister',
     continent: 'asia', population: 7900000, gdpPerCapita: 2100,
     introKo: ['동남아시아 유일의 내륙국이다.', '메콩강이 흐르고 산과 숲이 많다.', '사원 도시 루앙프라방이 인기 있다.'],
     introEn: ['The only landlocked nation in SE Asia.', 'The Mekong flows past hills and forests.', 'The temple town Luang Prabang is popular.'],
@@ -157,6 +179,7 @@ COUNTRIES.push(
   {
     id: 'lb', nameKo: '레바논', nameEn: 'Lebanon',
     capitalKo: '베이루트', capitalEn: 'Beirut', secondKo: '트리폴리', secondEn: 'Tripoli', capitalPop: 361000, secondPop: 230000,
+    gov: 'parliamentary', head: 'president', leader: 'prime-minister',
     continent: 'asia', population: 5800000, gdpPerCapita: 4000,
     introKo: ['지중해 동쪽의 작은 산악 국가이다.', '국기의 삼나무가 나라의 상징이다.', '고대 페니키아 문명의 고향이다.'],
     introEn: ['A small, hilly land on the Mediterranean.', 'The cedar tree on its flag is its symbol.', 'It was the homeland of ancient Phoenicia.'],
@@ -164,6 +187,7 @@ COUNTRIES.push(
   {
     id: 'my', nameKo: '말레이시아', nameEn: 'Malaysia',
     capitalKo: '쿠알라룸푸르', capitalEn: 'Kuala Lumpur', secondKo: '조호르바루', secondEn: 'Johor Bahru', capitalPop: 1980000, secondPop: 858000,
+    gov: 'constitutional-monarchy', head: 'king', leader: 'prime-minister',
     continent: 'asia', population: 36000000, gdpPerCapita: 13400,
     introKo: ['말레이반도와 보르네오섬에 걸친 나라이다.', '페트로나스 트윈 타워가 유명하다.', '팜유와 전자 산업이 발달했다.'],
     introEn: ['A land on the Malay Peninsula and Borneo.', 'Famous for the Petronas Twin Towers.', 'Known for palm oil and electronics.'],
@@ -171,6 +195,7 @@ COUNTRIES.push(
   {
     id: 'mv', nameKo: '몰디브', nameEn: 'Maldives',
     capitalKo: '말레', capitalEn: 'Malé', secondKo: '아두시티', secondEn: 'Addu City', capitalPop: 212000, secondPop: 21000,
+    gov: 'presidential', head: 'president', leader: '',
     continent: 'asia', population: 530000, gdpPerCapita: 13300,
     introKo: ['인도양의 산호섬들로 이루어진 나라이다.', '땅이 낮아 해수면 상승에 민감하다.', '수상 리조트 관광이 경제의 중심이다.'],
     introEn: ['A coral island nation in the Indian Ocean.', 'Its low land is at risk from rising seas.', 'Resort tourism is the core of its economy.'],
@@ -178,6 +203,7 @@ COUNTRIES.push(
   {
     id: 'mn', nameKo: '몽골', nameEn: 'Mongolia',
     capitalKo: '울란바토르', capitalEn: 'Ulaanbaatar', secondKo: '에르데네트', secondEn: 'Erdenet', capitalPop: 1690000, secondPop: 106000,
+    gov: 'semi-presidential', head: 'president', leader: 'prime-minister',
     continent: 'asia', population: 3550000, gdpPerCapita: 7200,
     introKo: ['중국과 러시아 사이의 내륙국이다.', '초원과 고비 사막이 넓게 펼쳐져 있다.', '유목과 말 문화가 지금도 이어진다.'],
     introEn: ['Landlocked between China and Russia.', 'Wide grasslands and the Gobi Desert.', 'Herding and horse culture live on.'],
@@ -185,6 +211,7 @@ COUNTRIES.push(
   {
     id: 'mm', nameKo: '미얀마', nameEn: 'Myanmar',
     capitalKo: '네피도', capitalEn: 'Naypyidaw', secondKo: '양곤', secondEn: 'Yangon', capitalPop: 925000, secondPop: 5160000,
+    gov: 'presidential', head: 'president', leader: '',
     continent: 'asia', population: 55000000, gdpPerCapita: 1250,
     introKo: ['동남아시아 서쪽에 있는 나라이다.', '이라와디강이 국토를 가로질러 흐른다.', '황금 불탑과 바간 사원 유적이 유명하다.'],
     introEn: ['A country in western Southeast Asia.', 'The Irrawaddy River runs through it.', 'Famed for golden pagodas and Bagan.'],
@@ -192,6 +219,7 @@ COUNTRIES.push(
   {
     id: 'np', nameKo: '네팔', nameEn: 'Nepal',
     capitalKo: '카트만두', capitalEn: 'Kathmandu', secondKo: '포카라', secondEn: 'Pokhara', capitalPop: 846000, secondPop: 514000,
+    gov: 'parliamentary', head: 'president', leader: 'prime-minister',
     continent: 'asia', population: 29900000, gdpPerCapita: 1500,
     introKo: ['히말라야 남쪽 기슭의 내륙국이다.', '세계 최고봉 에베레스트가 있다.', '국기가 사각형이 아닌 특별한 나라이다.'],
     introEn: ['A landlocked nation in the Himalayas.', 'Home to Mount Everest, the tallest peak.', 'Its flag is famously not a rectangle.'],
@@ -199,20 +227,23 @@ COUNTRIES.push(
   {
     id: 'om', nameKo: '오만', nameEn: 'Oman',
     capitalKo: '무스카트', capitalEn: 'Muscat', secondKo: '살랄라', secondEn: 'Salalah', capitalPop: 1500000, secondPop: 331000,
+    gov: 'absolute-monarchy', head: 'sultan', leader: '',
     continent: 'asia', population: 5400000, gdpPerCapita: 20000,
-    introKo: ['아라비아반도 남동쪽 끝의 왕국이다.', '오랜 바다 무역과 유향으로 유명하다.', '석유와 가스가 주요 수입원이다.'],
+    introKo: ['아라비아반도 남동쪽 끝의 술탄국이다.', '오랜 바다 무역과 유향으로 유명하다.', '석유와 가스가 주요 수입원이다.'],
     introEn: ['A sultanate on the tip of Arabia.', 'Famed for sea trade and frankincense.', 'Oil and gas are its main income.'],
   },
   {
     id: 'pk', nameKo: '파키스탄', nameEn: 'Pakistan',
     capitalKo: '이슬라마바드', capitalEn: 'Islamabad', secondKo: '카라치', secondEn: 'Karachi', capitalPop: 1110000, secondPop: 18900000,
+    gov: 'parliamentary', head: 'president', leader: 'prime-minister',
     continent: 'asia', population: 260000000, gdpPerCapita: 1700,
-    introKo: ['인더스강이 흐르는 남아시아 나라이다.', '북부에 세계 2위 봉우리 K2가 있다.', '인구가 많고 크리켓이 가장 인기 있다.'],
-    introEn: ['A South Asian land along the Indus River.', 'K2, the second-highest peak, is here.', 'A populous nation that loves cricket.'],
+    introKo: ['인더스강이 흐르는 남아시아 나라이다.', '남부에 고대 도시 모헨조다로가 있다.', '인구가 많고 크리켓이 가장 인기 있다.'],
+    introEn: ['A South Asian land along the Indus River.', 'Ancient Mohenjo-daro lies in its south.', 'A populous nation that loves cricket.'],
   },
   {
     id: 'ph', nameKo: '필리핀', nameEn: 'Philippines',
     capitalKo: '마닐라', capitalEn: 'Manila', secondKo: '세부', secondEn: 'Cebu City', capitalPop: 1850000, secondPop: 964000,
+    gov: 'presidential', head: 'president', leader: '',
     continent: 'asia', population: 117000000, gdpPerCapita: 4300,
     introKo: ['7천여 개의 섬으로 이루어진 나라이다.', '필리핀어와 영어를 공용어로 쓴다.', '아름다운 해변이 많아 관광객이 찾는다.'],
     introEn: ['A nation of over 7,000 Pacific islands.', 'Filipino and English are both official.', 'Its many beaches attract visitors.'],
@@ -220,6 +251,7 @@ COUNTRIES.push(
   {
     id: 'qa', nameKo: '카타르', nameEn: 'Qatar',
     capitalKo: '도하', capitalEn: 'Doha', secondKo: '알라이얀', secondEn: 'Al Rayyan', capitalPop: 1190000, secondPop: 1160000,
+    gov: 'absolute-monarchy', head: 'emir', leader: 'prime-minister',
     continent: 'asia', population: 3120000, gdpPerCapita: 71000,
     introKo: ['페르시아만의 작은 반도 국가이다.', '2022년 축구 월드컵을 개최했다.', '천연가스가 풍부해 소득이 매우 높다.'],
     introEn: ['A small peninsula nation in the Gulf.', 'It hosted the 2022 football World Cup.', 'Natural gas gives it a very high income.'],
@@ -227,6 +259,7 @@ COUNTRIES.push(
   {
     id: 'kr', nameKo: '대한민국', nameEn: 'South Korea',
     capitalKo: '서울', capitalEn: 'Seoul', secondKo: '부산', secondEn: 'Busan', capitalPop: 9380000, secondPop: 3280000,
+    gov: 'presidential', head: 'president', leader: 'prime-minister',
     continent: 'asia', population: 51600000, gdpPerCapita: 36000,
     introKo: ['한반도 남쪽에 있는 민주공화국이다.', 'K-팝과 드라마로 세계에 알려져 있다.', '반도체와 조선 산업이 강하다.'],
     introEn: ['A democracy on the Korean Peninsula.', 'Known worldwide for K-pop and dramas.', 'Strong in chips and shipbuilding.'],
@@ -234,6 +267,7 @@ COUNTRIES.push(
   {
     id: 'sa', nameKo: '사우디아라비아', nameEn: 'Saudi Arabia',
     capitalKo: '리야드', capitalEn: 'Riyadh', secondKo: '제다', secondEn: 'Jeddah', capitalPop: 7010000, secondPop: 3750000,
+    gov: 'absolute-monarchy', head: 'king', leader: 'prime-minister',
     continent: 'asia', population: 34600000, gdpPerCapita: 35000,
     introKo: ['아라비아반도 대부분을 차지한 왕국이다.', '성지 메카와 메디나에 순례객이 모인다.', '세계적인 석유 수출국이다.'],
     introEn: ['A desert kingdom covering most of Arabia.', 'Pilgrims visit Mecca and Medina.', 'One of the top oil exporters in the world.'],
@@ -241,6 +275,7 @@ COUNTRIES.push(
   {
     id: 'sg', nameKo: '싱가포르', nameEn: 'Singapore',
     capitalKo: '싱가포르', capitalEn: 'Singapore', secondKo: '', secondEn: '', capitalPop: 6040000, secondPop: 0,
+    gov: 'parliamentary', head: 'president', leader: 'prime-minister',
     continent: 'asia', population: 6080000, gdpPerCapita: 94000,
     introKo: ['말레이반도 끝의 섬 도시 국가이다.', '세계적인 무역항이자 금융 중심지이다.', '네 개의 공용어를 쓰는 다문화 사회이다.'],
     introEn: ['An island city-state off Malaysia.', 'A global port and financial centre.', 'Multicultural, with four official tongues.'],
@@ -248,6 +283,7 @@ COUNTRIES.push(
   {
     id: 'lk', nameKo: '스리랑카', nameEn: 'Sri Lanka',
     capitalKo: '스리자야와르데네푸라코테', capitalEn: 'Sri Jayawardenepura Kotte', secondKo: '콜롬보', secondEn: 'Colombo', capitalPop: 108000, secondPop: 561000,
+    gov: 'semi-presidential', head: 'president', leader: 'prime-minister',
     continent: 'asia', population: 23200000, gdpPerCapita: 4800,
     introKo: ['인도 남동쪽의 눈물방울 모양 섬나라이다.', '실론티로 알려진 홍차 산지이다.', '오래된 불교 유적이 많다.'],
     introEn: ['A teardrop-shaped island south of India.', 'Famous for growing Ceylon tea.', 'It has many ancient Buddhist sites.'],
@@ -255,6 +291,7 @@ COUNTRIES.push(
   {
     id: 'sy', nameKo: '시리아', nameEn: 'Syria',
     capitalKo: '다마스쿠스', capitalEn: 'Damascus', secondKo: '알레포', secondEn: 'Aleppo', capitalPop: 2080000, secondPop: 2100000,
+    gov: 'transitional', head: 'president', leader: '',
     continent: 'asia', population: 25600000, gdpPerCapita: 1100,
     introKo: ['지중해 동쪽에 있는 아랍 국가이다.', '유프라테스강이 국토를 흐른다.', '팔미라 등 고대 유적이 많다.'],
     introEn: ['An Arab country on the east Mediterranean.', 'The Euphrates River flows through it.', 'Rich in ancient sites such as Palmyra.'],
@@ -262,6 +299,7 @@ COUNTRIES.push(
   {
     id: 'tj', nameKo: '타지키스탄', nameEn: 'Tajikistan',
     capitalKo: '두샨베', capitalEn: 'Dushanbe', secondKo: '후잔트', secondEn: 'Khujand', capitalPop: 1200000, secondPop: 190000,
+    gov: 'presidential', head: 'president', leader: 'prime-minister',
     continent: 'asia', population: 10800000, gdpPerCapita: 1550,
     introKo: ['중앙아시아 남동쪽의 산악 국가이다.', '파미르고원은 세계의 지붕으로 불린다.', '타지크어를 쓰며 수력 발전이 중요하다.'],
     introEn: ['A mountain nation in Central Asia.', 'The Pamirs are the Roof of the World.', 'Speaks Tajik; hydropower is key.'],
@@ -269,6 +307,7 @@ COUNTRIES.push(
   {
     id: 'th', nameKo: '태국', nameEn: 'Thailand',
     capitalKo: '방콕', capitalEn: 'Bangkok', secondKo: '치앙마이', secondEn: 'Chiang Mai', capitalPop: 5470000, secondPop: 127000,
+    gov: 'constitutional-monarchy', head: 'king', leader: 'prime-minister',
     continent: 'asia', population: 71600000, gdpPerCapita: 7900,
     introKo: ['인도차이나반도 중앙의 입헌 군주국이다.', '불교 사원과 해변이 아름답다.', '똠얌꿍 등 음식으로 관광객이 많다.'],
     introEn: ['A kingdom in the heart of Indochina.', 'Known for Buddhist temples and beaches.', 'Food like tom yum draws many tourists.'],
@@ -276,13 +315,15 @@ COUNTRIES.push(
   {
     id: 'tl', nameKo: '동티모르', nameEn: 'Timor-Leste',
     capitalKo: '딜리', capitalEn: 'Dili', secondKo: '바우카우', secondEn: 'Baucau', capitalPop: 324000, secondPop: 133000,
+    gov: 'semi-presidential', head: 'president', leader: 'prime-minister',
     continent: 'asia', population: 1430000, gdpPerCapita: 1500,
     introKo: ['티모르섬 동쪽 절반을 차지한 나라이다.', '2002년에 독립한 젊은 나라이다.', '테툼어와 포르투갈어를 공용어로 쓴다.'],
     introEn: ['A nation on the east half of Timor island.', 'It became independent in 2002.', 'Tetum and Portuguese are official.'],
   },
   {
-    id: 'tr', nameKo: '튀르키예', nameEn: 'Turkey',
+    id: 'tr', nameKo: '튀르키예', nameEn: 'Türkiye',
     capitalKo: '앙카라', capitalEn: 'Ankara', secondKo: '이스탄불', secondEn: 'Istanbul', capitalPop: 5860000, secondPop: 15700000,
+    gov: 'presidential', head: 'president', leader: '',
     continent: 'asia', population: 87800000, gdpPerCapita: 16700,
     introKo: ['아시아와 유럽에 걸쳐 있는 나라이다.', '카파도키아의 기암 지형이 유명하다.', '비잔틴과 오스만 유산이 풍부하다.'],
     introEn: ['A country spanning Asia and Europe.', 'Famous for the rock valleys of Cappadocia.', 'Rich in Byzantine and Ottoman heritage.'],
@@ -290,6 +331,7 @@ COUNTRIES.push(
   {
     id: 'tm', nameKo: '투르크메니스탄', nameEn: 'Turkmenistan',
     capitalKo: '아슈하바트', capitalEn: 'Ashgabat', secondKo: '투르크메나바트', secondEn: 'Türkmenabat', capitalPop: 1030000, secondPop: 254000,
+    gov: 'presidential', head: 'president', leader: '',
     continent: 'asia', population: 7600000, gdpPerCapita: 9000,
     introKo: ['카스피해 동쪽에 있는 나라이다.', '국토 대부분이 카라쿰 사막이다.', '천연가스와 아할테케 말이 유명하다.'],
     introEn: ['A country east of the Caspian Sea.', 'The Karakum Desert covers most of it.', 'Known for natural gas and fine horses.'],
@@ -297,6 +339,7 @@ COUNTRIES.push(
   {
     id: 'ae', nameKo: '아랍에미리트', nameEn: 'United Arab Emirates',
     capitalKo: '아부다비', capitalEn: 'Abu Dhabi', secondKo: '두바이', secondEn: 'Dubai', capitalPop: 1480000, secondPop: 3830000,
+    gov: 'federal-monarchy', head: 'president', leader: 'prime-minister',
     continent: 'asia', population: 11300000, gdpPerCapita: 50000,
     introKo: ['일곱 토후국이 모인 연방 국가이다.', '세계 최고층 빌딩 부르즈 할리파가 있다.', '무역과 항공, 관광 산업이 발달했다.'],
     introEn: ['A federation of seven emirates.', 'Home to the Burj Khalifa skyscraper.', 'Strong in trade, aviation and tourism.'],
@@ -304,6 +347,7 @@ COUNTRIES.push(
   {
     id: 'uz', nameKo: '우즈베키스탄', nameEn: 'Uzbekistan',
     capitalKo: '타슈켄트', capitalEn: 'Tashkent', secondKo: '사마르칸트', secondEn: 'Samarkand', capitalPop: 3100000, secondPop: 573000,
+    gov: 'presidential', head: 'president', leader: 'prime-minister',
     continent: 'asia', population: 37800000, gdpPerCapita: 3500,
     introKo: ['중앙아시아 한가운데의 내륙국이다.', '실크로드 도시 사마르칸트가 유명하다.', '목화 재배가 활발하고 고려인이 산다.'],
     introEn: ['A landlocked nation in Central Asia.', 'Famous for Silk Road city Samarkand.', 'Grows cotton; has a Korean community.'],
@@ -311,6 +355,7 @@ COUNTRIES.push(
   {
     id: 'vn', nameKo: '베트남', nameEn: 'Vietnam',
     capitalKo: '하노이', capitalEn: 'Hanoi', secondKo: '호찌민', secondEn: 'Ho Chi Minh City', capitalPop: 8590000, secondPop: 14000000,
+    gov: 'one-party', head: 'state-president', leader: 'prime-minister',
     continent: 'asia', population: 102000000, gdpPerCapita: 5000,
     introKo: ['S자 모양으로 길게 뻗은 나라이다.', '하롱베이와 쌀국수 퍼가 유명하다.', '전자 제품 수출로 경제가 성장 중이다.'],
     introEn: ['A long, S-shaped country in Indochina.', 'Known for Ha Long Bay and pho soup.', 'Electronics exports fuel its growth.'],
@@ -318,6 +363,7 @@ COUNTRIES.push(
   {
     id: 'ye', nameKo: '예멘', nameEn: 'Yemen',
     capitalKo: '사나', capitalEn: 'Sanaa', secondKo: '아덴', secondEn: 'Aden', capitalPop: 3000000, secondPop: 1080000,
+    gov: 'transitional', head: 'presidency', leader: 'prime-minister',
     continent: 'asia', population: 42000000, gdpPerCapita: 500,
     introKo: ['아라비아반도 남서쪽 끝의 나라이다.', '흙벽돌 고층 건물의 옛 도시가 있다.', '모카 커피의 고향으로 알려져 있다.'],
     introEn: ['A nation on the southwest tip of Arabia.', 'Old towns have tall mud-brick towers.', 'The original home of mocha coffee.'],

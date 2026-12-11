@@ -36,6 +36,7 @@
     "src/flags/oceania.ts",
     "src/i18n.ts",
     "src/logic.ts",
+    "src/gov.ts",
     "src/store.ts",
     "src/audio.ts",
     "src/speech.ts",

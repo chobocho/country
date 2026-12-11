@@ -13,7 +13,7 @@ const code = tsconfig.files.filter((f) => !/main\.ts$/.test(f))
   .join('\n') + `
 globalThis.__T = { COUNTRIES, FLAGS, filterCountries, sortCountries, buildQuiz, scoreFor, makeRng, shuffled, normalize,
   fieldText, formatPopulation, formatCityPop, emptyRecords, recordAnswer, recordSession, migrateRecords, isMastered, weakness, LEVELS, setLang, t, HELP,
-  COUNTRY_TEXT, STRINGS, LANGS, countryName, capitalName, secondName, introLines };`;
+  COUNTRY_TEXT, STRINGS, LANGS, GOV_LABEL, OFFICE_LABEL, govText, countryName, capitalName, secondName, introLines };`;
 const ctx = { console, Date, Math, JSON, setTimeout, clearTimeout };
 vm.createContext(ctx);
 vm.runInContext(code, ctx);
@@ -188,6 +188,16 @@ test('records: answers, sessions, best, mastery, migration', () => {
   const m = T.migrateRecords({ cards: { kr: { right: 1, wrong: 0, views: 0, last: 0 } }, best: { easy: 3 } });
   eq(m.best.easy, 3); eq(m.best.hard, 0); eq(m.sessions.length, 0);
   eq(T.migrateRecords(null).version, 1);
+});
+
+test('government data', () => {
+  for (const c of T.COUNTRIES) {
+    ok(T.GOV_LABEL[c.gov], c.id + ' gov ' + c.gov);
+    ok(T.OFFICE_LABEL[c.head], c.id + ' head ' + c.head);
+    ok(c.leader === '' || T.OFFICE_LABEL[c.leader], c.id + ' leader ' + c.leader);
+    for (const l of T.LANGS) ok(T.govText(c, l), c.id + ' govText ' + l);
+  }
+  for (const m of [T.GOV_LABEL, T.OFFICE_LABEL]) for (const k of Object.keys(m)) for (const l of T.LANGS) ok(m[k][l], `label ${k} ${l}`);
 });
 
 test('Japanese and Chinese texts', () => {

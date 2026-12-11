@@ -75,7 +75,7 @@ const STRINGS = {
   question: { ko: '문제 {i}/{n}', en: 'Q {i}/{n}', ja: '第{i}問/{n}', zh: '第{i}题/{n}' },
   score: { ko: '점수', en: 'Score', ja: '得点', zh: '得分' },
   combo: { ko: '콤보', en: 'Combo', ja: 'コンボ', zh: '连击' },
-  whichFlag: { ko: '이 나라의 국기는?', en: 'Which is the flag?', ja: 'この国の国旗は？', zh: '这个国家的国旗是？' },
+  whichFlag: { ko: '이 나라의 국기는?', en: 'Which flag is it?', ja: 'この国の国旗は？', zh: '这个国家的国旗是？' },
   whichName: { ko: '어느 나라일까요?', en: 'Which country?', ja: 'どの国でしょう？', zh: '是哪个国家？' },
   whichCapital: { ko: '수도는?', en: 'What is the capital?', ja: '首都は？', zh: '首都是？' },
   whichSecond: { ko: '제2도시는?', en: 'What is the second city?', ja: '第2の都市は？', zh: '第二城市是？' },
@@ -117,10 +117,10 @@ const STRINGS = {
   off: { ko: '끔', en: 'Off', ja: 'オフ', zh: '关' },
   about: { ko: '정보', en: 'About', ja: '情報', zh: '关于' },
   aboutText: {
-    ko: '국기는 이 앱을 위해 SVG로 직접 그렸고, 문장과 효과음도 직접 만들었습니다. 인구와 소득은 2026년 추정치(UN 세계 인구 전망, IMF 세계 경제 전망 기준 반올림)로 실제와 다를 수 있습니다. 도시 인구는 시 행정구역 기준의 대략적인 값입니다(일부 도시는 도시권 기준). 인터넷 연결 없이 동작합니다.',
-    en: 'Flags were drawn in SVG for this app, and all texts and sounds are original. Population and income are rounded 2026 estimates (based on UN World Population Prospects and IMF World Economic Outlook) and may differ from actual figures. City populations are approximate city-proper figures (metro area for a few cities). Works fully offline.',
-    ja: '国旗はこのアプリのためにSVGで描いたもので、文章と効果音もすべてオリジナルです。人口と所得は2026年の推計値（国連「世界人口推計」とIMF「世界経済見通し」に基づき四捨五入）で、実際の数値と異なる場合があります。都市の人口は市域ベースのおおよその値です（一部は都市圏）。インターネット接続なしで動作します。',
-    zh: '国旗是为本应用用SVG绘制的，所有文字和音效均为原创。人口和收入为2026年估算值（依据联合国《世界人口展望》和IMF《世界经济展望》并四舍五入），可能与实际数据不同。城市人口为市辖区的大致数值（少数为都市圈）。完全离线即可使用。',
+    ko: '국기는 이 앱을 위해 SVG로 직접 그렸고, 문장과 효과음도 직접 만들었습니다. 수록한 나라와 이름은 학습용으로 고른 것이며 어떤 정치적 입장도 나타내지 않습니다. 인구와 소득은 2026년 추정치(UN 세계 인구 전망, IMF 세계 경제 전망 기준 반올림)로 실제와 다를 수 있습니다. 도시 인구는 시 행정구역 기준의 대략적인 값입니다(일부 도시는 도시권 기준). 인터넷 연결 없이 동작합니다.',
+    en: 'Flags were drawn in SVG for this app, and all texts and sounds are original. The choice of countries and names is for learning only and does not express any political position. Population and income are rounded 2026 estimates (based on UN World Population Prospects and IMF World Economic Outlook) and may differ from actual figures. City populations are approximate city-proper figures (metro area for a few cities). Works fully offline.',
+    ja: '国旗はこのアプリのためにSVGで描いたもので、文章と効果音もすべてオリジナルです。収録した国と名称は学習用に選んだもので、いかなる政治的立場も示すものではありません。人口と所得は2026年の推計値（国連「世界人口推計」とIMF「世界経済見通し」に基づき四捨五入）で、実際の数値と異なる場合があります。都市の人口は市域ベースのおおよその値です（一部は都市圏）。インターネット接続なしで動作します。',
+    zh: '国旗为本应用专门以SVG绘制，所有文字和音效均为原创。所收录的国家及名称仅供学习，不代表任何政治立场。人口和收入为2026年估算值（依据联合国《世界人口展望》和IMF《世界经济展望》并四舍五入），可能与实际数据不同。城市人口为市辖区的大致数值（少数为都市圈）。无需联网即可使用。',
   },
 };
 
