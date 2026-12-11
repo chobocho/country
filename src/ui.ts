@@ -144,7 +144,15 @@ function fitScreen(inner: HTMLElement): void {
     inner.style.width = s < 1 ? `${100 / s}%` : '';
     inner.style.height = s < 1 ? `${100 / s}%` : '';
     inner.style.transform = s < 1 ? `scale(${s})` : '';
-    return inner.scrollHeight <= inner.clientHeight + 1 && inner.scrollWidth <= inner.clientWidth + 1;
+    if (inner.scrollHeight > inner.clientHeight + 1 || inner.scrollWidth > inner.clientWidth + 1) return false;
+    // The screen keeps a bottom padding as room for the 3-D edge (box-shadow) of its lowest buttons.
+    // Content that spills into that padding does not count as overflow, so check the children directly.
+    const top = inner.getBoundingClientRect().top;
+    const limit = inner.clientHeight - parseFloat(getComputedStyle(inner).paddingBottom) + 1;
+    for (const ch of Array.prototype.slice.call(inner.children) as HTMLElement[]) {
+      if ((ch.getBoundingClientRect().bottom - top) / s > limit) return false;
+    }
+    return true;
   };
   if (apply(1)) return;
   // The content reflows at each width, so search for the largest scale that fits.
@@ -170,7 +178,9 @@ function fitModal(): void {
 
 // ── Home ──
 function homeHtml(): string {
-  const sample = shuffled(COUNTRIES, app.rnd).slice(0, 7);
+  // The start screen's fan of flags always has the Korean flag in the middle; the other six change.
+  const others = shuffled(COUNTRIES.filter((c) => c.id !== 'kr'), app.rnd).slice(0, 6);
+  const sample = others.slice(0, 3).concat(COUNTRIES.filter((c) => c.id === 'kr'), others.slice(3));
   const total = COUNTRIES.length;
   const mastered = COUNTRIES.filter((c) => isMastered(app.records.cards[c.id])).length;
   return `
@@ -334,6 +344,7 @@ function closeDetail(): void {
   if (app.screen === 'study' && app.detail >= 0) {
     app.study.page = Math.floor(app.detail / Math.max(1, app.study.perPage));
     closeModal();
+    forgetFocus('app');   // the keyboard focus goes to the card just looked at
     renderStudyList();
   } else closeModal();
 }
@@ -832,35 +843,76 @@ function onChange(e: Event): void {
   else if (el.id === 'sort' && el.value) { app.study.sort = el.value as SortKey; app.study.order = null; app.study.page = 0; render(); }
 }
 
-function onKey(e: KeyboardEvent): void {
-  if (e.key === 'Escape' && modalKind) { if (modalKind === 'detail') closeDetail(); else closeModal(); return; }
-  if (modalKind === 'detail') {
-    if (e.key === 'ArrowLeft') { playSound('page'); openDetail(app.detail - 1, -1); }
-    else if (e.key === 'ArrowRight') { playSound('page'); openDetail(app.detail + 1, 1); }
-    return;
-  }
-  const tag = (e.target as HTMLElement).tagName;
-  if (!modalKind && tag !== 'INPUT' && tag !== 'SELECT' && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
-    swipe(e.key === 'ArrowLeft' ? 1 : -1);
-    return;
-  }
-  if (app.screen === 'play' && !modalKind && e.key >= '1' && e.key <= '4') { unlockAudio(); answer(Number(e.key) - 1); }
-}
-
 /** A horizontal swipe (dx < 0: to the left) turns the page of whatever is showing. */
-function swipe(dx: number): void {
-  const d = dx < 0 ? 1 : -1;
-  if (modalKind === 'detail') { playSound('page'); openDetail(app.detail + d, d); return; }
-  if (modalKind) return;
-  if (app.screen === 'study') turnStudyPage(d);
-  else if (app.screen === 'stats') {
+function swipe(dx: number): void { turnPage(dx < 0 ? 1 : -1); }
+
+/** Turns the page of whatever is showing (a card, the deck, stats, help). False: nothing to turn. */
+function turnPage(d: -1 | 1): boolean {
+  if (modalKind === 'detail') { playSound('page'); openDetail(app.detail + d, d); return true; }
+  if (modalKind) return false;
+  if (app.screen === 'study') { turnStudyPage(d); return true; }
+  if (app.screen === 'stats') {
     const next = Math.max(0, Math.min(2, app.statsPage + d));
     if (next !== app.statsPage) { playSound('page'); showStatsPage(next); }
-  } else if (app.screen === 'help' && app.helpPage >= 0) {
+    return true;
+  }
+  if (app.screen === 'help' && app.helpPage >= 0) {
     const next = Math.max(0, Math.min(HELP.length - 1, app.helpPage + d));
     if (next !== app.helpPage) { app.helpPage = next; playSound('page'); render(); }
+    return true;
   }
+  return false;
 }
+
+// ── Keyboard / gamepad: what the input layer (input.ts) needs from the screens ──
+const inputHost: InputHost = {
+  layer: () => ($('#modal.open > *') as HTMLElement | null) || $('#app')!,
+  preferred: (layer) => {
+    const pick = (sel: string) => layer.querySelector(sel) as HTMLElement | null;
+    if (modalKind === 'detail') return pick('[data-act=dnext]');
+    if (modalKind === 'settings') return pick('.chip.on');
+    if (modalKind) return pick('[data-act=mclose]');
+    switch (app.screen) {
+      case 'home': return pick('[data-to=study]');
+      case 'study': return pick(`#grid [data-act=open][data-i="${app.detail}"]`) || pick('#grid [data-act=open]');
+      case 'setup': return pick('[data-act=start]');
+      case 'play': return pick('[data-act=choose]');
+      case 'result': return pick('[data-act=again]');
+      case 'stats': return pick('.tabs .chip.on');
+      case 'help': return app.helpPage < 0 ? pick('.toc-btn') : pick(`[data-act=hpage][data-i="${app.helpPage + 1}"]`) || pick('[data-act=hpage]');
+    }
+    return null;
+  },
+  pageMode: () => {
+    if (modalKind) return modalKind === 'detail' ? 'side' : 'none';
+    if (app.screen === 'stats' || (app.screen === 'help' && app.helpPage >= 0)) return 'side';
+    return app.screen === 'study' ? 'edge' : 'none';
+  },
+  page: (dir) => turnPage(dir),
+  back: () => {
+    if (modalKind === 'detail') { closeDetail(); return true; }
+    if (modalKind) { closeModal(); return true; }
+    const b = $('#hdr [data-act=back]:not(.invisible)') as HTMLElement | null;
+    if (b) { b.click(); return true; }
+    return false;
+  },
+  settings: () => {
+    if (modalKind === 'settings') closeModal(); else showModal(settingsHtml(), 'settings');
+    return true;
+  },
+  answer: (n) => {
+    if (app.screen !== 'play' || modalKind || n < 1 || n > 4) return false;
+    answer(n - 1);
+    return true;
+  },
+  speak: () => {
+    if (modalKind === 'detail' && !(app.study.hide && !app.revealed)) { sayOrWarn(cardSpeech(app.list[app.detail])); return true; }
+    const p = app.play;
+    if (app.screen === 'play' && !modalKind && p) { const q = p.questions[p.index]; if (q.ask !== 'flag') sayOrWarn(fieldText(q.country, q.ask, lang)); return true; }
+    return false;
+  },
+  notice: (msg) => toast(msg),
+};
 
 let touchX = 0, touchY = 0;
 function onTouchStart(e: TouchEvent): void { touchX = e.touches[0].clientX; touchY = e.touches[0].clientY; }
@@ -892,7 +944,7 @@ async function boot(): Promise<void> {
   app.records = await loadRecords();
   document.addEventListener('click', onClick);
   document.addEventListener('input', onInput);
-  document.addEventListener('keydown', onKey);
+  initInput(inputHost);
   document.addEventListener('change', onChange);
   document.addEventListener('touchstart', onTouchStart, { passive: true });
   document.addEventListener('touchend', onTouchEnd, { passive: true });

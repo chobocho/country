@@ -40,6 +40,9 @@
     "src/store.ts",
     "src/audio.ts",
     "src/speech.ts",
+    "src/pad.ts",
+    "src/focus.ts",
+    "src/input.ts",
     "src/help.ts",
     "src/ui.ts",
     "src/main.ts"

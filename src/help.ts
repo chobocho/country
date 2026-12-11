@@ -73,6 +73,23 @@ const HELP: HelpPage[] = [
     },
   },
   {
+    title: { ko: '키보드와 조이패드', en: 'Keyboard and gamepad', ja: 'キーボードとゲームパッド', zh: '键盘与手柄' },
+    body: {
+      ko: ['방향키로 단추 사이를 옮기고 Enter나 Space로 눌러요. 처음 누르면 지금 위치만 금빛 테두리로 보여 줘요.',
+        'Esc는 닫기·뒤로, PageUp/PageDown은 앞뒤 쪽, 숫자 1~4는 게임 보기 선택, R은 읽어주기예요. 카드와 통계, 도움말 쪽에서는 ←/→로 넘겨요.',
+        '조이패드: 십자키·왼쪽 스틱으로 옮기고 A로 누르고 B로 닫아요. LB/RB는 앞뒤 쪽, Y는 읽어주기, Start는 설정이에요. 표준 배치 조이패드만 써요.'],
+      en: ['Arrow keys move between buttons; Enter or Space presses. The first press only shows where you are with a gold ring.',
+        'Esc closes or goes back, PageUp/PageDown turn pages, 1–4 pick a game answer, R reads aloud. On cards, stats and help pages ←/→ turn pages.',
+        'Gamepad: d-pad or left stick moves, A presses, B closes. LB/RB turn pages, Y reads aloud, Start opens settings. Standard-layout pads only.'],
+      ja: ['矢印キーでボタンを移動し、EnterかSpaceで押します。最初に押すと今の位置が金色の枠で表示されます。',
+        'Escは閉じる・戻る、PageUp/PageDownは前後のページ、1〜4はゲームの答え、Rは読み上げです。カード・統計・ヘルプのページでは←/→でめくります。',
+        'ゲームパッド：十字キー・左スティックで移動、Aで決定、Bで閉じる。LB/RBで前後のページ、Yで読み上げ、Startで設定。標準配置のパッドのみ対応。'],
+      zh: ['用方向键在按钮间移动，按Enter或空格确认。第一次按下只用金色边框显示当前位置。',
+        'Esc关闭或返回，PageUp/PageDown翻页，数字1–4选择游戏答案，R朗读。在卡片、统计和帮助页中用←/→翻页。',
+        '手柄：十字键或左摇杆移动，A确认，B关闭。LB/RB翻页，Y朗读，Start打开设置。仅支持标准布局手柄。'],
+    },
+  },
+  {
     title: { ko: '설정과 정보', en: 'Settings and about', ja: '設定と情報', zh: '设置与关于' },
     body: {
       ko: ['톱니 단추에서 언어, 효과음, 진동을 바꿀 수 있어요. 진동은 지원하는 기기에서만 울려요.', STRINGS.aboutText.ko],

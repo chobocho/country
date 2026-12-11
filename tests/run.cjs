@@ -13,7 +13,7 @@ const code = tsconfig.files.filter((f) => !/main\.ts$/.test(f))
   .join('\n') + `
 globalThis.__T = { COUNTRIES, FLAGS, filterCountries, sortCountries, buildQuiz, scoreFor, makeRng, shuffled, normalize,
   fieldText, formatPopulation, formatCityPop, emptyRecords, recordAnswer, recordSession, migrateRecords, isMastered, weakness, LEVELS, setLang, t, HELP,
-  COUNTRY_TEXT, STRINGS, LANGS, GOV_LABEL, OFFICE_LABEL, govText, countryName, capitalName, secondName, introLines };`;
+  COUNTRY_TEXT, STRINGS, LANGS, PadReader, stepRect, isStandardPad, GOV_LABEL, OFFICE_LABEL, govText, countryName, capitalName, secondName, introLines };`;
 const ctx = { console, Date, Math, JSON, setTimeout, clearTimeout };
 vm.createContext(ctx);
 vm.runInContext(code, ctx);
@@ -190,6 +190,26 @@ test('records: answers, sessions, best, mastery, migration', () => {
   eq(T.migrateRecords(null).version, 1);
 });
 
+test('gamepad reader and focus steps', () => {
+  const B = (on) => { const b = new Array(17).fill(false); for (const i of on) b[i] = true; return b; };
+  const r = new T.PadReader();
+  r.prime({ buttons: B([0]), axes: [0, 0] }, 0);                       // the press that woke the pad up
+  eq(r.read({ buttons: B([0]), axes: [0, 0] }, 16).join(), '', 'waking press is not a press');
+  eq(r.read({ buttons: B([]), axes: [0, 0] }, 32).join(), '');
+  eq(r.read({ buttons: B([0]), axes: [0, 0] }, 48).join(), 'press');
+  eq(r.read({ buttons: B([1, 4]), axes: [0, 0] }, 64).join(), 'back,prev');
+  eq(r.read({ buttons: B([]), axes: [0.9, 0.2] }, 100).join(), 'right', 'stick right');
+  eq(r.read({ buttons: B([]), axes: [0.9, 0.2] }, 300).join(), '', 'held: waits before repeating');
+  eq(r.read({ buttons: B([]), axes: [0.9, 0.2] }, 490).join(), 'right', 'held: repeats');
+  eq(r.read({ buttons: B([13]), axes: [0, 0] }, 520).join(), 'down', 'd-pad');
+  ok(T.isStandardPad('standard') && !T.isStandardPad(''), 'standard mapping only');
+  // 2×2 grid of choices, plus a wide button below
+  const g = [{ x: 0, y: 0, w: 10, h: 10 }, { x: 20, y: 0, w: 10, h: 10 }, { x: 0, y: 20, w: 10, h: 10 }, { x: 20, y: 20, w: 10, h: 10 }, { x: 0, y: 40, w: 30, h: 10 }];
+  eq(T.stepRect(g[0], g, 1, 0), 1); eq(T.stepRect(g[0], g, 0, 1), 2); eq(T.stepRect(g[3], g, -1, 0), 2);
+  eq(T.stepRect(g[3], g, 0, 1), 4, 'wide button below'); eq(T.stepRect(g[1], g, 1, 0), -1, 'nothing to the right');
+  eq(T.stepRect(g[1], g, 1, 0, true), -1); eq(T.stepRect(g[2], g, 1, 0, true), 3, 'same row');
+});
+
 test('government data', () => {
   for (const c of T.COUNTRIES) {
     ok(T.GOV_LABEL[c.gov], c.id + ' gov ' + c.gov);
@@ -235,7 +255,7 @@ test('formatting and strings', () => {
   eq(T.formatCityPop(9390000, 'en'), '9.4M'); eq(T.formatCityPop(12400000, 'en'), '12M'); eq(T.formatCityPop(452000, 'en'), '452K'); eq(T.formatCityPop(0, 'en'), '');
   T.setLang('en'); eq(T.t('cardsCount', { n: 3 }), '3 cards');
   T.setLang('ko'); eq(T.t('cardsCount', { n: 3 }), '3장');
-  eq(T.HELP.length, 6);
+  eq(T.HELP.length, 7);
 });
 
 console.log(`${passed} passed, ${failed} failed`);
