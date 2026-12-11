@@ -3,3 +3,4 @@ release/
 tools/.cache/
 node_modules/
 .idea/
+upload.sh
