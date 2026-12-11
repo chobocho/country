@@ -159,6 +159,8 @@ button:disabled { cursor: default; opacity: .45; }
 .level { display: flex; flex-direction: column; gap: 4px; padding: 12px 8px; border-radius: 12px; border: 1.5px solid rgba(212,175,55,.45); background: rgba(0,0,0,.25); text-align: center; }
 .level b { font-size: 1.1rem; }
 .level small { color: #cfc3a6; font-size: .78rem; }
+/* level description: one part per line, never broken inside a part ("문제당 10초") */
+.level small .seg { display: block; white-space: nowrap; }
 .level em { font-style: normal; color: var(--gold2); font-size: .78rem; }
 .level.on { background: var(--gold2); color: #2a1a05; border-color: #fbe08a; }
 .level.on small, .level.on em { color: #4a3510; }

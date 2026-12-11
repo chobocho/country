@@ -344,7 +344,7 @@ function setupHtml(): string {
   const f = ['flag', 'name', 'capital', 'second', 'random'];
   const lab = (v: string) => (v === 'random' ? t('random') : fieldLabel(v as Field));
   const lv = (l: Level) => `<button class="level ${s.level === l ? 'on' : ''}" data-act="level" data-v="${l}">
-      <b>${esc(t(l))}</b><small>${esc(t((l + 'Desc') as StrKey, { s: LEVELS.hard.seconds }))}</small>
+      <b>${esc(t(l))}</b><small>${t((l + 'Desc') as StrKey, { s: LEVELS.hard.seconds }).split(' · ').map((p) => `<span class="seg">${esc(p)}</span>`).join('')}</small>
       ${app.records.best[l] ? `<em>${esc(t('bestScore'))} ${app.records.best[l]}</em>` : ''}</button>`;
   const same = s.ask !== 'random' && s.ask === s.answer;
   return `
@@ -393,8 +393,9 @@ function updatePlay(): void {
   cb.innerHTML = choiceHtml(q);
   if (fb) fb.innerHTML = '';
   if (qno) qno.textContent = t('question', { i: p.index + 1, n: p.questions.length });
-  kick(qc, 'slide-l');
+  // Measure first, then slide: a card in mid-slide sticks out sideways and would make the fit shrink the screen.
   fitView();
+  kick(qc, 'slide-l');
 }
 
 function choiceHtml(q: Question): string {
