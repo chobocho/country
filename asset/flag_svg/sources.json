@@ -384,6 +384,13 @@
   "w": 1005,
   "h": 567
  },
+ "sy": {
+  "file": "Flag of Syria (2025-).svg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/5/54/Flag_of_Syria_%282025-%29.svg",
+  "license": "Public domain",
+  "w": 900,
+  "h": 600
+ },
  "sz": {
   "file": "Flag of Eswatini.svg",
   "url": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Flag_of_Eswatini.svg",
@@ -432,6 +439,13 @@
   "license": "Public domain",
   "w": 1000,
   "h": 1000
+ },
+ "vc": {
+  "file": "Flag of Saint Vincent and the Grenadines.svg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Flag_of_Saint_Vincent_and_the_Grenadines.svg",
+  "license": "Public domain",
+  "w": 900,
+  "h": 600
  },
  "vu": {
   "file": "Flag of Vanuatu.svg",
