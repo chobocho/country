@@ -11,8 +11,8 @@ Everything else in this repository — flags (except those below), texts, data t
 
 ## Wikimedia Commons flag files (67 flags with detailed emblems, included in the build)
 
-`asset/flag_svg/<id>.svg` are unmodified files from Wikimedia Commons; `asset/flag_svg/sources.json` lists each file name and URL.
-`tools/make_flag_images.py` renders them to 256-colour PNG (headless Chrome, Pillow; gamemaker's PNG reader) into `src/flags/images.ts`.
+For the ids below, `asset/flag_svg/<id>.svg` are unmodified files from Wikimedia Commons (the other 126 SVG files there were drawn for this project); `asset/flag_svg/sources.json` lists each file name and URL.
+`tools/make_flag_images.py` renders all flag SVGs to 256-colour PNG (headless Chrome, Pillow; gamemaker's PNG reader) into `src/flags/images.ts`.
 - 66 files are in the public domain (flags and coats of arms of states are not subject to copyright, or are marked public domain on Commons).
 - `Flag of Oman.svg` is licensed under the Omani Government Open License (OGL-om 1.0), as stated on its Commons page
   (https://commons.wikimedia.org/wiki/File:Flag_of_Oman.svg).

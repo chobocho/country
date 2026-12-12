@@ -5,7 +5,7 @@ const fs = require('fs');
 const path = require('path');
 const root = path.resolve(__dirname, '..');
 global.COUNTRIES = []; global.FLAGS = {};
-for (const dir of ['data', 'flags']) {
+for (const dir of ['data']) {
   for (const f of ['asia', 'europe', 'africa', 'americas', 'oceania']) {
     const p = path.join(root, 'src', dir, f + '.ts');
     if (fs.existsSync(p)) (0, eval)(fs.readFileSync(p, 'utf8'));

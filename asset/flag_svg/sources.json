@@ -6,10 +6,24 @@
   "w": 1000,
   "h": 700
  },
+ "ae": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 1200,
+  "h": 600
+ },
  "af": {
   "file": "Flag of Afghanistan (2013–2021).svg",
   "url": "https://upload.wikimedia.org/wikipedia/commons/c/cd/Flag_of_Afghanistan_%282013%E2%80%932021%29.svg",
   "license": "Public domain",
+  "w": 900,
+  "h": 600
+ },
+ "ag": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
   "w": 900,
   "h": 600
  },
@@ -19,6 +33,13 @@
   "license": "Public domain",
   "w": 700,
   "h": 500
+ },
+ "am": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 1200,
+  "h": 600
  },
  "ao": {
   "file": "Flag of Angola.svg",
@@ -34,12 +55,89 @@
   "w": 800,
   "h": 500
  },
+ "at": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 900,
+  "h": 600
+ },
+ "au": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 1200,
+  "h": 600
+ },
+ "az": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 1200,
+  "h": 600
+ },
+ "ba": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 1200,
+  "h": 600
+ },
  "bb": {
   "file": "Flag of Barbados.svg",
   "url": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Flag_of_Barbados.svg",
   "license": "Public domain",
   "w": 1500,
   "h": 1000
+ },
+ "bd": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 1000,
+  "h": 600
+ },
+ "be": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 900,
+  "h": 780
+ },
+ "bf": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 900,
+  "h": 600
+ },
+ "bg": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 1000,
+  "h": 600
+ },
+ "bh": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 1000,
+  "h": 600
+ },
+ "bi": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 1000,
+  "h": 600
+ },
+ "bj": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 900,
+  "h": 600
  },
  "bn": {
   "file": "Flag of Brunei.svg",
@@ -62,10 +160,24 @@
   "w": 1000,
   "h": 700
  },
+ "bs": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 1200,
+  "h": 600
+ },
  "bt": {
   "file": "Flag of Bhutan.svg",
   "url": "https://upload.wikimedia.org/wikipedia/commons/9/91/Flag_of_Bhutan.svg",
   "license": "Public domain",
+  "w": 900,
+  "h": 600
+ },
+ "bw": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
   "w": 900,
   "h": 600
  },
@@ -83,12 +195,131 @@
   "w": 1000,
   "h": 600
  },
+ "ca": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 1200,
+  "h": 600
+ },
+ "cd": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 800,
+  "h": 600
+ },
+ "cf": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 1000,
+  "h": 600
+ },
+ "cg": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 900,
+  "h": 600
+ },
+ "ch": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 600,
+  "h": 600
+ },
+ "ci": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 900,
+  "h": 600
+ },
+ "cl": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 900,
+  "h": 600
+ },
+ "cm": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 900,
+  "h": 600
+ },
+ "cn": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 900,
+  "h": 600
+ },
+ "co": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 900,
+  "h": 600
+ },
+ "cr": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 1000,
+  "h": 600
+ },
+ "cu": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 1200,
+  "h": 600
+ },
+ "cv": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 1020,
+  "h": 600
+ },
  "cy": {
   "file": "Flag of Cyprus.svg",
   "url": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Flag_of_Cyprus.svg",
   "license": "Public domain",
   "w": 1200,
   "h": 800
+ },
+ "cz": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 900,
+  "h": 600
+ },
+ "de": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 1000,
+  "h": 600
+ },
+ "dj": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 900,
+  "h": 600
+ },
+ "dk": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 370,
+  "h": 280
  },
  "dm": {
   "file": "Flag of Dominica.svg",
@@ -104,12 +335,26 @@
   "w": 900,
   "h": 600
  },
+ "dz": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 900,
+  "h": 600
+ },
  "ec": {
   "file": "Flag of Ecuador.svg",
   "url": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Flag_of_Ecuador.svg",
   "license": "Public domain",
   "w": 1440,
   "h": 960
+ },
+ "ee": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 1100,
+  "h": 700
  },
  "eg": {
   "file": "Flag of Egypt.svg",
@@ -132,10 +377,52 @@
   "w": 750,
   "h": 500
  },
+ "et": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 1200,
+  "h": 600
+ },
+ "fi": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 1800,
+  "h": 1100
+ },
  "fj": {
   "file": "Flag of Fiji.svg",
   "url": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Flag_of_Fiji.svg",
   "license": "Public domain",
+  "w": 1200,
+  "h": 600
+ },
+ "fm": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 1140,
+  "h": 600
+ },
+ "fr": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 900,
+  "h": 600
+ },
+ "ga": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 800,
+  "h": 600
+ },
+ "gb": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
   "w": 1200,
   "h": 600
  },
@@ -146,6 +433,34 @@
   "w": 1000,
   "h": 600
  },
+ "ge": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 900,
+  "h": 600
+ },
+ "gh": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 900,
+  "h": 600
+ },
+ "gm": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 900,
+  "h": 600
+ },
+ "gn": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 900,
+  "h": 600
+ },
  "gq": {
   "file": "Flag of Equatorial Guinea.svg",
   "url": "https://upload.wikimedia.org/wikipedia/commons/3/31/Flag_of_Equatorial_Guinea.svg",
@@ -153,11 +468,39 @@
   "w": 1200,
   "h": 800
  },
+ "gr": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 1350,
+  "h": 900
+ },
  "gt": {
   "file": "Flag of Guatemala.svg",
   "url": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Flag_of_Guatemala.svg",
   "license": "Public domain",
   "w": 960,
+  "h": 600
+ },
+ "gw": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 1200,
+  "h": 600
+ },
+ "gy": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 1000,
+  "h": 600
+ },
+ "hn": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 1200,
   "h": 600
  },
  "hr": {
@@ -174,6 +517,41 @@
   "w": 1000,
   "h": 600
  },
+ "hu": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 1200,
+  "h": 600
+ },
+ "id": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 900,
+  "h": 600
+ },
+ "ie": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 1200,
+  "h": 600
+ },
+ "il": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 1100,
+  "h": 800
+ },
+ "in": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 900,
+  "h": 600
+ },
  "iq": {
   "file": "Flag of Iraq.svg",
   "url": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Flag_of_Iraq.svg",
@@ -187,6 +565,41 @@
   "license": "Public domain",
   "w": 630,
   "h": 360
+ },
+ "is": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 1250,
+  "h": 900
+ },
+ "it": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 900,
+  "h": 600
+ },
+ "jm": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 1200,
+  "h": 600
+ },
+ "jo": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 1200,
+  "h": 600
+ },
+ "jp": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 900,
+  "h": 600
  },
  "ke": {
   "file": "Flag of Kenya.svg",
@@ -216,11 +629,32 @@
   "w": 600,
   "h": 300
  },
+ "km": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 1000,
+  "h": 600
+ },
  "kn": {
   "file": "Flag of Saint Kitts and Nevis.svg",
   "url": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Flag_of_Saint_Kitts_and_Nevis.svg",
   "license": "Public domain",
   "w": 900,
+  "h": 600
+ },
+ "kr": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 900,
+  "h": 600
+ },
+ "kw": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 1200,
   "h": 600
  },
  "kz": {
@@ -230,12 +664,26 @@
   "w": 1000,
   "h": 500
  },
+ "la": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 900,
+  "h": 600
+ },
  "lb": {
   "file": "Flag of Lebanon.svg",
   "url": "https://upload.wikimedia.org/wikipedia/commons/5/59/Flag_of_Lebanon.svg",
   "license": "Public domain",
   "w": 2880,
   "h": 1920
+ },
+ "lc": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 1200,
+  "h": 600
  },
  "li": {
   "file": "Flag of Liechtenstein.svg",
@@ -251,11 +699,60 @@
   "w": 1200,
   "h": 600
  },
+ "lr": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 1140,
+  "h": 600
+ },
  "ls": {
   "file": "Flag of Lesotho.svg",
   "url": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Flag_of_Lesotho.svg",
   "license": "Public domain",
   "w": 900,
+  "h": 600
+ },
+ "lt": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 1000,
+  "h": 600
+ },
+ "lu": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 1000,
+  "h": 600
+ },
+ "lv": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 1200,
+  "h": 600
+ },
+ "ly": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 1200,
+  "h": 600
+ },
+ "ma": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 900,
+  "h": 600
+ },
+ "mc": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 750,
   "h": 600
  },
  "md": {
@@ -272,6 +769,41 @@
   "w": 1200,
   "h": 600
  },
+ "mg": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 900,
+  "h": 600
+ },
+ "mh": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 1140,
+  "h": 600
+ },
+ "mk": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 1200,
+  "h": 600
+ },
+ "ml": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 900,
+  "h": 600
+ },
+ "mm": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 900,
+  "h": 600
+ },
  "mn": {
   "file": "Flag of Mongolia.svg",
   "url": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Flag_of_Mongolia.svg",
@@ -279,10 +811,38 @@
   "w": 1200,
   "h": 600
  },
+ "mr": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 900,
+  "h": 600
+ },
  "mt": {
   "file": "Flag of Malta.svg",
   "url": "https://upload.wikimedia.org/wikipedia/commons/7/73/Flag_of_Malta.svg",
   "license": "Public domain",
+  "w": 900,
+  "h": 600
+ },
+ "mu": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 900,
+  "h": 600
+ },
+ "mv": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 900,
+  "h": 600
+ },
+ "mw": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
   "w": 900,
   "h": 600
  },
@@ -293,11 +853,39 @@
   "w": 980,
   "h": 560
  },
+ "my": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 1200,
+  "h": 600
+ },
  "mz": {
   "file": "Flag of Mozambique.svg",
   "url": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Flag_of_Mozambique.svg",
   "license": "Public domain",
   "w": 900,
+  "h": 600
+ },
+ "na": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 900,
+  "h": 600
+ },
+ "ne": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 700,
+  "h": 600
+ },
+ "ng": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 1200,
   "h": 600
  },
  "ni": {
@@ -307,6 +895,20 @@
   "w": 1000,
   "h": 600
  },
+ "nl": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 900,
+  "h": 600
+ },
+ "no": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 1100,
+  "h": 800
+ },
  "np": {
   "file": "Flag of Nepal.svg",
   "url": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Flag_of_Nepal.svg",
@@ -314,11 +916,39 @@
   "w": 726,
   "h": 885
  },
+ "nr": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 1200,
+  "h": 600
+ },
+ "nz": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 1200,
+  "h": 600
+ },
  "om": {
   "file": "Flag of Oman.svg",
   "url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Flag_of_Oman.svg",
   "license": "OGL-om 1.0",
   "w": 1050,
+  "h": 600
+ },
+ "pa": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 900,
+  "h": 600
+ },
+ "pe": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 900,
   "h": 600
  },
  "pg": {
@@ -328,12 +958,40 @@
   "w": 800,
   "h": 600
  },
+ "ph": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 1200,
+  "h": 600
+ },
+ "pk": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 900,
+  "h": 600
+ },
+ "pl": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 800,
+  "h": 500
+ },
  "pt": {
   "file": "Flag of Portugal.svg",
   "url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Flag_of_Portugal.svg",
   "license": "Public domain",
   "w": 600,
   "h": 400
+ },
+ "pw": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 1000,
+  "h": 625
  },
  "py": {
   "file": "Flag of Paraguay.svg",
@@ -342,6 +1000,20 @@
   "w": 1200,
   "h": 660
  },
+ "qa": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 1400,
+  "h": 550
+ },
+ "ro": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 900,
+  "h": 600
+ },
  "rs": {
   "file": "Flag of Serbia.svg",
   "url": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Flag_of_Serbia.svg",
@@ -349,10 +1021,59 @@
   "w": 1350,
   "h": 900
  },
+ "ru": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 900,
+  "h": 600
+ },
+ "rw": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 900,
+  "h": 600
+ },
  "sa": {
   "file": "Flag of Saudi Arabia.svg",
   "url": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Flag_of_Saudi_Arabia.svg",
   "license": "Public domain",
+  "w": 900,
+  "h": 600
+ },
+ "sb": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 1200,
+  "h": 600
+ },
+ "sc": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 1200,
+  "h": 600
+ },
+ "sd": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 1200,
+  "h": 600
+ },
+ "se": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 1600,
+  "h": 1000
+ },
+ "sg": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
   "w": 900,
   "h": 600
  },
@@ -370,11 +1091,53 @@
   "w": 900,
   "h": 600
  },
+ "sl": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 900,
+  "h": 600
+ },
  "sm": {
   "file": "Flag of San Marino.svg",
   "url": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Flag_of_San_Marino.svg",
   "license": "Public domain",
   "w": 800,
+  "h": 600
+ },
+ "sn": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 900,
+  "h": 600
+ },
+ "so": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 900,
+  "h": 600
+ },
+ "sr": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 900,
+  "h": 600
+ },
+ "ss": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 1200,
+  "h": 600
+ },
+ "st": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 1200,
   "h": 600
  },
  "sv": {
@@ -398,6 +1161,27 @@
   "w": 900,
   "h": 600
  },
+ "td": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 900,
+  "h": 600
+ },
+ "tg": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 971,
+  "h": 600
+ },
+ "th": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 900,
+  "h": 600
+ },
  "tj": {
   "file": "Flag of Tajikistan.svg",
   "url": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Flag_of_Tajikistan.svg",
@@ -405,11 +1189,46 @@
   "w": 512,
   "h": 256
  },
+ "tl": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 1200,
+  "h": 600
+ },
  "tm": {
   "file": "Flag of Turkmenistan.svg",
   "url": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Flag_of_Turkmenistan.svg",
   "license": "Public domain",
   "w": 900,
+  "h": 600
+ },
+ "tn": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 900,
+  "h": 600
+ },
+ "to": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 1200,
+  "h": 600
+ },
+ "tr": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 900,
+  "h": 600
+ },
+ "tt": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 1000,
   "h": 600
  },
  "tv": {
@@ -419,11 +1238,32 @@
   "w": 1200,
   "h": 600
  },
+ "tz": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 900,
+  "h": 600
+ },
+ "ua": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 900,
+  "h": 600
+ },
  "ug": {
   "file": "Flag of Uganda.svg",
   "url": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Flag_of_Uganda.svg",
   "license": "Public domain",
   "w": 900,
+  "h": 600
+ },
+ "us": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 1140,
   "h": 600
  },
  "uy": {
@@ -432,6 +1272,13 @@
   "license": "Public domain",
   "w": 512,
   "h": 341
+ },
+ "uz": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 1200,
+  "h": 600
  },
  "va": {
   "file": "Flag of Vatican City (2023–present).svg",
@@ -447,12 +1294,47 @@
   "w": 900,
   "h": 600
  },
+ "ve": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 900,
+  "h": 600
+ },
+ "vn": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 900,
+  "h": 600
+ },
  "vu": {
   "file": "Flag of Vanuatu.svg",
   "url": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Flag_of_Vanuatu.svg",
   "license": "Public domain",
   "w": 600,
   "h": 360
+ },
+ "ws": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 1200,
+  "h": 600
+ },
+ "ye": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 900,
+  "h": 600
+ },
+ "za": {
+  "file": null,
+  "url": null,
+  "license": "Drawn for this project",
+  "w": 900,
+  "h": 600
  },
  "zm": {
   "file": "Flag of Zambia.svg",

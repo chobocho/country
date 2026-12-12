@@ -43,7 +43,7 @@ interface FlagDef {
   h: number;
   /** Inner SVG markup (no outer <svg> element). Any id must be prefixed with "f-<id>-". Empty when img is set. */
   body: string;
-  /** Raster flag as a data:image/png URI (flags with detailed emblems, src/flags/images.ts). */
+  /** Raster flag as a data:image/png URI (every flag, src/flags/images.ts). */
   img?: string;
 }
 

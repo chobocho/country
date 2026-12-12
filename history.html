@@ -11,6 +11,13 @@ h2 { font-size: 1.1em; margin-top: 28px; }
 <body>
 <h1>country 작업 기록</h1>
 
+<h2>[2026-12-12 14:40] 모든 SVG 국기를 이미지로 교체</h2>
+<ul>
+<li>영국 국기의 대각선 띠가 국기 밖으로 삐져나오는 문제(SVG 선 끝이 viewBox 밖으로 나감)를 계기로, 직접 그린 SVG 국기 126개도 전부 PNG로 바꿈. 이제 193개 모두 이미지.</li>
+<li>직접 그린 SVG를 <code>asset/flag_svg/&lt;id&gt;.svg</code>로 꺼내 <code>sources.json</code>에 추가(url null, "Drawn for this project") → <code>tools/make_flag_images.py</code>(Chrome 렌더링 + gamemaker PNG 리더 + 256색 팔레트 PNG)로 <code>src/flags/images.ts</code> 생성. 대륙별 <code>src/flags/*.ts</code> 5개 삭제.</li>
+<li>크기: 결과물 1,463KB → 1,790KB. 테스트 19개 통과, 영국·네팔·남아공 등 눈 확인.</li>
+</ul>
+
 <h2>[2026-12-12 10:40] 시리아·세인트빈센트 국기를 이미지로 교체</h2>
 <ul><li>시리아(2025년 국기, 별이 작았음)와 세인트빈센트 그레나딘(마름모가 작았음)을 Commons 원본(퍼블릭 도메인) 팔레트 PNG로 교체. 이미지 국기 67개, SVG 126개. 결과물 1,463KB, 테스트 19개 통과.</li></ul>
 
