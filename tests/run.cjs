@@ -13,7 +13,7 @@ const code = tsconfig.files.filter((f) => !/main\.ts$/.test(f))
   .join('\n') + `
 globalThis.__T = { COUNTRIES, FLAGS, filterCountries, sortCountries, buildQuiz, scoreFor, makeRng, shuffled, normalize,
   fieldText, formatPopulation, formatCityPop, emptyRecords, recordAnswer, recordSession, migrateRecords, isMastered, weakness, LEVELS, setLang, t, HELP,
-  COUNTRY_TEXT, STRINGS, LANGS, CAPITAL_LL, MAP_ISLETS, MAP_SHAPE, MAP_MAIN, MAP_K, MAP_TOP, PadReader, stepRect, isStandardPad, GOV_LABEL, OFFICE_LABEL, govText, countryName, capitalName, secondName, introLines };`;
+  COUNTRY_TEXT, STRINGS, LANGS, CAPITAL_LL, MAP_ISLETS, MAP_ALSO, mapView, mapSvg, insetCorner, MAP_SHAPE, MAP_MAIN, MAP_K, MAP_TOP, PadReader, stepRect, isStandardPad, GOV_LABEL, OFFICE_LABEL, govText, countryName, capitalName, secondName, introLines };`;
 const ctx = { console, Date, Math, JSON, setTimeout, clearTimeout };
 vm.createContext(ctx);
 vm.runInContext(code, ctx);
@@ -243,6 +243,22 @@ test('map: every capital lies in (or next to) its country', () => {
   eq(Object.keys(T.CAPITAL_LL).length, 193);
   eq((T.MAP_ISLETS.kr || []).length, 3, 'Korea: Jeju, Ulleung, Dokdo');
   for (const id of Object.keys(T.MAP_ISLETS)) ok(T.CAPITAL_LL[id], id + ' islets of an unknown country');
+  // Jeju, Ulleung and Dokdo show on the maps of Japan and China too: as land, well inside the view, clear of the inset.
+  for (const id of ['jp', 'cn']) {
+    ok((T.MAP_ALSO[id] || []).indexOf('kr') >= 0, id + ' map keeps Korean islands in view');
+    const [vx, vy, vw, vh] = T.mapView(id, 1.9);
+    const corner = T.insetCorner(id, vx, vy, vw, vh);
+    for (const [lat, lon] of T.MAP_ISLETS.kr) {
+      const rx = ((lon + 180) * T.MAP_K - vx) / vw, ry = ((T.MAP_TOP - lat) * T.MAP_K - vy) / vh;
+      ok(rx > 0.05 && rx < 0.95 && ry > 0.05 && ry < 0.95, `${id}: island ${lat},${lon} at ${rx.toFixed(2)},${ry.toFixed(2)}`);
+      // the inset is 34% wide and (world 2.5:1 in a 1.9:1 card) about 26% high, plus its margin
+      const under = corner === 'bl' ? rx < 0.37 && ry > 0.7 : corner === 'br' ? rx > 0.63 && ry > 0.7 : rx < 0.37 && ry < 0.3;
+      ok(!under, `${id}: island ${lat},${lon} under the ${corner} inset`);
+    }
+    eq((T.mapSvg(id).match(/<ellipse class="land"/g) || []).length >= 3, true, id + ' draws the islands as land');
+    ok(!/<ellipse class="here"/.test(T.mapSvg(id)), id + ' must not colour Korean islands as its own');
+  }
+  eq((T.mapSvg('kr').match(/<ellipse class="here"/g) || []).length >= 3, true, 'Korea colours its islands');
   for (const id of Object.keys(T.MAP_SHAPE)) ok(T.MAP_MAIN[id] && T.CAPITAL_LL[id], id + ' shape without box or capital');
 });
 

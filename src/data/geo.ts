@@ -59,3 +59,7 @@ const MAP_ISLETS: Record<string, [number, number, number, number][]> = {
     [37.24, 131.87, 0.01, 0.01],   // Dokdo
   ],
 };
+
+// Maps that must also keep another country's small islands in view (drawn as plain land there):
+// Korea's Jeju-do, Ulleung-do and Dokdo on the maps of Japan and China.
+const MAP_ALSO: Record<string, string[]> = { jp: ['kr'], cn: ['kr'] };
